@@ -1,6 +1,6 @@
 <!--
 원본: 2026-11-19 Claude Code 세션에서 /ship 스킬을 만들며 정리한 메모 (작성: Claude, 사용자 검토 전).
-코드 정본: wonslab-hub 저장소(비공개) release/ship/ — SKILL.md · store.mjs · keys.sh
+코드 정본: wonslab-hub 저장소(비공개) release/wl-deploy/ — SKILL.md · store.mjs · keys.sh
 API 문서: https://developers.google.com/android-publisher · https://developer.apple.com/documentation/appstoreconnectapi
 공개 위키용 원본이라 계정 메일·키 ID·서비스 계정 주소는 일부러 넣지 않았다.
 검증 상태: 세 앱 상태 조회와 promote·submit·share dry-run만 확인. 실제 프로덕션 승격·심사 제출은 미검증.
@@ -8,7 +8,7 @@ API 문서: https://developers.google.com/android-publisher · https://developer
 
 # 앱 배포 자동화 — 키 관리부터 프로덕션까지
 
-앱이 늘어나면 매번 하는 배포 작업이 부담이 됩니다. 빌드 번호 맞추기, AAB와 IPA 빌드, 콘솔에 업로드, 출시 노트 쓰기, 프로덕션 승격을 앱마다 Android와 iOS로 두 번씩 해야 합니다. 이 문서는 그 반복을 Claude Code 스킬 `/ship` 하나로 줄인 방식을 정리합니다. 스토어 첫 등록은 사람이 하고, 그 뒤 업데이트는 스킬이 합니다. 단, 프로덕션은 **사람이 승인한 뒤에만** 나갑니다.
+앱이 늘어나면 매번 하는 배포 작업이 부담이 됩니다. 빌드 번호 맞추기, AAB와 IPA 빌드, 콘솔에 업로드, 출시 노트 쓰기, 프로덕션 승격을 앱마다 Android와 iOS로 두 번씩 해야 합니다. 이 문서는 그 반복을 Claude Code 스킬 `/wl-deploy` 하나로 줄인 방식을 정리합니다. 스토어 첫 등록은 사람이 하고, 그 뒤 업데이트는 스킬이 합니다. 단, 프로덕션은 **사람이 승인한 뒤에만** 나갑니다.
 
 !!! example "적용 범위"
 
@@ -21,8 +21,8 @@ API 문서: https://developers.google.com/android-publisher · https://developer
 
 | 명령 | 하는 일 | 빌드 | 승인 질문 |
 |---|---|---|---|
-| `/ship test [버전]` | Android·iOS 빌드 → Play 비공개 테스트 트랙 + TestFlight 업로드 → 테스터 공유 | 함 | 없음 |
-| `/ship prod` | 테스트에 올라간 최신 빌드 → Play 프로덕션 승격 + App Store 심사 제출(승인되면 자동 출시) | **안 함** | **있음** |
+| `/wl-deploy test [버전]` | Android·iOS 빌드 → Play 비공개 테스트 트랙 + TestFlight 업로드 → 테스터 공유 | 함 | 없음 |
+| `/wl-deploy prod` | 테스트에 올라간 최신 빌드 → Play 프로덕션 승격 + App Store 심사 제출(승인되면 자동 출시) | **안 함** | **있음** |
 
 - 앱 폴더에서 실행한다. 앱은 현재 폴더로 정해진다
 - 기본은 두 플랫폼 모두다. 끝에 `android`나 `ios`를 붙이면 하나만 한다
@@ -31,11 +31,11 @@ API 문서: https://developers.google.com/android-publisher · https://developer
 ### 파일 구성
 
 ```text
-~/VsCodeProjects/wonslab-hub/release/ship/   ← 스킬 코드 (git, 비공개 저장소)
+~/VsCodeProjects/wonslab-hub/release/wl-deploy/   ← 스킬 코드 (git, 비공개 저장소)
 ├── SKILL.md      ← Claude가 따르는 절차서 (명령·앱 표·실패 대응)
 ├── store.mjs     ← 스토어 API 호출 (의존성 없음)
 └── keys.sh       ← 키 점검·암호화 이동
-~/.claude/skills/ship → 위 폴더로 링크 (PC마다 한 번)
+~/.claude/skills/wl-deploy → 위 폴더로 링크 (PC마다 한 번)
 ~/keystores/      ← 키 (git에 절대 넣지 않음)
 ```
 
@@ -62,16 +62,16 @@ API 문서: https://developers.google.com/android-publisher · https://developer
 
 ```sh
 # 키가 있는 PC — 묶어서 암호화해 iCloud Drive에 올림 (비밀번호는 비밀번호 관리자에 저장)
-~/.claude/skills/ship/keys.sh pack
+~/.claude/skills/wl-deploy/keys.sh pack
 
 # 다른 PC — 풀어서 같은 자리에 두고 점검까지
-~/.claude/skills/ship/keys.sh unpack
+~/.claude/skills/wl-deploy/keys.sh unpack
 
 # 언제든 — 이 PC에 키가 다 있는지
-~/.claude/skills/ship/keys.sh check
+~/.claude/skills/wl-deploy/keys.sh check
 ```
 
-`check`의 예상 결과는 `✓`가 붙은 목록입니다. `✗`가 하나라도 있으면 `/ship`이 시작 단계에서 멈추고 `unpack`하라고 안내합니다.
+`check`의 예상 결과는 `✓`가 붙은 목록입니다. `✗`가 하나라도 있으면 `/wl-deploy`이 시작 단계에서 멈추고 `unpack`하라고 안내합니다.
 
 | 결정 | 이유 |
 |---|---|
@@ -84,8 +84,8 @@ API 문서: https://developers.google.com/android-publisher · https://developer
 
 ```sh
 cd ~/VsCodeProjects && git clone <wonslab-hub 저장소>   # 이미 있으면 git pull
-ln -s ~/VsCodeProjects/wonslab-hub/release/ship ~/.claude/skills/ship
-~/.claude/skills/ship/keys.sh unpack
+ln -s ~/VsCodeProjects/wonslab-hub/release/wl-deploy ~/.claude/skills/wl-deploy
+~/.claude/skills/wl-deploy/keys.sh unpack
 ```
 
 ## 2. 스토어 쪽 첫 설정 (사람이, 앱마다 한 번)
@@ -97,7 +97,7 @@ ln -s ~/VsCodeProjects/wonslab-hub/release/ship ~/.claude/skills/ship
 | TestFlight | 외부 테스터에게 공유하려면 외부 그룹을 한 번 만든다. 없으면 내부 테스터만 자동으로 받는다 |
 | 첫 출시 | 앱 등록, 스크린샷, 설명, 개인정보 설문 같은 첫 출시는 사람이 콘솔에서 한다. 한 번도 공개되지 않은 앱은 Play API가 초안 출시만 받는다 |
 
-## 3. /ship test — 빌드하고 테스터에게 공유
+## 3. /wl-deploy test — 빌드하고 테스터에게 공유
 
 1. 키를 점검하고 앱의 런북(`docs/release/`)을 읽는다
 2. 양 스토어의 최신 빌드 번호를 API로 조회해 **가장 큰 번호 + 1**로 pubspec을 올린다. 사람에게 묻던 단계를 조회가 대신한다
@@ -110,7 +110,7 @@ ln -s ~/VsCodeProjects/wonslab-hub/release/ship ~/.claude/skills/ship
 
 빌드 번호를 조회로 정하는 이유는 PC가 두 대이기 때문입니다. pubspec만 보면 다른 PC에서 올린 번호를 모릅니다. Play는 한 번 거부한 번호도 소비된 것으로 보기 때문에 번호가 겹치면 되돌릴 수 없습니다.
 
-## 4. /ship prod — 승인받고 프로덕션으로
+## 4. /wl-deploy prod — 승인받고 프로덕션으로
 
 1. 내보낼 빌드를 정한다: Play 테스트 트랙의 최신 versionCode, ASC의 최신 `VALID` 빌드
 2. 지난 **프로덕션** 이후 바뀐 내용으로 출시 노트를 쓴다 (한국어, Play 한도 500자)
@@ -119,7 +119,7 @@ ln -s ~/VsCodeProjects/wonslab-hub/release/ship ~/.claude/skills/ship
 5. 승인한 것만 `--go`로 실행한다
    - Play: 프로덕션 트랙에 해당 versionCode를 단계 출시 비율로 올린다
    - App Store: 버전을 만들거나 갱신하고, 빌드를 붙이고, "새로운 기능"을 넣고, 심사에 제출한다. 출시 방식은 **승인되면 자동 출시**
-6. 단계 출시를 늘릴 때는 `/ship prod`를 다시 부른다. 같은 versionCode의 비율만 올리고, 이때도 승인을 받는다
+6. 단계 출시를 늘릴 때는 `/wl-deploy prod`를 다시 부른다. 같은 versionCode의 비율만 올리고, 이때도 승인을 받는다
 
 !!! tip "승인 게이트가 두 겹인 이유"
     스크립트는 기본이 dry-run이고, 스킬은 승인 질문에 답이 있어야만 `--go`를 붙입니다. 실수로 스크립트를 직접 실행해도 아무것도 바뀌지 않고, Claude가 절차를 건너뛰어도 스크립트가 막습니다.
@@ -160,7 +160,7 @@ ln -s ~/VsCodeProjects/wonslab-hub/release/ship ~/.claude/skills/ship
 - [[concept-harness-engineering]] — 에이전트가 실수해도 막히게 만드는 장치 (dry-run 기본값과 승인 게이트)
 - [[guide-deploy-mkdocs-firebase]] — 위키 배포 가이드
 
-## 부록. /ship listing — 스토어 등록 정보 갱신 (2026-11-19 구현, 조회·dry-run만 검증)
+## 부록. /wl-deploy listing — 스토어 등록 정보 갱신 (2026-11-19 구현, 조회·dry-run만 검증)
 
 첫 등록은 사람이 한다. 그 뒤 설명·스크린샷 갱신은 두 스토어 모두 API로 할 수 있다.
 
@@ -174,5 +174,5 @@ ln -s ~/VsCodeProjects/wonslab-hub/release/ship ~/.claude/skills/ship
 - 이미지 원본은 앱마다 이미 있는 스크린샷 자동 촬영(integration_test)을 쓴다
 - 흐름: `listing-get`으로 현재 등록 정보를 JSON으로 꺼냄 → Claude가 고침(요청이 없으면 낡은 문구·오타 제안) → `listing-set` dry-run으로 바뀌는 칸만 미리보기 → 승인 → `--go`
 - JSON에서 이미지는 개수(숫자)로 나온다. 숫자는 그대로 두고, 파일 경로 배열로 바꾸면 그 칸 이미지를 통째로 교체한다
-- iOS 이름·부제·설명·키워드·스크린샷은 수정 가능한 버전이 있어야 바뀐다. 없으면 `--version <다음 버전>`으로 새 버전을 만들고, 다음 `/ship prod` 심사 때 공개된다
+- iOS 이름·부제·설명·키워드·스크린샷은 수정 가능한 버전이 있어야 바뀐다. 없으면 `--version <다음 버전>`으로 새 버전을 만들고, 다음 `/wl-deploy prod` 심사 때 공개된다
 - 첫 실행에서 찾은 것: 한 앱의 Play 앱 이름에 오타가 있었다(App Store 쪽은 정상). 두 스토어 문구를 나란히 꺼내 보는 것만으로 잡힌다
