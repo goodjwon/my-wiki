@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">Docker 이미지 배포·확인·롤백 흐름</title>
+  <desc id="d">개발 PC 또는 CI에서 커밋 SHA 태그로 이미지를 빌드하고, 레지스트리에 로그인해 push한다. 운영 서버는 IMAGE_TAG를 새 SHA로 지정한 뒤 docker compose pull로 이미지를 받고 docker compose up -d로 컨테이너를 교체한다. compose ps의 healthy 상태, 로그, /actuator/health 응답으로 확인해 정상이면 태그를 deployed.tag에 기록하고 배포를 마치고, 이상이면 IMAGE_TAG를 이전 SHA로 되돌려 pull과 up -d를 다시 실행하는 것으로 롤백한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .mono{font-size:11.5px;fill:#475569;font-family:ui-monospace, Menlo, Consolas, monospace}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .back{stroke:#ea580c;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="640" rx="14" fill="#ffffff"/>
+
+  <!-- 개발 PC 또는 CI -->
+  <rect class="scope" x="10" y="12" width="620" height="222" rx="12"/>
+  <text class="scopet" x="618" y="32" text-anchor="end">개발 PC 또는 CI</text>
+  <text class="sub" x="618" y="49" text-anchor="end">(부록 H의 Jenkins)</text>
+
+  <!-- 1 빌드 -->
+  <rect class="box" x="150" y="40" width="340" height="50" rx="10"/>
+  <circle cx="174" cy="65" r="11" fill="#6366f1"/><text class="num" x="174" y="69" text-anchor="middle">1</text>
+  <text class="lbl" x="196" y="61">이미지 빌드 · 커밋 SHA 태그</text>
+  <text class="mono" x="196" y="79">docker build -t …/library-api:&lt;sha&gt; .</text>
+  <path class="line" d="M320 90 V104" marker-end="url(#arr)"/>
+
+  <!-- 2 로그인 -->
+  <rect class="box" x="150" y="106" width="340" height="50" rx="10"/>
+  <circle cx="174" cy="131" r="11" fill="#6366f1"/><text class="num" x="174" y="135" text-anchor="middle">2</text>
+  <text class="lbl" x="196" y="127">레지스트리 로그인</text>
+  <text class="mono" x="196" y="145">docker login ghcr.io --password-stdin</text>
+  <path class="line" d="M320 156 V170" marker-end="url(#arr)"/>
+
+  <!-- 3 push -->
+  <rect class="box" x="150" y="172" width="340" height="50" rx="10"/>
+  <circle cx="174" cy="197" r="11" fill="#6366f1"/><text class="num" x="174" y="201" text-anchor="middle">3</text>
+  <text class="lbl" x="196" y="193">이미지 push</text>
+  <text class="mono" x="196" y="211">docker push …/library-api:&lt;sha&gt;</text>
+  <path class="line" d="M320 222 V250" marker-end="url(#arr)"/>
+
+  <!-- 레지스트리 -->
+  <rect class="end" x="150" y="252" width="340" height="44" rx="10"/>
+  <text class="lbl" x="320" y="271" text-anchor="middle">레지스트리 (GHCR · GitLab · Docker Hub)</text>
+  <text class="sub" x="320" y="288" text-anchor="middle">태그별 이미지 보관 — 이전 태그가 롤백 지점</text>
+  <path class="line" d="M320 296 V330" marker-end="url(#arr)"/>
+
+  <!-- 운영 서버 -->
+  <rect class="scope" x="10" y="312" width="620" height="316" rx="12"/>
+  <text class="scopet" x="618" y="332" text-anchor="end">운영 서버</text>
+  <text class="sub" x="618" y="349" text-anchor="end">Ubuntu 24.04</text>
+
+  <!-- 4 pull -->
+  <rect class="box" x="150" y="332" width="340" height="50" rx="10"/>
+  <circle cx="174" cy="357" r="11" fill="#6366f1"/><text class="num" x="174" y="361" text-anchor="middle">4</text>
+  <text class="lbl" x="196" y="353">IMAGE_TAG 지정 → 이미지 받기</text>
+  <text class="mono" x="196" y="371">docker compose pull app</text>
+  <path class="line" d="M320 382 V396" marker-end="url(#arr)"/>
+
+  <!-- 5 up -->
+  <rect class="box" x="150" y="398" width="340" height="50" rx="10"/>
+  <circle cx="174" cy="423" r="11" fill="#6366f1"/><text class="num" x="174" y="427" text-anchor="middle">5</text>
+  <text class="lbl" x="196" y="419">컨테이너 교체</text>
+  <text class="mono" x="196" y="437">docker compose up -d --wait</text>
+  <path class="line" d="M320 448 V462" marker-end="url(#arr)"/>
+
+  <!-- 6 확인 -->
+  <rect class="box" x="150" y="464" width="340" height="50" rx="10"/>
+  <circle cx="174" cy="489" r="11" fill="#6366f1"/><text class="num" x="174" y="493" text-anchor="middle">6</text>
+  <text class="lbl" x="196" y="485">확인 · 상태·로그·헬스</text>
+  <text class="mono" x="196" y="503">ps · logs · curl /actuator/health</text>
+
+  <!-- 분기 -->
+  <path class="line" d="M260 514 V530 H130 V546" marker-end="url(#arr)"/>
+  <path class="line" d="M380 514 V530 H470 V546" marker-end="url(#arr)"/>
+  <rect class="box2" x="30" y="548" width="200" height="56" rx="10"/>
+  <text class="lbl" x="130" y="571" text-anchor="middle">정상 → 배포 완료</text>
+  <text class="sub" x="130" y="590" text-anchor="middle">deployed.tag에 태그 기록</text>
+  <rect class="box3" x="350" y="548" width="240" height="56" rx="10"/>
+  <text class="lbl" x="470" y="571" text-anchor="middle">이상 → 롤백</text>
+  <text class="sub" x="470" y="590" text-anchor="middle">IMAGE_TAG를 이전 SHA로 4·5 반복</text>
+
+  <!-- 롤백 되돌림 화살표 -->
+  <path class="back" d="M590 576 H612 V357 H494" marker-end="url(#arr)"/>
+</svg>

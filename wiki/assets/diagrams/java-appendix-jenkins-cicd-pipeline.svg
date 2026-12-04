@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">Jenkins CI/CD 파이프라인 흐름</title>
+  <desc id="d">개발자가 GitHub 또는 GitLab에 push하면 webhook이 Jenkins를 깨운다. Jenkins는 체크아웃과 빌드·테스트를 모든 브랜치에서 실행하고, main이 아닌 브랜치는 결과만 보고하고 끝낸다. main 브랜치는 이미지를 커밋 SHA 태그로 빌드해 레지스트리에 push하고, 사람의 승인을 기다린다. 승인되면 SSH로 프로덕션 서버에서 docker compose pull과 up을 실행하고 헬스 체크를 반복한다. 정상이면 배포 태그를 기록하고, 실패하면 이전 태그로 롤백한다. 마지막에 post 블록이 결과를 알린다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="720" rx="14" fill="#ffffff"/>
+
+  <!-- Jenkins 범위 -->
+  <rect class="scope" x="10" y="152" width="620" height="556" rx="12"/>
+  <text class="scopet" x="22" y="172">Jenkinsfile이 실행하는 범위</text>
+
+  <!-- 1 push -->
+  <rect class="end" x="120" y="20" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="44" r="11" fill="#64748b"/><text class="num" x="144" y="48" text-anchor="middle">1</text>
+  <text class="lbl" x="166" y="41">git push</text>
+  <text class="sub" x="166" y="58">GitHub 또는 GitLab 저장소</text>
+  <path class="line" d="M280 68 V94" marker-end="url(#arr)"/>
+
+  <!-- 2 webhook -->
+  <rect class="end" x="120" y="96" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="120" r="11" fill="#64748b"/><text class="num" x="144" y="124" text-anchor="middle">2</text>
+  <text class="lbl" x="166" y="117">webhook 호출</text>
+  <text class="sub" x="166" y="134">/github-webhook/ · /gitlab-webhook/post</text>
+  <path class="line" d="M280 144 V184" marker-end="url(#arr)"/>
+
+  <!-- 3 checkout·build·test -->
+  <rect class="box" x="120" y="186" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="210" r="11" fill="#6366f1"/><text class="num" x="144" y="214" text-anchor="middle">3</text>
+  <text class="lbl" x="166" y="207">체크아웃 · 빌드 · 테스트</text>
+  <text class="sub" x="166" y="224">./mvnw verify, junit 리포트 수집</text>
+  <path class="line" d="M440 210 H466" marker-end="url(#arr)"/>
+  <rect class="end" x="468" y="190" width="152" height="40" rx="10"/>
+  <text class="sub" x="544" y="207" text-anchor="middle">main 외 브랜치는</text>
+  <text class="sub" x="544" y="222" text-anchor="middle">결과만 보고하고 끝</text>
+  <path class="line" d="M280 234 V260" marker-end="url(#arr)"/>
+
+  <!-- 4 image -->
+  <rect class="box" x="120" y="262" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="286" r="11" fill="#6366f1"/><text class="num" x="144" y="290" text-anchor="middle">4</text>
+  <text class="lbl" x="166" y="283">이미지 빌드 · push</text>
+  <text class="sub" x="166" y="300">library-api:&lt;커밋 SHA&gt; (main만)</text>
+  <path class="line" d="M280 310 V336" marker-end="url(#arr)"/>
+
+  <!-- 5 input -->
+  <rect class="box" x="120" y="338" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="362" r="11" fill="#6366f1"/><text class="num" x="144" y="366" text-anchor="middle">5</text>
+  <text class="lbl" x="166" y="359">사람의 승인 (input)</text>
+  <text class="sub" x="166" y="376">submitter만 승인 가능</text>
+  <path class="line" d="M440 362 H466" marker-end="url(#arr)"/>
+  <rect class="end" x="468" y="342" width="152" height="40" rx="10"/>
+  <text class="sub" x="544" y="359" text-anchor="middle">거절 · 시간 초과면</text>
+  <text class="sub" x="544" y="374" text-anchor="middle">배포하지 않음</text>
+  <path class="line" d="M280 386 V412" marker-end="url(#arr)"/>
+
+  <!-- 6 deploy -->
+  <rect class="box" x="120" y="414" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="438" r="11" fill="#6366f1"/><text class="num" x="144" y="442" text-anchor="middle">6</text>
+  <text class="lbl" x="166" y="435">프로덕션 배포 (SSH)</text>
+  <text class="sub" x="166" y="452">docker compose pull · up -d</text>
+  <path class="line" d="M280 462 V488" marker-end="url(#arr)"/>
+
+  <!-- 7 health -->
+  <rect class="box" x="120" y="490" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="514" r="11" fill="#6366f1"/><text class="num" x="144" y="518" text-anchor="middle">7</text>
+  <text class="lbl" x="166" y="511">헬스 체크 반복</text>
+  <text class="sub" x="166" y="528">curl /actuator/health → UP?</text>
+
+  <!-- 분기 -->
+  <path class="line" d="M220 538 V556 H150 V562" marker-end="url(#arr)"/>
+  <path class="line" d="M340 538 V556 H410 V562" marker-end="url(#arr)"/>
+  <rect class="box2" x="40" y="564" width="220" height="44" rx="10"/>
+  <text class="lbl" x="150" y="583" text-anchor="middle">정상 · 태그 기록</text>
+  <text class="sub" x="150" y="600" text-anchor="middle">deployed.tag에 새 SHA</text>
+  <rect class="box3" x="300" y="564" width="220" height="44" rx="10"/>
+  <text class="lbl" x="410" y="583" text-anchor="middle">실패 · 롤백</text>
+  <text class="sub" x="410" y="600" text-anchor="middle">이전 태그로 up -d, 빌드 실패</text>
+
+  <!-- 8 post -->
+  <path class="line" d="M150 608 V630 H230 V638" marker-end="url(#arr)"/>
+  <path class="line" d="M410 608 V630 H330 V638" marker-end="url(#arr)"/>
+  <rect class="end" x="120" y="640" width="320" height="48" rx="10"/>
+  <circle cx="144" cy="664" r="11" fill="#64748b"/><text class="num" x="144" y="668" text-anchor="middle">8</text>
+  <text class="lbl" x="166" y="661">post · 결과 알림</text>
+  <text class="sub" x="166" y="678">always · failure 블록</text>
+</svg>

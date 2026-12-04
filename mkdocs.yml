@@ -153,6 +153,8 @@ nav:
       - "D. 용어와 면접 질문": java-appendix-terms-interview.md
       - "E. CS 기초": java-appendix-cs-basics.md
       - "F. Git·GitHub·포트폴리오": java-appendix-dev-tools.md
+      - "G. Docker 배포": java-appendix-docker.md
+      - "H. Jenkins CI/CD": java-appendix-jenkins-cicd.md
     - 도구·원본:
       - JVM: entity-jvm.md
       - Querydsl: entity-querydsl.md

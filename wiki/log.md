@@ -4,6 +4,11 @@ title: Wons Wiki 로그
 
 # Wiki Log
 
+## [2026-12-04] create | 부록 G Docker · 부록 H Jenkins CI/CD
+- [[java-appendix-docker]]: 과제 2(도서 대여 API)를 멀티 스테이지 Dockerfile·compose.yaml(app+MySQL 8.4, 헬스체크)로 컨테이너화, Ubuntu 설치, 레지스트리 배포·롤백, 확인 명령 치트시트, 문제 12행. 로컬 Docker로 빌드·기동·헬스·롤백·OOMKilled 실측.
+- [[java-appendix-jenkins-cicd]]: Jenkins LTS 설치(2026 키), 플러그인·크리덴셜, GitHub·GitLab webhook 연동, Jenkinsfile(빌드·테스트→이미지 push→main 승인→SSH 배포→헬스 확인→롤백), 서버 체크리스트, Actions·GitLab CI 비교. 공식 문서 기준, Jenkins 실행 검증은 미실시.
+- 두 부록 공통 계약: ghcr.io/example-org/library-api:${IMAGE_TAG}, 태그=커밋 SHA 12자리, /opt/library-api, deployed.tag, 8080·/actuator/health.
+
 ## [2026-12-04] diagram | 실행 흐름 다이어그램 SVG 전환 (위키 전체)
 - 규칙 추가: [[guide-wiki-authoring-standards]] 1-0 "실행 흐름·처리 순서는 SVG"(템플릿 ch07-jdbc-flow.svg, 흰 배경 내장, title·desc, 본문 근거만).
 - 후보 71곳(텍스트 화살표 63·Mermaid 8) 분류 → 흐름 35곳을 SVG로(Java·Spring 12, 강의 11, 하네스·운영·개념 11, entity-jvm 1). 2차: 화살표 기호 없는 상자·▶ 표기 블록 재스캔으로 7곳 추가(TDD 1장 RGR 순환, 오브젝트 2장 협력 사슬, 리팩터링 2장 테스트·리팩터링·CI 순환, HTTP HOL 4개) — 총 42개. 디렉터리 트리·출력 예시·체크리스트·분류표 등 36곳은 텍스트 유지.

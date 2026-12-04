@@ -35,6 +35,8 @@ updated: 2026-12-04
 | Spring Security 용어가 헷갈리거나, 면접형 질문으로 빠르게 점검할 때 | 부록 D. [[java-appendix-terms-interview]] |
 | JVM·메모리·CPU, 소켓·HTTP·DNS·TLS 같은 CS 기초가 막힐 때 | 부록 E. [[java-appendix-cs-basics]] |
 | Git 사용, 이슈·브랜치·커밋·라벨·Projects 흐름이 헷갈리거나 결과물을 포트폴리오로 정리할 때 | 부록 F. [[java-appendix-dev-tools]] |
+| 과제 2를 Docker 이미지로 만들어 서버에 배포하고, 컨테이너 상태·로그·헬스를 확인할 때 | 부록 G. [[java-appendix-docker]] |
+| 테스트·이미지 빌드·승인·프로덕션 배포를 Jenkins와 GitHub·GitLab webhook으로 자동화할 때 | 부록 H. [[java-appendix-jenkins-cicd]] |
 
 ### 실습 — 직접 해 보는 자료
 
