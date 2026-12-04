@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, learning-path, curriculum, index]
 sources: [java-study/]
 created: 2026-06-29
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # Java 학습 경로 — 3단계 로드맵
@@ -21,11 +21,11 @@ updated: 2026-10-24
 
 | 단계 | 챕터 | 트랙(학습 코스) | 마무리 실습(과제) |
 |------|------|----------------|------------------|
-| 1단계 Java Core | [[java-study-ch01]] 환경과 실행 · [[java-study-ch02]] Java 문법과 객체 · [[java-study-ch03]] 컬렉션과 함수형 | [[guide-java-track1-basics]] | 챕터 실전문제 (2.9·3.8) |
+| 1단계 Java Core | [[java-study-ch01]] 환경과 실행 · [[java-study-ch02]] Java 문법과 객체 · [[java-study-ch03]] 컬렉션과 함수형 | [[guide-java-track1-basics]] | 연습문제 [[guide-java-practice-core-drills]] |
 | 1단계 Java Core | [[java-study-ch04]] 객체지향 설계와 패턴 | [[guide-java-track2-design]] | 🧪 [[guide-java-practice-core]] |
-| 1단계 Java Core | [[java-study-ch05]] 입출력과 네트워크 | [[guide-java-track3-io-network]] | 챕터 실전문제 (5.8·5.9) |
-| 2단계 Spring & 웹 | [[java-study-ch06]] Spring과 프로젝트 실행 · [[java-study-ch07]] 데이터 접근과 SQL · [[java-study-ch08]] 서버와 인증 (+ [[java-study-ch09]] 테스트와 품질) | [[guide-java-track4-spring-web]] | 🧪 [[guide-java-practice-spring-library]] |
-| 3단계 고급·품질 | [[java-study-ch09]] 테스트와 품질 · [[java-study-ch10]] JVM과 성능 · [[java-study-ch11]] 부록 | [[guide-java-track5-deep-dive]] | 🧪 [[guide-java-practice-layered-quotation]] |
+| 1단계 Java Core | [[java-study-ch05]] 입출력과 네트워크 | [[guide-java-track3-io-network]] | 파일 처리 실전문제 [[guide-java-practice-io-files]] |
+| 2단계 Spring & 웹 | [[java-study-ch06]] Spring과 프로젝트 실행 · [[java-study-ch07]] DB 기초·JDBC·설계·SQL·최적화·Querydsl·조회 전략 · [[java-study-ch08]] 서버와 인증 (+ [[java-study-ch09]] 테스트와 품질) | [[guide-java-track4-spring-web]] | 🧪 [[guide-java-practice-spring-library]] · SQL 연습 [[guide-java-practice-sql]] · Querydsl 심화 [[guide-java-querydsl-deep-dive]] |
+| 3단계 고급·품질 | [[java-study-ch09]] 테스트와 품질 · [[java-study-ch10]] JVM·메모리·동시성 · [[java-study-ch11]] 부록 안내(부록 A~F) | [[guide-java-track5-deep-dive]] | 🧪 [[guide-java-practice-layered-quotation]] · JVM 워크북 [[guide-java-practice-jvm-workbook]] · 미니 프로젝트 [[guide-java-mini-projects]] |
 
 T4는 Spring과 함께 테스트(ch09)를 다루므로 괄호 안 챕터는 3단계 소속이지만 T4에서 먼저 만납니다.
 

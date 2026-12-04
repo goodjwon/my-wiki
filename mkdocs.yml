@@ -7,6 +7,7 @@ docs_dir: docs
 
 # nav 밖 문서: 저자용 운영 메모·로그와 entity 페이지에서 링크로만 쓰는 얇은 원본 요약
 not_in_nav: |
+  /java-legacy-jsp-servlet.md
   /log.md
   /backlog.md
   /plan-*.md
@@ -98,50 +99,60 @@ nav:
   - 홈: index.md
   - Java·Spring:
     - 학습 경로: guide-java-learning-path.md
+    - "0장 안내": java-study-ch00.md
     - 1단계 — Java Core:
-      - 안내: java-study-ch00.md
-      - 환경과 실행: java-study-ch01.md
-      - Java 문법과 객체: java-study-ch02.md
-      - 컬렉션과 함수형: java-study-ch03.md
-      - 객체지향 설계와 패턴: java-study-ch04.md
-      - 입출력과 네트워크: java-study-ch05.md
-    - 2단계 — Spring·웹:
-      - Spring과 프로젝트 실행: java-study-ch06.md
-      - 데이터 접근과 SQL: java-study-ch07.md
-      - 서버와 인증: java-study-ch08.md
-    - 3단계 — 고급·품질:
-      - 테스트와 품질: java-study-ch09.md
-      - JVM과 성능: java-study-ch10.md
-      - 부록: java-study-ch11.md
-    - 빠른 참조 부록:
-      - "A. 애너테이션 모음": java-appendix-annotations.md
-      - "B. JPA 문제와 해결": java-appendix-jpa-problems.md
-      - "C. 자주 쓰는 라이브러리": java-appendix-libraries.md
-    - 학습 코스:
-      - "T1. Java 기초 다지기": guide-java-track1-basics.md
-      - "T2. 객체지향 설계":
-        - 코스 안내: guide-java-track2-design.md
+      - "1장 환경과 실행": java-study-ch01.md
+      - "2장 Java 문법과 객체": java-study-ch02.md
+      - "3장 컬렉션과 함수형": java-study-ch03.md
+      - "4장 객체지향 설계와 패턴": java-study-ch04.md
+      - "5장 입출력과 네트워크": java-study-ch05.md
+      - 실습:
+        - "T1. Java 기초 다지기": guide-java-track1-basics.md
+        - "T2. 객체지향 설계": guide-java-track2-design.md
         - "과제 1. 주문 처리 콘솔": guide-java-practice-core.md
-      - "T3. 입출력과 네트워크": guide-java-track3-io-network.md
-      - "T4. Spring 웹":
-        - 코스 안내: guide-java-track4-spring-web.md
+        - "T3. 입출력과 네트워크": guide-java-track3-io-network.md
+        - "연습문제 — 객체지향·알고리즘·함수형": guide-java-practice-core-drills.md
+        - "연습문제 — 파일·입출력 설계": guide-java-practice-io-files.md
+      - 더 깊이:
+        - 표준 함수형 인터페이스: concept-functional-interfaces.md
+        - 제네릭 PECS: concept-generics-pecs.md
+        - JSpecify Null Safety: concept-jspecify-null-safety.md
+        - Java 직렬화 위험: concept-java-serialization-risk.md
+    - 2단계 — Spring·웹:
+      - "6장 Spring과 프로젝트 실행": java-study-ch06.md
+      - "7장 데이터 접근과 SQL": java-study-ch07.md
+      - "8장 서버와 인증": java-study-ch08.md
+      - 실습:
+        - "T4. Spring 웹": guide-java-track4-spring-web.md
         - "과제 2. 도서 대여 API": guide-java-practice-spring-library.md
         - "과제 2-2. 도서 대여 화면": guide-java-practice-library-ui.md
         - "과제 2-3. API·화면 병합": guide-java-practice-library-merge.md
         - "과제 2-4. 외부 도서 검색": guide-java-practice-library-book-search.md
-      - "T5. 심화·워크북·종합":
-        - 코스 안내: guide-java-track5-deep-dive.md
+        - "DB 설계 시나리오와 SQL 연습": guide-java-practice-sql.md
+      - 더 깊이:
+        - Spring Core: concept-spring-core.md
+        - "@Transactional 롤백": concept-transactional-rollback-policy.md
+        - JPA Enum 매핑: concept-jpa-enum-mapping.md
+        - API Versioning: concept-api-versioning.md
+        - API 하위 호환성: concept-api-backward-compatibility.md
+        - "Querydsl 실전 구성": guide-java-querydsl-deep-dive.md
+        - "외장 Tomcat과 WAR 배포": guide-java-tomcat-war-deploy.md
+    - 3단계 — 고급·품질:
+      - "9장 테스트와 품질": java-study-ch09.md
+      - "10장 JVM·메모리·동시성": java-study-ch10.md
+      - 실습:
+        - "T5. 심화·워크북·종합": guide-java-track5-deep-dive.md
         - "과제 3. 견적·계약 업무": guide-java-practice-layered-quotation.md
-    - 개념 레퍼런스:
-      - Spring Core: concept-spring-core.md
-      - "@Transactional 롤백": concept-transactional-rollback-policy.md
-      - API Versioning: concept-api-versioning.md
-      - API 하위 호환성: concept-api-backward-compatibility.md
-      - JSpecify Null Safety: concept-jspecify-null-safety.md
-      - JPA Enum 매핑: concept-jpa-enum-mapping.md
-      - 표준 함수형 인터페이스: concept-functional-interfaces.md
-      - 제네릭 PECS: concept-generics-pecs.md
-      - Java 직렬화 위험: concept-java-serialization-risk.md
+        - JVM 워크북: guide-java-practice-jvm-workbook.md
+        - 미니 프로젝트 모음: guide-java-mini-projects.md
+    - 부록:
+      - 부록 안내: java-study-ch11.md
+      - "A. 애너테이션 모음": java-appendix-annotations.md
+      - "B. JPA 문제와 해결": java-appendix-jpa-problems.md
+      - "C. 자주 쓰는 라이브러리": java-appendix-libraries.md
+      - "D. 용어와 면접 질문": java-appendix-terms-interview.md
+      - "E. CS 기초": java-appendix-cs-basics.md
+      - "F. Git·GitHub·포트폴리오": java-appendix-dev-tools.md
     - 도구·원본:
       - JVM: entity-jvm.md
       - Querydsl: entity-querydsl.md

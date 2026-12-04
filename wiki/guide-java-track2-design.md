@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, learning-path, track2, design-patterns]
 sources: [java-study/]
 created: 2026-06-29
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Java 학습 경로 T2 — 객체지향 설계로 응용
@@ -68,7 +68,7 @@ updated: 2026-09-28
 **보충 연습** (챕터 실전문제, 시간이 남으면):
 
 - 4.9 전략 패턴 실전문제 — `if-else` 덩어리를 전략 객체로 분리 → [[java-study-ch04]]
-- 11.26-1 메모 앱 — 저장 방식을 전략으로 갈아끼우도록 확장 → [[java-study-ch11]]
+- 메모 앱 — 저장 방식을 전략으로 갈아끼우도록 확장 → [[guide-java-mini-projects]] 3절
 
 ---
 

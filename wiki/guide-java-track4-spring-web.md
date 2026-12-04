@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, learning-path, track4, spring, jpa, security, test]
 sources: [java-study/]
 created: 2026-06-29
-updated: 2026-09-29
+updated: 2026-12-04
 ---
 
 # Java 학습 경로 T4 — Spring 웹 애플리케이션
@@ -31,9 +31,10 @@ updated: 2026-09-29
 ### ② 데이터 접근과 SQL (ch07)
 | 순서 | 문서 | 한 줄 |
 |------|------|------|
-| 7.0~7.3 | DB 설계·SQL·쿼리 최적화 | 정규화·인덱스·실행계획 |
-| 7.4~7.10 | Querydsl 도입~페이징 | 타입 안전 동적 쿼리 (→ [[entity-querydsl]]) |
-| 7.12 | SQL 연습 문제 | 🛠 손풀기 |
+| 7.1~7.3 | DBMS·트랜잭션·JDBC 기초 | DB와 직접 대화하는 바닥부터 |
+| 7.4~7.6 | DB 설계·SQL·쿼리 최적화 | 정규화·인덱스·실행계획 |
+| 7.7~7.8 | Querydsl·조회 전략(페이징) | 타입 안전 동적 쿼리 (→ [[entity-querydsl]] · 심화 [[guide-java-querydsl-deep-dive]]) |
+| 실습 | SQL 연습 문제 ([[guide-java-practice-sql]] 2절) | 🛠 손풀기 |
 
 ### ③ 서버와 인증 (ch08)
 | 순서 | 문서 | 한 줄 |
@@ -96,8 +97,6 @@ updated: 2026-09-29
 
 **보충 연습** (챕터 실전문제, 시간이 남으면):
 
-- 11.22 도서 주문 및 대여 시스템 — 주문 생성과 재고 차감을 한 트랜잭션으로 → [[java-study-ch11]]
-- 11.20 레거시 실습 — 테스트로 안전망을 깔고 점진적으로 개선 → [[java-study-ch11]]
 - 8.3 인증 curl 왕복 — 과제 2에 Spring Security를 붙이는 확장 → [[java-study-ch08]]
 
 ---

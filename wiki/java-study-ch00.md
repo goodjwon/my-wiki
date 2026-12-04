@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch00]
 sources: [java-study/java-study-ch00-안내.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 안내
@@ -30,7 +30,7 @@ updated: 2026-09-28
 |------|------|----------|
 | 1단계 Java Core | [[java-study-ch01]] ~ [[java-study-ch05]] | 환경·문법·컬렉션·객체지향 설계·입출력 |
 | 2단계 Spring & 웹 | [[java-study-ch06]] ~ [[java-study-ch08]] | Spring·데이터 접근·서버와 인증 |
-| 3단계 고급·품질 | [[java-study-ch09]] ~ [[java-study-ch11]] | 테스트·JVM과 성능·부록 |
+| 3단계 고급·품질 | [[java-study-ch09]] ~ [[java-study-ch11]] | 테스트·JVM과 성능·부록 안내(부록 A~F와 실습 페이지) |
 
 앞 단계가 뒷 단계의 전제이므로 순서대로 읽는 것을 권장합니다.
 

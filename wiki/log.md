@@ -4,6 +4,12 @@ title: Wons Wiki 로그
 
 # Wiki Log
 
+## [2026-12-04] restructure | Java 교재 흐름 정리 — 독자 기준 재배치
+- 원칙: 장 = 개념 흐름만, 연습문제·풀이·과제는 실습 페이지로 이동(삭제 아님), 찾아보는 자료는 부록, 낡은 자료는 보관(noindex).
+- 장 분량: ch02 2482→1498, ch03 2019→1084, ch05 4669→1130, ch07 3114→1565(DB 기초·JDBC 흡수, Querydsl 1800→317줄), ch08 1137→778, ch11 4199→71(부록 안내 페이지), ch10에 10.3 동시성 기초.
+- 신규: 실습 [[guide-java-practice-core-drills]]·[[guide-java-practice-io-files]]·[[guide-java-practice-sql]]·[[guide-java-practice-jvm-workbook]]·[[guide-java-mini-projects]], 심화 [[guide-java-querydsl-deep-dive]]·[[guide-java-tomcat-war-deploy]], 부록 [[java-appendix-terms-interview]]·[[java-appendix-cs-basics]]·[[java-appendix-dev-tools]], 보관 [[java-legacy-jsp-servlet]]. 11.20 원고 메타 문서·11.22 내용 없는 허브는 삭제.
+- nav: 단계마다 챕터 + 실습 + 더 깊이(개념), 부록 A~F 그룹.
+
 ## [2026-12-04] create+fix | Java 교재 유효성 감사·빠른 참조 부록 A·B·C
 - 기준: Java 21 · Spring Boot 4.1(Framework 7.0, Hibernate 7.4, JUnit Jupiter 6, Jackson 3). 1~11장 감사(Boot 4.1.3 실측 빌드 포함) — 오류·낡은 내용 약 45건 수정(Gradle app/ 경로, starter-aop→aspectj, JUnit 6, Querydsl 원 프로젝트 정체·OpenFeign 포크·CVE 안내, Hibernate 7.4 fetch join 페이징, 깨진 링크 등).
 - 신규: [[java-appendix-annotations]](약 90종), [[java-appendix-jpa-problems]](16개 문제), [[java-appendix-libraries]](26개). 교재·개념·실습 페이지에서 역링크.

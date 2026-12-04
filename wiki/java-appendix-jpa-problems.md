@@ -125,10 +125,10 @@ List<Loan> findAllWithMemberAndBook();
 
 | 교재·실습 | 위치 |
 |----------|------|
-| N+1 첫 정의 | [[java-study-ch07]] 7.2 "왜 SQL 기본기가 먼저 필요한가" |
-| ORM 연결 목록·페치 조인 소개 | [[java-study-ch07]] 7.3 "ORM과 연결해서 보기", 7.5 페치 조인 |
-| fetch join 메서드 비교 | [[java-study-ch07]] 7.10 (`findAllWithMemberAndBook`) |
-| N+1은 조회 전략 문제 | [[java-study-ch07]] 7.10 "8. N+1은 Querydsl 문법 문제가 아닙니다" |
+| N+1 첫 정의 | [[java-study-ch07]] 7.5 "왜 SQL 기본기가 먼저 필요한가" |
+| ORM 연결 목록·페치 조인 소개 | [[java-study-ch07]] 7.6 "ORM과 연결해서 보기", [[guide-java-querydsl-deep-dive]] 2절 페치 조인 |
+| fetch join 메서드 비교 | [[guide-java-querydsl-deep-dive]] 7절 (`findAllWithMemberAndBook`) |
+| N+1은 조회 전략 문제 | [[java-study-ch07]] 7.8 "8. N+1은 Querydsl 문법 문제가 아닙니다" |
 | `@EntityGraph` 실습·로그 비교 도전 과제 | [[guide-java-practice-library-merge]] 2장, 도전 과제 1 |
 
 ## B-2. fetch join + 페이징 {#b2}
@@ -150,7 +150,7 @@ List<Loan> findAllWithMemberAndBook();
 
 | 선택지 | 언제 |
 |--------|------|
-| 목록은 DTO projection + 필요한 조인만 | 목록 API의 기본값 (교재 7.10 권장과 같음) |
+| 목록은 DTO projection + 필요한 조인만 | 목록 API의 기본값 (교재 7.8 권장과 같음) |
 | 부모만 페이징 조회 → 컬렉션은 배치 페치(B-14) | Boot 4.0 이하, 또는 컬렉션이 커서 조인 행 폭증이 부담될 때 |
 | 부모 ID만 페이징 조회 → `where id in :ids` + fetch join 2차 쿼리 | 정렬·페이지가 정확해야 하고 컬렉션도 한 번에 필요할 때 |
 | Hibernate 7.4의 DB 페이징 그대로 사용 | Boot 4.1 이상이고 SQL 로그에서 `limit`이 들어간 것을 확인했을 때 |
@@ -159,8 +159,8 @@ Spring Data JPA에서 fetch join JPQL에 `Page<T>`를 반환하면 count 쿼리�
 
 | 교재·실습 | 위치 |
 |----------|------|
-| fetch join과 페이징 충돌 언급 | [[java-study-ch07]] 7.3 "ORM과 연결해서 보기", 7.5 |
-| 상세·목록 구분, 목록은 DTO | [[java-study-ch07]] 7.10 "5. fetch join은 상세 조회와 목록 조회를 구분해서 씁니다", "6.", "자주 하는 실수" |
+| fetch join과 페이징 충돌 언급 | [[java-study-ch07]] 7.6 "ORM과 연결해서 보기", [[guide-java-querydsl-deep-dive]] 2절 |
+| 상세·목록 구분, 목록은 DTO | [[java-study-ch07]] 7.8 "5. fetch join은 상세 조회와 목록 조회를 구분해서 씁니다", "6.", "자주 하는 실수" |
 
 ## B-3. MultipleBagFetchException {#b3}
 
@@ -496,7 +496,7 @@ private List<Loan> loans = new ArrayList<>();
 | `@BatchSize` (엔티티 클래스·컬렉션 필드) | 특정 연관만 |
 | `hibernate.use_subselect_fetch` / `@Fetch(FetchMode.SUBSELECT)` | 첫 쿼리를 서브쿼리로 다시 써서 컬렉션을 한 번에 |
 
-Hibernate 문서는 배치 페치가 N+1을 "완화하지만 해결하지는 않는다"고 하고, 진짜 해결은 조인 페치이며 배치 페치는 조인하면 곱집합이 너무 커지는 드문 경우의 최선이라고 설명합니다. 배치 크기에 대한 공식 권장 숫자는 없습니다("1보다 큰 적절한 값"). 교재 7.10은 "배치 크기 최적화 검토"를 한 줄로만 언급합니다.
+Hibernate 문서는 배치 페치가 N+1을 "완화하지만 해결하지는 않는다"고 하고, 진짜 해결은 조인 페치이며 배치 페치는 조인하면 곱집합이 너무 커지는 드문 경우의 최선이라고 설명합니다. 배치 크기에 대한 공식 권장 숫자는 없습니다("1보다 큰 적절한 값"). 교재 7.8은 "배치 크기 최적화 검토"를 한 줄로만 언급합니다.
 
 ## B-15. 벌크 연산 후 영속성 컨텍스트 불일치 {#b15}
 
@@ -593,7 +593,7 @@ grep -rn "@Modifying" src/main/java | grep -v "clearAutomatically"
 
 ## 원본 출처
 
-- 교재·실습: [[java-study-ch07]] 7.2·7.3·7.5·7.10, [[java-study-ch04]] 4.5, [[guide-java-practice-spring-library]], [[guide-java-practice-library-merge]], [[guide-java-practice-library-book-search]], [[guide-java-practice-layered-quotation]]
+- 교재·실습: [[java-study-ch07]] 7.5·7.6·7.8, [[guide-java-querydsl-deep-dive]] 2·7절, [[java-study-ch04]] 4.5, [[guide-java-practice-spring-library]], [[guide-java-practice-library-merge]], [[guide-java-practice-library-book-search]], [[guide-java-practice-layered-quotation]]
 - Hibernate 7.4 소개서 (N+1, 배치·서브셀렉트 페치, 연관 기본 fetch, 소유 측, equals/hashCode, 영속성 컨텍스트, 낙관적 락, SQL 로그, 통계): [Hibernate ORM 7.4 Introduction](https://docs.hibernate.org/orm/7.4/introduction/html_single/Hibernate_Introduction.html)
 - Hibernate 7.4 사용자 가이드 (bag, 양방향 헬퍼 메서드, join fetch 중복 제거, limit과 fetch join, 벌크 UPDATE/DELETE, `fail_on_pagination_over_collection_fetch`): [Hibernate ORM 7.4 User Guide](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html)
 - Hibernate 7.4 새 기능 (Limits and Fetch Joins): [What's New in 7.4](https://docs.hibernate.org/orm/7.4/whats-new/whats-new.html)

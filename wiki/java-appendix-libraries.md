@@ -133,8 +133,8 @@ try (Response response = client.newCall(request).execute()) {
 
 | 이름 | 무엇 | 언제 쓰나 | 쓰지 말 때 | 교재 |
 |------|------|----------|-----------|------|
-| Jackson | 자바 객체 ↔ JSON 변환. Spring MVC 요청·응답 변환의 기본값 | Spring 앱이면 사실상 항상 — 이미 들어와 있습니다 | 따로 추가할 일은 거의 없습니다 | [java-study-ch05](java-study-ch05.md) 5.9-1 |
-| Gson | Google의 JSON 라이브러리. 설정이 적고 단독 jar로 가벼움 | Spring 밖의 작은 CLI·라이브러리 | Spring 앱 — Jackson과 두 개를 섞으면 날짜·null 처리 규칙이 갈립니다 | [java-study-ch05](java-study-ch05.md) 5.7 |
+| Jackson | 자바 객체 ↔ JSON 변환. Spring MVC 요청·응답 변환의 기본값 | Spring 앱이면 사실상 항상 — 이미 들어와 있습니다 | 따로 추가할 일은 거의 없습니다 | [guide-java-practice-io-files](guide-java-practice-io-files.md) 3-1절 |
+| Gson | Google의 JSON 라이브러리. 설정이 적고 단독 jar로 가벼움 | Spring 밖의 작은 CLI·라이브러리 | Spring 앱 — Jackson과 두 개를 섞으면 날짜·null 처리 규칙이 갈립니다 | [guide-java-practice-io-files](guide-java-practice-io-files.md) 1절 |
 
 > **Boot 4의 Jackson 3 전환 (2026-12 확인)**: Boot 4.0 마이그레이션 가이드에 따르면 Boot 4는 Jackson 3을 기본 JSON 라이브러리로 씁니다. 바뀌는 점은 다음과 같습니다.
 
@@ -304,7 +304,7 @@ void 도메인은_스프링에_의존하지_않는다() {
 | HikariCP | JDBC 커넥션 풀. `spring-boot-starter-jdbc`·`data-jpa`의 기본 풀 | 자동으로 들어옵니다 — 설정만 조정 | 다른 풀로 바꿀 이유는 거의 없습니다 | [concept-db-connection-pool](concept-db-connection-pool.md) |
 | Flyway | 버전 번호가 붙은 SQL 파일로 스키마 변경을 순서대로 적용 | 운영 DB 스키마를 코드와 함께 관리할 때(`ddl-auto` 대신) | 매번 지우고 다시 만드는 학습용 H2 | 없음 |
 | Liquibase | 변경 묶음(changeset)을 YAML·XML·SQL로 기술해 적용 | 여러 DB 종류를 하나의 변경 기술로 지원하거나 롤백 기술이 필요할 때 | SQL 파일만으로 충분한 단일 DB 프로젝트 — Flyway가 단순합니다 | 없음 |
-| Querydsl | 엔티티에서 생성한 Q타입으로 타입 안전한 JPQL 작성 | 동적 조건·DTO 프로젝션이 많은 조회 | 단순 CRUD — Spring Data JPA 메서드 쿼리로 충분합니다 | [java-study-ch07](java-study-ch07.md) 7.4~7.10 |
+| Querydsl | 엔티티에서 생성한 Q타입으로 타입 안전한 JPQL 작성 | 동적 조건·DTO 프로젝션이 많은 조회 | 단순 CRUD — Spring Data JPA 메서드 쿼리로 충분합니다 | [java-study-ch07](java-study-ch07.md) 7.7~7.8, [guide-java-querydsl-deep-dive](guide-java-querydsl-deep-dive.md) |
 | MyBatis | SQL을 XML·애너테이션 매퍼에 직접 쓰고 결과를 객체로 매핑 | 복잡한 SQL·통계 쿼리가 중심이거나 DB 팀이 SQL을 관리할 때 | 엔티티 상태 변경 중심의 도메인 — JPA가 맞습니다 | [guide-java-practice-layered-quotation](guide-java-practice-layered-quotation.md) 3단계 |
 
 > **Querydsl 상태 (2026-12 확인)**: 원 프로젝트(`com.querydsl`, GitHub `querydsl/querydsl`)는 보관(archived) 처리되지는 않았지만, Maven Central의 마지막 릴리스가 **5.1.0(2024-01-29)** 입니다. OpenFeign 조직이 포크(`io.github.openfeign.querydsl`)를 만들어 유지하고 있고, README는 원 프로젝트를 "at best stale"이라고 설명합니다. 포크의 최신 안정판은 **7.7(2026-09-23)** 이고 Hibernate 7.4 기준으로 빌드됩니다. 포크는 Java 패키지(`com.querydsl.*`)와 아티팩트 이름을 그대로 두고 그룹 ID만 바꿨으므로 소스 코드 import는 바꾸지 않아도 됩니다. Boot 4.1·4.2는 원 프로젝트 `com.querydsl` 5.1.0만 버전 관리하고, 포크는 관리하지 않습니다.
@@ -324,7 +324,7 @@ annotationProcessor 'io.github.openfeign.querydsl:querydsl-apt:7.7:jpa'
 implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:4.1.0' // MyBatis — Boot 4.1용 (4.0.x는 Boot 4.0용)
 ```
 
-Boot 4.0 마이그레이션 가이드에 따르면 Boot 3까지는 `flyway-core`·`liquibase-core`만 넣어도 자동 구성됐지만, Boot 4부터는 `spring-boot-starter-flyway`·`spring-boot-starter-liquibase`로 바꿔야 합니다. Flyway는 인메모리·파일 DB만 스타터로 충분하고, 그 밖의 DB는 DB별 모듈이 필요합니다. 교재 [java-study-ch07](java-study-ch07.md) 7.4-1은 원 프로젝트 좌표(`com.querydsl:...:5.1.0:jakarta`)로 실습합니다. 포크로 옮길 때는 그룹 ID를 바꾸고, `querydsl-jpa`의 `jakarta` classifier를 빼고, `querydsl-apt`의 classifier를 `jpa`로 바꿉니다(포크 6.0부터 Jakarta가 기본).
+Boot 4.0 마이그레이션 가이드에 따르면 Boot 3까지는 `flyway-core`·`liquibase-core`만 넣어도 자동 구성됐지만, Boot 4부터는 `spring-boot-starter-flyway`·`spring-boot-starter-liquibase`로 바꿔야 합니다. Flyway는 인메모리·파일 DB만 스타터로 충분하고, 그 밖의 DB는 DB별 모듈이 필요합니다. 교재 [guide-java-querydsl-deep-dive](guide-java-querydsl-deep-dive.md) 1절은 원 프로젝트 좌표(`com.querydsl:...:5.1.0:jakarta`)로 실습합니다. 포크로 옮길 때는 그룹 ID를 바꾸고, `querydsl-jpa`의 `jakarta` classifier를 빼고, `querydsl-apt`의 classifier를 `jpa`로 바꿉니다(포크 6.0부터 Jakarta가 기본).
 
 **최소 예제** — HikariCP 설정(`application.yml`):
 
@@ -387,7 +387,7 @@ implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
 
 | 이름 | 무엇 | 언제 쓰나 | 쓰지 말 때 | 교재 |
 |------|------|----------|-----------|------|
-| Lombok | 애너테이션으로 getter·생성자·로거 등 반복 코드를 컴파일 시 생성 | JPA 엔티티(`@Getter`, `@NoArgsConstructor(access = PROTECTED)`), `@Slf4j` 로거, `@RequiredArgsConstructor` 생성자 주입 | DTO·값 객체 — Java record가 언어 기본 기능으로 같은 일을 합니다. 엔티티에 `@Data`·`@Setter`는 피합니다 | [java-study-ch06](java-study-ch06.md) 6.1, [java-study-ch07](java-study-ch07.md) 7.4-1 |
+| Lombok | 애너테이션으로 getter·생성자·로거 등 반복 코드를 컴파일 시 생성 | JPA 엔티티(`@Getter`, `@NoArgsConstructor(access = PROTECTED)`), `@Slf4j` 로거, `@RequiredArgsConstructor` 생성자 주입 | DTO·값 객체 — Java record가 언어 기본 기능으로 같은 일을 합니다. 엔티티에 `@Data`·`@Setter`는 피합니다 | [java-study-ch06](java-study-ch06.md) 6.1, [guide-java-querydsl-deep-dive](guide-java-querydsl-deep-dive.md) 1절 |
 | Apache Commons Lang3 | `StringUtils`·`ObjectUtils` 등 null 안전 유틸 | `isBlank`·`abbreviate`처럼 JDK에 딱 맞는 메서드가 없는 처리가 반복될 때 | JDK 11+에 있는 기능 — `String.isBlank()`, `Objects.requireNonNullElse()` 등 | [java-study-ch06](java-study-ch06.md) 6.2 |
 | Guava | Google의 컬렉션·캐시·문자열 유틸 | `Multimap`·`ImmutableXxx`·`Splitter` 등이 필요할 때 | 불변 리스트는 `List.of()`, 로컬 캐시는 Caffeine(Guava 캐시의 후속, Boot 문서 표현)으로 충분합니다 | [java-study-ch01](java-study-ch01.md) 1.2 |
 
@@ -400,7 +400,7 @@ implementation 'org.apache.commons:commons-lang3'       // Boot가 버전 관리
 implementation 'com.google.guava:guava:33.8.0-jre'       // Boot 관리 밖
 ```
 
-> **Lombok과 다른 애너테이션 프로세서**: Maven에서 `annotationProcessorPaths`에 Lombok을 명시하면 클래스패스의 프로세서 자동 발견이 꺼집니다. Querydsl·MapStruct 프로세서도 같은 목록에 등록해야 합니다 — [java-study-ch07](java-study-ch07.md) 7.4-1이 이 함정을 자세히 다룹니다.
+> **Lombok과 다른 애너테이션 프로세서**: Maven에서 `annotationProcessorPaths`에 Lombok을 명시하면 클래스패스의 프로세서 자동 발견이 꺼집니다. Querydsl·MapStruct 프로세서도 같은 목록에 등록해야 합니다 — [java-study-ch07](java-study-ch07.md) 7.7이 이 함정을 자세히 다룹니다.
 
 **최소 예제** — Lombok으로 쓴 JPA 엔티티:
 
@@ -430,7 +430,7 @@ StringUtils.abbreviate("이펙티브 자바 3판", 8);   // "이펙티브 ..." �
 
 | 무엇 | 언제 쓰나 | 쓰지 말 때 | 교재 |
 |------|----------|-----------|------|
-| 엑셀(`.xlsx`·`.xls`)·워드·파워포인트 파일 읽기·쓰기 | 업무 담당자가 엑셀로 주고받는 업로드·다운로드 | 서식 없는 표 데이터 — CSV가 더 단순하고 빠릅니다. 수십만 행 쓰기는 일반 `XSSFWorkbook` 대신 스트리밍용 `SXSSFWorkbook`을 씁니다 | [java-study-ch05](java-study-ch05.md) 5.4, 5.9-1 |
+| 엑셀(`.xlsx`·`.xls`)·워드·파워포인트 파일 읽기·쓰기 | 업무 담당자가 엑셀로 주고받는 업로드·다운로드 | 서식 없는 표 데이터 — CSV가 더 단순하고 빠릅니다. 수십만 행 쓰기는 일반 `XSSFWorkbook` 대신 스트리밍용 `SXSSFWorkbook`을 씁니다 | [java-study-ch05](java-study-ch05.md) 5.4, [guide-java-practice-io-files](guide-java-practice-io-files.md) 3-1절 |
 
 **의존성** — Boot 관리 밖:
 
@@ -438,7 +438,7 @@ StringUtils.abbreviate("이펙티브 자바 3판", 8);   // "이펙티브 ..." �
 implementation 'org.apache.poi:poi-ooxml:6.0.0'   // .xlsx 등 OOXML. Java 17 이상
 ```
 
-> **POI 6.0.0 (2026-10-22)**: 공식 변경 기록에 따르면 최소 Java 버전이 17로 올랐고(5.x는 Java 8), 수식 셀의 `DataFormatter`가 기본으로 캐시된 값을 쓰도록 바뀌었으며, 일부 폐기 메서드가 제거됐습니다. Java 8 환경이면 5.x에 머뭅니다. 실행 시 Log4j2 구현이 없다는 경고가 찍히는 현상은 [java-study-ch05](java-study-ch05.md) 5.9-1에 설명돼 있습니다.
+> **POI 6.0.0 (2026-10-22)**: 공식 변경 기록에 따르면 최소 Java 버전이 17로 올랐고(5.x는 Java 8), 수식 셀의 `DataFormatter`가 기본으로 캐시된 값을 쓰도록 바뀌었으며, 일부 폐기 메서드가 제거됐습니다. Java 8 환경이면 5.x에 머뭅니다. 실행 시 Log4j2 구현이 없다는 경고가 찍히는 현상은 [guide-java-practice-io-files](guide-java-practice-io-files.md) 3-1절에 설명돼 있습니다.
 
 **최소 예제**:
 
@@ -579,10 +579,10 @@ String subject = Jwts.parser().verifyWith(key).build()
 **교재(위키 내부)**
 
 - RestClient·MockRestServiceServer: [guide-java-practice-library-book-search](guide-java-practice-library-book-search.md) 2~3단계
-- Jackson·Gson·Apache POI: [java-study-ch05](java-study-ch05.md) 5.4, 5.7, 5.9-1
+- Jackson·Gson·Apache POI: [java-study-ch05](java-study-ch05.md) 5.4, [guide-java-practice-io-files](guide-java-practice-io-files.md) 1·3-1절
 - Guava 의존성 추가: [java-study-ch01](java-study-ch01.md) 1.2
 - Commons Lang3·Lombok: [java-study-ch06](java-study-ch06.md) 6.1~6.2
-- Querydsl: [java-study-ch07](java-study-ch07.md) 7.4~7.10
+- Querydsl: [java-study-ch07](java-study-ch07.md) 7.7~7.8, [guide-java-querydsl-deep-dive](guide-java-querydsl-deep-dive.md)
 - jjwt: [java-study-ch08](java-study-ch08.md) 8.3
 - JUnit·Mockito·MockMvc: [java-study-ch09](java-study-ch09.md) 9.1~9.2
 - AssertJ: [guide-java-book-study-lab](guide-java-book-study-lab.md)

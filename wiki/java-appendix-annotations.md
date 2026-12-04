@@ -123,13 +123,13 @@ public class AppConfig {
 
 | 애너테이션 | 한 줄 설명 | 자주 하는 실수 | 교재 위치 |
 |-----------|-----------|---------------|----------|
-| `@Entity` | 테이블과 매핑되는 영속 클래스 표시 | 인자 없는 생성자가 없음(JPA 규칙상 `public` 또는 `protected`). Lombok `@Data`를 붙임(→ 8절) | [[guide-java-practice-spring-library]] §4, [[java-study-ch07]] 7.4-1 |
-| `@Table(name, uniqueConstraints)` | 매핑할 테이블 이름·유니크 제약 지정 | 예약어 테이블명(`order`, `user`)을 그대로 써서 DDL 실패 | [[java-study-ch07]] 7.4-1 |
+| `@Entity` | 테이블과 매핑되는 영속 클래스 표시 | 인자 없는 생성자가 없음(JPA 규칙상 `public` 또는 `protected`). Lombok `@Data`를 붙임(→ 8절) | [[guide-java-practice-spring-library]] §4, [[guide-java-querydsl-deep-dive]] 1절 |
+| `@Table(name, uniqueConstraints)` | 매핑할 테이블 이름·유니크 제약 지정 | 예약어 테이블명(`order`, `user`)을 그대로 써서 DDL 실패 | [[guide-java-querydsl-deep-dive]] 1절 |
 | `@Id` | 기본 키 필드 | — | [[guide-java-practice-spring-library]] §4 |
 | `@GeneratedValue(strategy)` | 키 생성 전략. 생략하면 `AUTO`(Hibernate가 식별자 타입·DB 기능을 보고 선택) | MySQL 자동 증가 컬럼을 기대하면서 전략을 안 적음 → `IDENTITY`를 명시 | [[guide-java-practice-spring-library]] §4 |
 | `@Column(name, nullable, length, unique)` | 컬럼 이름·제약 지정 | `nullable = false`는 스키마 생성에만 영향, 저장 전에 검사하지 않음. 문자열 기본 길이는 `VARCHAR(255)` ([[concept-varchar-length-prefix]]) | — |
 | `@Enumerated(EnumType.STRING)` | enum을 이름 문자열로 저장 | 생략하면 기본값 `ORDINAL`(순서 번호) → 상수 순서를 바꾸면 기존 데이터 뜻이 뒤바뀜 | [[concept-jpa-enum-mapping]], [[guide-java-practice-spring-library]] §4 |
-| `@ManyToOne(fetch = LAZY)` + `@JoinColumn(name)` | N:1 연관. FK를 가진 쪽(연관관계의 주인)이며 `@JoinColumn`으로 FK 컬럼 지정 | `@ManyToOne` 기본 fetch는 `EAGER` → 거의 항상 `LAZY`를 명시 | [[guide-java-practice-spring-library]] §4, [[java-study-ch07]] 7.4-1 |
+| `@ManyToOne(fetch = LAZY)` + `@JoinColumn(name)` | N:1 연관. FK를 가진 쪽(연관관계의 주인)이며 `@JoinColumn`으로 FK 컬럼 지정 | `@ManyToOne` 기본 fetch는 `EAGER` → 거의 항상 `LAZY`를 명시 | [[guide-java-practice-spring-library]] §4, [[guide-java-querydsl-deep-dive]] 1절 |
 | `@OneToMany(mappedBy = "필드")` | 1:N 연관의 반대편(주인이 아닌 쪽). 기본 fetch는 `LAZY` | `mappedBy`를 빼면 별도 조인 테이블이 생김. 주인 아닌 쪽 컬렉션만 바꾸면 FK가 갱신되지 않음 — 주인(`@ManyToOne` 쪽)을 바꿔야 함 | — ([[concept-aggregate-boundary]]) |
 | `@Embeddable` / `@Embedded` | 여러 컬럼을 묶는 값 객체(주소·금액)를 정의/사용 | 값 객체에 `@Entity`를 붙임 — 값 객체는 `@Embeddable` | — |
 | `@MappedSuperclass` | 공통 매핑 필드(`createdAt` 등)를 물려주는 부모 클래스. 자체 테이블 없음 | 부모로 조회·연관을 걸려고 함 — 엔티티가 아니라서 불가 | — |
@@ -148,10 +148,10 @@ public class AppConfig {
 
 | 애너테이션 | 한 줄 설명 | 자주 하는 실수 | 교재 위치 |
 |-----------|-----------|---------------|----------|
-| `@Query("JPQL")` | 리포지토리 메서드에 쿼리를 직접 지정. `nativeQuery = true`(또는 `@NativeQuery`)면 SQL | UPDATE·DELETE 쿼리에 `@Modifying`을 안 붙임. 조건이 화면 입력마다 바뀌면 Querydsl이 나음 | [[java-study-ch07]] 7.8 §6 |
+| `@Query("JPQL")` | 리포지토리 메서드에 쿼리를 직접 지정. `nativeQuery = true`(또는 `@NativeQuery`)면 SQL | UPDATE·DELETE 쿼리에 `@Modifying`을 안 붙임. 조건이 화면 입력마다 바뀌면 Querydsl이 나음 | [[java-study-ch07]] 7.7 |
 | `@Param("이름")` | `:이름` 바인딩 파라미터에 이름 부여 | `-parameters`로 컴파일하면 생략 가능. 빌드 설정을 바꿔 옵션이 빠지면 바인딩 실패 | — |
 | `@EntityGraph(attributePaths = "book")` | 이 메서드에 한해 연관을 조인으로 함께 읽음 — N+1 방지 | 엔티티의 `fetch = LAZY`를 `EAGER`로 바꿔 해결하려 함(모든 조회에 영향) | [[guide-java-practice-library-merge]] §2 |
-| `@QueryProjection` | DTO 생성자에 붙여 Q타입 생성자(`new QMemberDto(...)`)를 만들어 타입 안전한 DTO 조회 | DTO가 Querydsl에 의존하게 됨. APT 설정이 빠지면 Q타입이 생성되지 않음 | [[java-study-ch07]] 7.6 §5, 7.4-1 |
+| `@QueryProjection` | DTO 생성자에 붙여 Q타입 생성자(`new QMemberDto(...)`)를 만들어 타입 안전한 DTO 조회 | DTO가 Querydsl에 의존하게 됨. APT 설정이 빠지면 Q타입이 생성되지 않음 | [[guide-java-querydsl-deep-dive]] 3절 §5, 1절 |
 
 ---
 
@@ -217,12 +217,12 @@ public class AppConfig {
 | 애너테이션 | 한 줄 설명 | 자주 하는 실수 | 교재 위치 |
 |-----------|-----------|---------------|----------|
 | `@Getter` | 모든 필드의 getter 생성 | 엔티티에 `@Setter`까지 붙여 아무 데서나 상태를 바꾸게 둠 — 변경은 의도가 드러나는 메서드로 | — |
-| `@RequiredArgsConstructor` | `final` 필드를 받는 생성자 생성 → 생성자 주입이 한 줄로 끝남 | 필드에 `final`을 빼먹어 주입 대상에서 빠짐 | [[java-study-ch07]] 7.9 |
+| `@RequiredArgsConstructor` | `final` 필드를 받는 생성자 생성 → 생성자 주입이 한 줄로 끝남 | 필드에 `final`을 빼먹어 주입 대상에서 빠짐 | [[guide-java-querydsl-deep-dive]] 6절 |
 | `@Builder` | 빌더 생성. 클래스에 붙이면 package-private 전체 인자 생성자가 함께 생김 | `@NoArgsConstructor`와 클래스 단위 `@Builder`를 같이 쓰면 전체 인자 생성자가 안 생겨 충돌 → 엔티티는 생성자에 `@Builder`. 필드 초기값은 `@Builder.Default` 없이는 무시됨 | — |
 | `@Slf4j` | `private static final org.slf4j.Logger log` 필드 생성 | 로그에 비밀값(토큰·키)을 그대로 남김 | — |
 | `@Data` | `@Getter`·`@Setter`·`@ToString`·`@EqualsAndHashCode`·`@RequiredArgsConstructor` 묶음 | **엔티티에 쓰지 말 것** — 모든 필드로 `equals`/`hashCode`/`toString`을 만들어 양방향 연관에서 무한 재귀, 지연 로딩 강제 초기화, 컬렉션 안 해시 불일치가 생김. DTO는 `record`가 더 간단 | — |
 
-Lombok은 애너테이션 프로세서라 IDE 설정과 빌드 설정이 모두 필요합니다. IntelliJ 설정은 [[java-study-ch06]] 6.1 §2·§8, Maven `annotationProcessorPaths`와 Querydsl APT를 함께 쓸 때의 함정은 [[java-study-ch07]] 7.4-1을 봅니다.
+Lombok은 애너테이션 프로세서라 IDE 설정과 빌드 설정이 모두 필요합니다. IntelliJ 설정은 [[java-study-ch06]] 6.1 §2·§8, Maven `annotationProcessorPaths`와 Querydsl APT를 함께 쓸 때의 함정은 [[guide-java-querydsl-deep-dive]] 1절을 봅니다.
 
 ---
 
@@ -245,7 +245,7 @@ Lombok은 애너테이션 프로세서라 IDE 설정과 빌드 설정이 모두 
 
 ## 원본 출처
 
-- 교재: `wiki/java-study-ch04.md`(4.3·4.4·4.5), `wiki/java-study-ch05.md`(5.2), `wiki/java-study-ch06.md`(6.0·6.1), `wiki/java-study-ch07.md`(7.4-1·7.6·7.8·7.9), `wiki/java-study-ch09.md`(9.1·9.2)
+- 교재: `wiki/java-study-ch04.md`(4.3·4.4·4.5), `wiki/java-study-ch05.md`(5.2), `wiki/java-study-ch06.md`(6.0·6.1), `wiki/java-study-ch07.md`(7.7), `wiki/guide-java-querydsl-deep-dive.md`(1·3·6절), `wiki/java-study-ch09.md`(9.1·9.2)
 - 실습: `wiki/guide-java-practice-spring-library.md`, `wiki/guide-java-practice-library-merge.md`, `wiki/guide-java-practice-library-book-search.md`, `wiki/guide-java-practice-layered-quotation.md`, `wiki/guide-java-practice-core.md`
 - Bean 등록·주입: [Classpath Scanning and Managed Components](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html) · [@Bean and @Configuration 기본 개념(lite 모드)](https://docs.spring.io/spring-framework/reference/core/beans/java/basic-concepts.html) · [Using the @Bean Annotation](https://docs.spring.io/spring-framework/reference/core/beans/java/bean-annotation.html) · [@Primary / @Fallback](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-primary.html) · [Qualifiers](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html) · [Using @Value](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/value-annotations.html) · [Environment Abstraction(@Profile)](https://docs.spring.io/spring-framework/reference/core/beans/environment.html) · [Spring Boot Externalized Configuration](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 - 웹·검증: [@RequestParam](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestparam.html) · [MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Java Bean Validation(Spring)](https://docs.spring.io/spring-framework/reference/core/validation/beanvalidation.html) · [Hibernate Validator 9.0 Reference](https://docs.hibernate.org/validator/9.0/reference/en-US/html_single/) · [Jakarta Validation 3.1 사양](https://jakarta.ee/specifications/bean-validation/3.1/jakarta-validation-spec-3.1)

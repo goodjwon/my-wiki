@@ -26,12 +26,18 @@ updated: 2026-09-28
 - [[guide-java-learning-path]] — Java 학습 전체 지도 (기초→설계→입출력→Spring→실전)
 - 1단계 Java Core: [[java-study-ch00]] 안내 · [[java-study-ch01]] 환경과 실행 · [[java-study-ch02]] 문법과 객체 · [[java-study-ch03]] 컬렉션과 함수형 · [[java-study-ch04]] 설계와 패턴 · [[java-study-ch05]] 입출력과 네트워크
 - 2단계 Spring·웹: [[java-study-ch06]] Spring과 프로젝트 실행 · [[java-study-ch07]] 데이터 접근과 SQL · [[java-study-ch08]] 서버와 인증
-- 3단계 고급·품질: [[java-study-ch09]] 테스트와 품질 · [[java-study-ch10]] JVM과 성능 · [[java-study-ch11]] 부록
-- 빠른 참조 부록: [[java-appendix-annotations]] A. Spring·JPA 애너테이션 모음 · [[java-appendix-jpa-problems]] B. JPA 문제 모음과 해결(증상→원인→해결) · [[java-appendix-libraries]] C. 자주 쓰는 라이브러리(Boot 4 기준)
+- 3단계 고급·품질: [[java-study-ch09]] 테스트와 품질 · [[java-study-ch10]] JVM·메모리·동시성
+- 부록: [[java-study-ch11]] 부록 안내 · [[java-appendix-annotations]] A. 애너테이션 모음 · [[java-appendix-jpa-problems]] B. JPA 문제와 해결 · [[java-appendix-libraries]] C. 자주 쓰는 라이브러리 · [[java-appendix-terms-interview]] D. 용어와 면접 질문 · [[java-appendix-cs-basics]] E. CS 기초 · [[java-appendix-dev-tools]] F. Git·GitHub·포트폴리오
+- 심화·참고: [[guide-java-querydsl-deep-dive]] Querydsl 실전 구성 · [[guide-java-tomcat-war-deploy]] 외장 Tomcat과 WAR 배포 · [[java-legacy-jsp-servlet]] 보관 — JSP·서블릿(레거시, 색인 제외)
 
 ### 학습 코스와 실습 과제
 
 - [[guide-java-track1-basics]] — T1. Java 기초 다지기
+- [[guide-java-practice-core-drills]] — 연습문제: 객체지향·알고리즘·함수형 (2·3장)
+- [[guide-java-practice-io-files]] — 연습문제: 파일·입출력 설계 문제와 풀이 (5장)
+- [[guide-java-practice-sql]] — 실습: DB 설계 시나리오와 SQL 연습 (7장)
+- [[guide-java-practice-jvm-workbook]] — 실습: JVM 워크북 (10장)
+- [[guide-java-mini-projects]] — 실습: 미니 프로젝트 모음
 - [[guide-java-track2-design]] — T2. 객체지향 설계
 - [[guide-java-practice-core]] — 과제 1. 주문 처리 콘솔 앱 (컬렉션·전략·옵저버·미니 IoC)
 - [[guide-java-track3-io-network]] — T3. 입출력과 네트워크

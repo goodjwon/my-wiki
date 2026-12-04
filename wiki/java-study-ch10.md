@@ -1,5 +1,5 @@
 ---
-title: "Java 스터디 — JVM과 성능"
+title: "Java 스터디 — JVM·메모리·동시성"
 type: source
 tags: [java, study, ch10]
 sources: [java-study/java-study-ch10-JVM과성능.md]
@@ -7,17 +7,18 @@ created: 2026-04-18
 updated: 2026-12-04
 ---
 
-# JVM과 성능
+# JVM·메모리·동시성
 
 ## 🎯 이 장에서 배우는 것
 
 - JVM 구성 원리(클래스 로딩·실행 엔진·GC)
 - 힙·스택·메서드 영역과 객체가 사는 곳
 - GC 로그를 읽고 메모리 튜닝
+- 스레드·공유 상태·동기화 등 동시성 기초
 
 **단계**: 3단계 — 고급·품질 · **앞 장**: [[java-study-ch09]] · **다음 장**: [[java-study-ch11]]
 
-> **따라 하는 법**: 위에서 아래로 읽으며 코드를 직접 쳐본다. 10.0→10.1→10.2 순으로 읽고, 11.90 JVM 워크북 문제로 굳힌다. 깊이: [[entity-jvm]].
+> **따라 하는 법**: 위에서 아래로 읽으며 코드를 직접 쳐본다. 10.0→10.1→10.2 순으로 읽고, [[guide-java-practice-jvm-workbook]] 문제로 굳힌다. 10.3에서 스레드·동기화 기초까지 정리한다. 깊이: [[entity-jvm]].
 
 > **참고 프로젝트**: 본문 곳곳에 나오는 실무 저장소 이야기는 필자의 실무 프로젝트 참고 사례일 뿐, 실습에 필요하지 않습니다. 직접 실행해 보는 예제는 단일 파일(`javac`/`java`)로 돌아갑니다. 본문에 나오는 `demo`는 6장 6.1에서 start.spring.io로 만든 Spring Boot 실습 프로젝트를 가리킵니다.
 
@@ -895,3 +896,114 @@ JVM 튜닝의 핵심은 옵션을 많이 아는 것이 아니라, 어떤 지표�
 
 JVM 실전 활용의 핵심은 옵션 조정이 아니라, 측정 가능한 운영 루프를 만드는 것입니다.
 
+---
+
+## 10.3 동시성 기초
+
+**🎯 목표**: 스레드와 동기화의 기초를 이해한다.
+
+#### 개요
+이 절은 Java에서 스레드와 동시성을 처음 구조적으로 이해하려는 독자를 위한 참고 가이드입니다. 책 본문에서 파일, 네트워크, 서버를 배우다 보면 `Thread`, `synchronized`, `interrupt`, `BlockingQueue` 같은 개념이 자꾸 다시 등장하므로, 그때 돌아와 빠르게 정리해 보는 용도로 두었습니다.
+
+#### 1. 프로세스와 스레드
+- 프로세스는 실행 중인 프로그램 단위입니다.
+- 스레드는 그 안에서 실제 코드를 실행하는 흐름입니다.
+- 하나의 프로세스 안에서도 여러 스레드가 동시에 작업할 수 있습니다.
+핵심은 "작업을 나누면 빨라진다"보다, **대기 시간이 긴 작업을 분리해 응답성을 지키는 것**에 더 가깝습니다.
+
+#### 2. 스레드 시작은 어떻게 볼까
+`Thread`를 직접 만드는 예제는 원리를 배우기에는 좋지만, 실무 코드에서는 보통 `Runnable`, `Callable`, `ExecutorService` 같은 상위 도구를 더 많이 봅니다.
+```java
+ExecutorService executor = Executors.newFixedThreadPool(2);
+executor.submit(() -> System.out.println("작업 1"));
+executor.submit(() -> System.out.println("작업 2"));
+executor.shutdown();
+```
+즉, 입문 단계에서는 `new Thread(...).start()`를 이해하되, 실제 운영 코드는 실행 정책을 분리하는 쪽으로 발전한다고 보면 됩니다.
+
+#### 3. 공유 상태가 생기면 왜 어려워질까
+여러 스레드가 같은 값을 동시에 바꾸면 순서가 꼬일 수 있습니다.
+```java
+class Counter {
+    private int value = 0;
+
+    public synchronized void increment() {
+        value++;
+    }
+
+    public int getValue() {
+        return value;
+    }
+}
+```
+이때 중요한 것은 문법보다, **여러 작업이 같은 상태를 공유하는 순간부터 동시성 문제가 시작된다**는 감각입니다.
+
+#### 4. `synchronized`, `wait/notify`, `BlockingQueue`
+초기 학습에서는 `synchronized`, `wait`, `notify`를 많이 배우지만, 실제 생산자-소비자 패턴에서는 `BlockingQueue`가 더 직접적일 때가 많습니다.
+```java
+BlockingQueue<String> queue = new ArrayBlockingQueue<>(10);
+
+queue.put("job-1");
+String job = queue.take();
+```
+
+- `synchronized`: 임계 구역 보호
+- `wait/notify`: 저수준 대기/깨움 제어
+- `BlockingQueue`: 대기열 기반 작업 분리에 더 실용적
+핵심은 저수준 API를 외우는 것이 아니라, **직접 잠금 제어가 필요한지, 아니면 더 높은 수준의 동시성 도구가 있는지** 먼저 보는 것입니다.
+
+#### 5. `interrupt`는 종료 신호에 가깝다
+스레드를 강제로 멈춘다고 생각하기 쉽지만, `interrupt`는 보통 "멈출 준비를 해라"에 가까운 신호입니다.
+```java
+try {
+    Thread.sleep(1000);
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt();
+}
+```
+인터럽트를 받았을 때 신호를 삼키지 않고 다시 설정하는 패턴은 자주 등장합니다.
+
+#### 6. JVM과의 연결
+스레드를 배우면 JVM 문서와도 연결됩니다.
+
+- 각 스레드는 자기만의 스택 프레임을 가집니다.
+- 스레드가 너무 많으면 메모리와 스케줄링 비용이 함께 늘어납니다.
+- 장애 분석에서는 `jcmd <pid> Thread.print` 같은 도구로 스레드 상태를 확인합니다.
+즉, 동시성은 언어 문법만의 주제가 아니라 JVM 메모리, 스케줄링, 운영 관찰까지 이어집니다.
+
+#### 7. 언제 다시 이 절을 보면 좋은가
+- `synchronized`와 `volatile` 차이가 흐릴 때
+- `wait/notify`와 `BlockingQueue`를 언제 써야 할지 막힐 때
+- 인터럽트와 종료 처리 규칙이 헷갈릴 때
+- JVM 메모리 문서를 읽다가 `Thread Stack`이 다시 궁금해질 때
+
+### ✏️ 스레드와 동기화 기초 직접 해보기
+
+두 스레드가 공유 변수를 증가시킬 때 동기화 유무에 따른 결과 차이를 확인하라.
+
+!!! example "실습 순서"
+
+    1. **파일 생성** — `hello-java` 프로젝트(ch01 1.2에서 생성)에 `src/main/java/dev/wonslab/ch10/RaceConditionDemo.java`를 만듭니다.
+    2. **뼈대 입력** — 아래 뼈대를 그대로 입력합니다.
+
+        ```java
+        package dev.wonslab.ch10;
+
+        public class RaceConditionDemo {
+
+            static int counter = 0;
+
+            public static void main(String[] args) throws InterruptedException {
+                // 1) counter를 10만 번 증가시키는 Runnable을 만들고, 스레드 2개로 동시에 실행한다
+                // 2) 두 스레드를 join()으로 기다린 뒤 counter를 출력한다 — 20만이 안 나오는 실행이 있는지 본다
+                // 3) 증가 부분을 synchronized 메서드로 바꿔 다시 실행한다 — 이번에는 항상 20만이 나오는지 비교한다
+                System.out.println("counter = " + counter);
+            }
+        }
+        ```
+
+    3. **하나씩 구현** — 주석의 과제를 한 항목씩 구현합니다.
+    4. **실행·확인** — `mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch10.RaceConditionDemo"` (이 프로젝트에는 mvnw 래퍼가 없습니다) — 추가할 때마다 다시 실행해 최종 값을 비교합니다.
+
+#### 한 줄 정리
+스레드 학습의 핵심은 **코드를 여러 개 돌리는 법**보다, **공유 상태와 대기, 종료 신호를 어떻게 다룰지 이해하는 것**입니다.
