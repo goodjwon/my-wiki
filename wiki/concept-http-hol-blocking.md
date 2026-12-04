@@ -9,7 +9,7 @@ external:
   - https://www.rfc-editor.org/rfc/rfc9114.html
   - https://www.rfc-editor.org/rfc/rfc9000.html
 created: 2026-06-06
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # HTTP 진화와 HOL 블로킹 — 1.1 → 2 → 3/QUIC
@@ -33,14 +33,9 @@ HTTP의 세 차례 재설계는 모두 **같은 문제(HOL 블로킹)** 를 해�
 
 ## 1.1: Keep-Alive와 첫 HOL
 
-```
-[클라이언트]                  [서버]
-  ── GET /index.html ──►
-  ◄── 200 OK (10s 걸림) ──    (이 10초 동안 ↓ 못 보냄)
-  ── GET /style.css ──►       (대기)
-  ◄── 200 OK ──
-  ── GET /app.js ──►
-```
+![HTTP/1.1 한 커넥션에서 첫 응답 10초 동안 다음 요청이 대기하는 시퀀스](assets/diagrams/concept-http-hol-blocking-http11-keepalive.svg){ loading=lazy }
+
+클라이언트는 GET /index.html을 보낸 뒤 200 OK가 오기까지 10초 동안 다음 요청을 보내지 못합니다. 응답을 받은 다음에야 GET /style.css를 보내고, 그 응답 뒤에 GET /app.js를 보냅니다.
 
 - 한 커넥션이 곧 한 줄이라 순서가 강제됩니다.
 - 첫 응답이 느리면 뒤 요청이 전부 대기하는 HOL이 생깁니다.
@@ -48,12 +43,7 @@ HTTP의 세 차례 재설계는 모두 **같은 문제(HOL 블로킹)** 를 해�
 
 ## 2: 멀티플렉싱 (HTTP 레벨 HOL 해결)
 
-```
-한 TCP 커넥션 안에:
-  stream 1: GET /index.html  ── (느린 응답)
-  stream 2: GET /style.css   ── (빠르게 응답 가능)
-  stream 3: GET /app.js      ── (빠르게 응답 가능)
-```
+![한 TCP 커넥션 안에서 stream 1은 느리게, stream 2와 3은 빠르게 응답하는 HTTP/2 멀티플렉싱](assets/diagrams/concept-http-hol-blocking-http2-multiplexing.svg){ loading=lazy }
 
 - HTTP 메시지를 stream + frame 단위로 분해해 **다중화**합니다.
 - 응답이 다른 순서로 와도 클라이언트가 frame 식별자로 재조립합니다.
@@ -61,13 +51,9 @@ HTTP의 세 차례 재설계는 모두 **같은 문제(HOL 블로킹)** 를 해�
 
 ### 그런데 TCP 레벨에서 다시 HOL
 
-```
-TCP 패킷:  [P1][P2][P3][P4][P5]
-                  ↑
-                  유실!
-TCP: "순서 보장. 재전송될 때까지 P3 이후 패킷 사용자에게 전달 안 함"
-→ stream 1, 2, 3 모두 멈춤 (실제로는 stream 1의 패킷만 유실됐는데도)
-```
+![TCP 패킷 P3 유실로 HTTP/2의 stream 1, 2, 3이 모두 멈추는 모습](assets/diagrams/concept-http-hol-blocking-tcp-hol.svg){ loading=lazy }
+
+패킷 P1~P5 중 P3가 유실되면, TCP는 순서를 지키려고 P3가 재전송될 때까지 그 뒤 패킷을 사용자에게 넘기지 않습니다. 그래서 실제로 유실된 것은 stream 1의 패킷뿐인데도 stream 1, 2, 3이 모두 멈춥니다.
 
 **원인**: TCP는 신뢰성 + 순서 보장이 본질이라, 한 패킷 유실이 **그 커넥션 전체**를 멈추게 합니다. HTTP/2가 한 커넥션에 stream을 묶었기 때문에 더 아픕니다.
 
@@ -75,12 +61,9 @@ TCP: "순서 보장. 재전송될 때까지 P3 이후 패킷 사용자에게 전
 
 ## 3: QUIC (UDP 위 새 전송 계층)
 
-```
-QUIC over UDP:
-  stream 1: 자기 패킷 시퀀스 관리 ── 유실 시 stream 1만 대기
-  stream 2: 자기 패킷 시퀀스 관리 ── 영향 없음 ✅
-  stream 3: 자기 패킷 시퀀스 관리 ── 영향 없음 ✅
-```
+![QUIC에서 stream마다 패킷 시퀀스를 따로 관리해 유실이 stream 1에만 영향을 주는 모습](assets/diagrams/concept-http-hol-blocking-quic-streams.svg){ loading=lazy }
+
+QUIC에서는 stream마다 자기 패킷 시퀀스를 따로 관리합니다. 그래서 패킷이 유실되면 stream 1만 기다리고, stream 2와 3은 영향을 받지 않습니다.
 
 **QUIC의 핵심 결정**은 다음과 같습니다.
 

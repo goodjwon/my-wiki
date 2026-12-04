@@ -6,7 +6,7 @@ title: Wons Wiki 로그
 
 ## [2026-12-04] diagram | 실행 흐름 다이어그램 SVG 전환 (위키 전체)
 - 규칙 추가: [[guide-wiki-authoring-standards]] 1-0 "실행 흐름·처리 순서는 SVG"(템플릿 ch07-jdbc-flow.svg, 흰 배경 내장, title·desc, 본문 근거만).
-- 후보 71곳(텍스트 화살표 63·Mermaid 8) 분류 → 흐름 35곳을 SVG로(Java·Spring 12, 강의 11, 하네스·운영·개념 11, entity-jvm 1). 디렉터리 트리·출력 예시·체크리스트·분류표 등 36곳은 텍스트 유지.
+- 후보 71곳(텍스트 화살표 63·Mermaid 8) 분류 → 흐름 35곳을 SVG로(Java·Spring 12, 강의 11, 하네스·운영·개념 11, entity-jvm 1). 2차: 화살표 기호 없는 상자·▶ 표기 블록 재스캔으로 7곳 추가(TDD 1장 RGR 순환, 오브젝트 2장 협력 사슬, 리팩터링 2장 테스트·리팩터링·CI 순환, HTTP HOL 4개) — 총 42개. 디렉터리 트리·출력 예시·체크리스트·분류표 등 36곳은 텍스트 유지.
 - 파일: wiki/assets/diagrams/*.svg 35개, 각 그림 아래 글 풀이(2채널).
 
 ## [2026-12-04] restructure | Java 교재 흐름 정리 — 독자 기준 재배치

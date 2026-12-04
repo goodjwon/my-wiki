@@ -4,7 +4,7 @@ type: source
 tags: [book, refactoring, fowler, lecture]
 sources: [refactoring/리팩터링 실전 강의 교재 2장.md]
 created: 2026-06-20
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 리팩터링 2판 실전 강의 2장 — 리팩터링 원칙
@@ -168,11 +168,7 @@ updated: 2026-10-24
 
 세 가지가 한 세트로 맞물려 애자일의 기술적 토대를 이룹니다.
 
-```
-[ 자가 테스트 ] ── 안전망 ──▶ [ 리팩터링 ] ── 깨끗한 코드 ──▶ [ 지속적 통합(CI) ]
-        ▲                                                        │
-        └──────────────── 빠른 피드백 ◀──────────────────────────┘
-```
+![자가 테스트, 리팩터링, 지속적 통합이 맞물려 도는 순환](assets/diagrams/lecture-refactoring-ch2-test-refactor-ci.svg){ loading=lazy }
 
 - **자가 테스트**가 있어야 리팩터링이 안전하고,
 - **리팩터링**으로 코드가 늘 깨끗해야 통합이 쉽고,

@@ -4,7 +4,7 @@ type: source
 tags: [book, object, cho-young-ho, lecture]
 sources: [object/오브젝트 실전 강의 교재 2장.md]
 created: 2026-06-21
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 오브젝트 실전 강의 2장 — 객체지향 프로그래밍
@@ -25,10 +25,9 @@ updated: 2026-10-24
 
 영화 예매에서 객체들은 메시지를 주고받으며 협력합니다.
 
-```
-Screening(상영) ──"예매해줘"──▶ Movie(영화) ──"할인액 계산해줘"──▶ DiscountPolicy(할인 정책)
-                                                                       └─"조건 맞아?"─▶ DiscountCondition
-```
+![Screening에서 Movie, DiscountPolicy, DiscountCondition으로 이어지는 메시지 사슬](assets/diagrams/lecture-object-ch2-collaboration-chain.svg){ loading=lazy }
+
+Screening(상영)은 Movie(영화)에게 "예매해줘"라고 요청하고, Movie는 DiscountPolicy(할인 정책)에게 "할인액 계산해줘"라고, DiscountPolicy는 DiscountCondition에게 "조건 맞아?"라고 묻습니다.
 
 각 객체는 자기 책임만 수행하고, 다음 객체에게 **메시지**로 위임합니다.
 
