@@ -113,6 +113,10 @@ nav:
       - 테스트와 품질: java-study-ch09.md
       - JVM과 성능: java-study-ch10.md
       - 부록: java-study-ch11.md
+    - 빠른 참조 부록:
+      - "A. 애너테이션 모음": java-appendix-annotations.md
+      - "B. JPA 문제와 해결": java-appendix-jpa-problems.md
+      - "C. 자주 쓰는 라이브러리": java-appendix-libraries.md
     - 학습 코스:
       - "T1. Java 기초 다지기": guide-java-track1-basics.md
       - "T2. 객체지향 설계":

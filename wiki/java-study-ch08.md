@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch08]
 sources: [java-study/java-study-ch08-서버와인증.md]
 created: 2026-04-18
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 서버와 인증
@@ -141,13 +141,15 @@ Tomcat 설치 자체는 복잡하지 않습니다. 공식 배포판을 풀고, J
 
 ```bash
 # Mac/Linux — 원하는 폴더에서 내려받아 풀고 CATALINA_HOME을 지정
-curl -O https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.26/bin/apache-tomcat-11.0.26.tar.gz
+curl -O https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.26/bin/apache-tomcat-11.0.26.tar.gz
 tar xzf apache-tomcat-11.0.26.tar.gz
 export CATALINA_HOME="$PWD/apache-tomcat-11.0.26"
 # Windows: 같은 페이지에서 zip을 받아 압축을 풀고  set "CATALINA_HOME=C:\tomcat\apache-tomcat-11.0.26"
 ```
 
 `export`는 현재 터미널에서만 유효하므로, 새 터미널을 열면 다시 지정합니다.
+
+> 다운로드 페이지가 안내하는 `dlcdn.apache.org` 미러에는 최신 패치만 남고 지난 버전은 지워집니다(지난 버전 주소는 404). 그래서 위 명령은 지난 버전도 계속 남아 있는 `archive.apache.org`를 씁니다. 최신 11.0.x를 받을 때는 다운로드 페이지의 링크를 그대로 써도 됩니다.
 
 macOS 또는 Linux에서는 보통 아래 스크립트를 사용합니다.
 
@@ -273,6 +275,8 @@ server:
     <scope>provided</scope>
 </dependency>
 ```
+
+> **Boot 4에서 이 의존성 이름은 문서마다 다르게 적혀 있습니다.** 위 블록은 How-to의 `spring-boot-starter-tomcat`(provided) 표기를 따랐습니다. 반면 Spring Boot 4 마이그레이션 가이드는 WAR 배포 시 `spring-boot-starter-tomcat-runtime`을 `provided`로 선언하라고 안내합니다. 2026-12 기준으로 공식 문서끼리 표기가 맞지 않으므로, 내 프로젝트의 Boot 버전 문서를 확인하고 `./mvnw package`로 WAR가 만들어지는지 직접 확인합니다.
 
 다음으로 메인 클래스가 `SpringBootServletInitializer`를 상속하게 합니다. 외장 Tomcat은 `main()`을 부르지 않고 이 초기화 클래스를 통해 애플리케이션을 시작합니다.
 
@@ -1012,7 +1016,7 @@ chain.doFilter(request, response);
 
 먼저 서버를 띄웁니다(`./mvnw spring-boot:run`, Windows는 `mvnw.cmd spring-boot:run`). curl은 새 터미널에서 실행합니다.
 
-> **전제**: `io.jsonwebtoken:jjwt-api`(+`jjwt-impl`,`jjwt-jackson`, 둘은 `runtime` scope) 의존성과 `application.yml`의 `jwt.secret`(HS256이면 32바이트 이상)·`jwt.expiration` 설정이 있어야 토큰이 발급·검증됩니다. jjwt는 Spring Boot가 버전을 관리하지 않으므로 세 의존성 모두 `<version>0.13.0</version>`처럼 같은 버전(0.12 이상)을 직접 적습니다. 401/403이 아래처럼 구분되려면 위 참고 설정의 `/error` 허용과 `authenticationEntryPoint`가 있어야 합니다.
+> **전제**: `io.jsonwebtoken:jjwt-api`(+`jjwt-impl`,`jjwt-jackson`, 둘은 `runtime` scope) 의존성과 `application.yml`의 `jwt.secret`(HS256이면 32바이트 이상)·`jwt.expiration` 설정이 있어야 토큰이 발급·검증됩니다. jjwt는 Spring Boot가 버전을 관리하지 않으므로 세 의존성 모두 `<version>0.13.0</version>`처럼 같은 버전(0.12 이상)을 직접 적습니다. `jjwt-jackson`은 Jackson 2(`com.fasterxml.jackson`)를 끌어옵니다. Spring Boot 4의 기본 JSON 라이브러리는 Jackson 3(`tools.jackson`)이라 패키지가 달라 함께 있어도 충돌하지는 않지만, 의존성 트리에 Jackson 2가 같이 들어온다는 점은 알고 둡니다. 401/403이 아래처럼 구분되려면 위 참고 설정의 `/error` 허용과 `authenticationEntryPoint`가 있어야 합니다.
 
 **1) 로그인해서 토큰을 받습니다:**
 
@@ -1121,6 +1125,10 @@ Spring Security에서도 직접 JWT를 파싱하는 커스텀 필터 구조를 �
 JWT의 핵심은 토큰 문자열이 아니라, 세션 없이 인증 상태를 검증하는 구조를 이해하는 데 있습니다.
 
 ---
+
+## 관련 페이지
+
+- [[java-appendix-libraries]] — 부록 C: jjwt 의존성 구성과 Jackson 2·3 공존, 보안 라이브러리 선택
 
 ## 이 개념을 다룬 글
 

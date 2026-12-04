@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch09]
 sources: [java-study/java-study-ch09-테스트와품질.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 테스트와 품질
@@ -71,7 +71,7 @@ Spring Boot는 웹, 데이터, 보안, 설정이 함께 묶인 프레임워크�
 
 #### 1. 기본 출발점
 
-Spring Boot는 `spring-boot-starter-test`를 통해 테스트에 필요한 기본 구성을 제공합니다. 초중급 단계에서는 먼저 이 스타터가 어떤 테스트 도구를 묶어 주는지 이해하는 것이 좋습니다. 이 스타터 하나로 이 장에서 계속 만나게 될 세 도구가 함께 들어옵니다 — `@Test`를 붙인 메서드를 찾아 실행해 주는 테스트 프레임워크 **JUnit 5**, 진짜 협력 객체 대신 가짜(목, mock) 객체를 만들어 끼워 주는 라이브러리 **Mockito**, 서버를 띄우지 않고 가짜 HTTP 요청을 보내 컨트롤러를 검증하는 **MockMvc**(Spring Test 소속)입니다.
+Spring Boot는 `spring-boot-starter-test`를 통해 테스트에 필요한 기본 구성을 제공합니다(Boot 4에서는 Initializr가 `spring-boot-starter-webmvc-test`처럼 기술별 테스트 스타터를 넣고, 이 스타터들이 `spring-boot-starter-test`를 함께 끌어옵니다). 초중급 단계에서는 먼저 이 스타터가 어떤 테스트 도구를 묶어 주는지 이해하는 것이 좋습니다. 이 스타터 하나로 이 장에서 계속 만나게 될 세 도구가 함께 들어옵니다 — `@Test`를 붙인 메서드를 찾아 실행해 주는 테스트 프레임워크 **JUnit**(Spring Boot 4.1 기준 JUnit 6, 정확히는 JUnit Jupiter 6.0.x), 진짜 협력 객체 대신 가짜(목, mock) 객체를 만들어 끼워 주는 라이브러리 **Mockito**, 서버를 띄우지 않고 가짜 HTTP 요청을 보내 컨트롤러를 검증하는 **MockMvc**(Spring Test 소속)입니다. JUnit 6은 JUnit 5와 그룹(`org.junit.jupiter`)·패키지(`org.junit.jupiter.api`)·테스트 작성법이 같으므로, JUnit 5 기준 자료도 그대로 읽을 수 있습니다.
 
 #### 2. 테스트를 나누는 기본 기준
 
@@ -100,6 +100,8 @@ Spring 컨테이너 없이, 클래스 하나나 협력 객체 몇 개만 검증�
 ##### `@SpringBootTest`
 
 애플리케이션 전체를 실제와 가깝게 띄웁니다. 가장 강력하지만 가장 무겁기 때문에, 꼭 필요한 경계 검증에 집중해서 써야 합니다.
+
+> 테스트 애노테이션(`@MockitoBean`, `@AutoConfigureMockMvc` 등)을 한눈에 보려면 [[java-appendix-annotations|부록 A — 애너테이션 빠른 참조]] 7절(테스트)을 봅니다.
 
 #### 4. 실무에서 추천하는 기본 조합
 
@@ -167,7 +169,7 @@ class LoanRepositoryTest {
 
 - [Spring Boot Testing Reference](https://docs.spring.io/spring-boot/reference/testing/index.html)
 - [Spring Framework Testing](https://docs.spring.io/spring-framework/reference/testing.html)
-- [Spring Boot Test Auto-configuration Annotations](https://docs.spring.io/spring-boot/reference/test-auto-configuration/index.html)
+- [Spring Boot Test Auto-configuration Annotations](https://docs.spring.io/spring-boot/appendix/test-auto-configuration/index.html)
 
 #### 테스트 실행 방법 (명령)
 
@@ -268,9 +270,9 @@ Spring Boot 테스트의 핵심은 **가장 작은 비용으로 가장 큰 회�
 ### 실습 목표
 - 연산 규칙을 순수한 계산 로직으로 분리하기
 - 입력 파싱과 계산 책임을 나누기
-- 성공 케이스와 실패 케이스를 JUnit 5로 검증하기
+- 성공 케이스와 실패 케이스를 JUnit 6으로 검증하기
 
-이 절의 파일들은 [[java-study-ch01]] 1.2에서 만든 순수 Java 프로젝트 `hello-java`에 `dev.wonslab.ch09` 패키지로 작성합니다. JUnit 5 의존성 추가와 실행 방법은 절 끝의 "프로젝트에 두고 실행하기"에서 안내합니다.
+이 절의 파일들은 [[java-study-ch01]] 1.2에서 만든 순수 Java 프로젝트 `hello-java`에 `dev.wonslab.ch09` 패키지로 작성합니다. JUnit 6 의존성 추가와 실행 방법은 절 끝의 "프로젝트에 두고 실행하기"에서 안내합니다.
 
 ### 1. 처음 코드가 왜 테스트하기 어려운가
 계산기의 첫 코드는 흔히 콘솔 입력, 문자열 파싱, 계산, 출력이 모두 `main` 메서드 하나에 붙어 있는 형태가 됩니다. 이런 코드는 테스트가 어렵습니다.
@@ -341,9 +343,9 @@ public class ExpressionParser {
 ```
 이제 파싱 실패와 계산 실패를 분리해서 테스트할 수 있습니다. 이 분리가 실제 서비스 코드에서도 매우 중요합니다.
 
-### 4. JUnit 5 테스트 예제
+### 4. JUnit 6 테스트 예제
 
-이제 분리해 둔 계산 규칙을 JUnit 5로 검증합니다. 코드에 처음 나오는 세 요소만 미리 알아 두면 됩니다 — `assertEquals`는 기대값과 실제 결과가 같은지, `assertThrows`는 지정한 예외가 실제로 발생하는지 확인하는 단언(assertion) 메서드이고, `@DisplayName`은 테스트 결과에 표시될 이름을 사람이 읽는 문장으로 붙이는 애노테이션입니다.
+이제 분리해 둔 계산 규칙을 JUnit 6으로 검증합니다. 코드에 처음 나오는 세 요소만 미리 알아 두면 됩니다 — `assertEquals`는 기대값과 실제 결과가 같은지, `assertThrows`는 지정한 예외가 실제로 발생하는지 확인하는 단언(assertion) 메서드이고, `@DisplayName`은 테스트 결과에 표시될 이름을 사람이 읽는 문장으로 붙이는 애노테이션입니다.
 
 **파일**: src/test/java/dev/wonslab/ch09/CalculatorTest.java
 
@@ -438,29 +440,29 @@ class LoanServiceImplTest {
 - 테스트하려고 하기보다, 테스트가 어려운 구조를 그대로 유지하는 것
 
 ### 공식 문서 참고
-- [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/)
+- [JUnit User Guide](https://docs.junit.org/current/user-guide/)
 - [Spring Boot Testing Reference](https://docs.spring.io/spring-boot/reference/testing/index.html)
 
 #### 프로젝트에 두고 실행하기
 
-위 `Calculator`·`Expression`·`ExpressionParser`·`CalculatorTest`를 실제로 실행하려면 JUnit 5 의존성과 표준 위치가 필요합니다. 프로젝트는 [[java-study-ch01]] 1.2에서 만든 Maven/Gradle 프로젝트 `hello-java`를 그대로 사용하고, 이 장의 코드는 `dev.wonslab.ch09` 패키지에 둡니다.
+위 `Calculator`·`Expression`·`ExpressionParser`·`CalculatorTest`를 실제로 실행하려면 JUnit 6 의존성과 표준 위치가 필요합니다. 프로젝트는 [[java-study-ch01]] 1.2에서 만든 Maven/Gradle 프로젝트 `hello-java`를 그대로 사용하고, 이 장의 코드는 `dev.wonslab.ch09` 패키지에 둡니다.
 
 의존성 (빌드 파일):
 
 ```groovy
-// build.gradle
+// app/build.gradle — gradle init(--test-framework junit-jupiter)으로 만들었다면 JUnit 의존성이 이미 들어 있음
 test { useJUnitPlatform() }
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.0.0'   // 6.0.x 최신 패치로 바꿔도 됨
 }
 ```
 
 ```xml
-<!-- pom.xml — Spring Boot 프로젝트면 spring-boot-starter-test 하나로 충분 -->
+<!-- pom.xml — Spring Boot 프로젝트면 테스트 스타터가 JUnit을 포함하고 버전도 관리하므로 이 블록은 필요 없음 -->
 <dependency>
   <groupId>org.junit.jupiter</groupId>
   <artifactId>junit-jupiter</artifactId>
-  <version>5.10.2</version>
+  <version>6.0.0</version> <!-- 6.0.x 최신 패치로 바꿔도 됨 -->
   <scope>test</scope>
 </dependency>
 ```
@@ -491,7 +493,7 @@ mvn test -Dtest=CalculatorTest            # 1장 archetype 프로젝트에는 mv
 | 테스트가 0개 실행됨 (`Tests run: 0` / `NO-SOURCE`) | 테스트 파일이 `src/test/java` 아래에 있는지, 클래스명이 `*Test` 형태인지 확인합니다. |
 | `error: package dev.wonslab.ch09 does not exist` | 디렉터리 경로(`dev/wonslab/ch09/`)와 `package` 선언이 일치하는지 확인합니다. |
 | `cannot find symbol: class Calculator` | `Calculator`가 `src/main/java/dev/wonslab/ch09/`에 있고 테스트와 같은 패키지인지 확인합니다. |
-| Gradle에서 JUnit 5 테스트를 찾지 못함 | `build.gradle`에 `test { useJUnitPlatform() }`이 있는지 확인합니다. |
+| Gradle에서 JUnit 6 테스트를 찾지 못함 | `build.gradle`에 `test { useJUnitPlatform() }`이 있는지 확인합니다. |
 
 ### 정리
 좋은 테스트 예제는 화려한 프레임워크보다, 책임이 잘 나뉜 작은 코드에서 시작합니다. 계산기 같은 작은 문제를 테스트 가능하게 바꾸는 과정은 이후의 서비스, 컨트롤러, 리포지토리 테스트로 그대로 이어집니다.
@@ -749,6 +751,11 @@ curl -i -X POST "http://localhost:8080/api/auth/login" \
 `curl` 수동 검증의 핵심은 사전 조건, 요청, 상태 코드, 기대 결과를 한 세트로 관리하는 것입니다.
 
 ---
+
+## 관련 페이지
+
+- [[java-appendix-annotations]] — 부록 A: 테스트 애노테이션 빠른 참조(7절)
+- [[java-appendix-libraries]] — 부록 C: JUnit 6·Testcontainers 2·ArchUnit 등 테스트 라이브러리 선택
 
 ## 관련 실습 과제
 

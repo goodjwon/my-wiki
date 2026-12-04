@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, practice, spring, restclient, external-api, kakao, react, vitest, test]
 sources: [java-study/practice/]
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-04
 ---
 
 # 과제 2-4. 외부 API 연동 — 카카오 책 검색으로 도서 등록
@@ -1481,3 +1481,4 @@ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://localhost:8090/b
 - [[guide-java-track4-spring-web]] — Spring 웹 트랙 코스 안내
 - [[concept-api-backward-compatibility]] — 외부 JSON을 읽을 때의 Tolerant Reader 계약
 - [[java-study-ch06]] — 설정 파일·프로파일(6.3), 외부 설정 우선순위
+- [[java-appendix-libraries]] — 부록 C: HTTP 클라이언트 선택(`RestClient` 권장, `RestTemplate`은 Spring Framework 7.1부터 폐기 예정)

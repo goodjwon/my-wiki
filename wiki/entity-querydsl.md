@@ -4,10 +4,10 @@ type: entity
 tags: [java, spring, jpa, querydsl, sql, type-safe-query]
 sources: [java-study/java-study-ch07-데이터접근과SQL.md]
 external:
-  - http://querydsl.com/
+  - https://github.com/OpenFeign/querydsl
   - https://github.com/querydsl/querydsl
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Querydsl
@@ -16,8 +16,7 @@ updated: 2026-09-28
 
 Java 코드로 **타입 안전한 SQL/JPQL/MongoDB 쿼리**를 작성하게 해주는 프레임워크. JPA의 가장 약한 부분(동적 쿼리)을 강력하게 보강.
 
-- **공식**: http://querydsl.com/
-- **GitHub**: https://github.com/querydsl/querydsl
+- **GitHub**: https://github.com/querydsl/querydsl (원 프로젝트) · https://github.com/OpenFeign/querydsl (OpenFeign 포크)
 - **라이선스**: Apache 2.0
 
 > "JPA + Querydsl = Spring 백엔드의 사실상 표준."
@@ -108,7 +107,9 @@ dependencies {
 }
 ```
 
-> Spring Boot 3.0부터 Jakarta EE 기반이므로 4.x에서도 classifier `:jakarta`가 필수입니다. Querydsl 버전(5.1.0)은 직접 명시합니다.
+> Spring Boot 3.0부터 Jakarta EE 기반이므로 4.x에서도 classifier `:jakarta`가 필수입니다. Spring Boot 4.1은 원 프로젝트 `com.querydsl` 5.1.0을 버전 관리하므로 위 예시의 5.1.0은 Boot 관리 버전과 같은 값입니다.
+>
+> **유지 상태 (2026-12 확인)**: 원 프로젝트는 5.1.0(2024-01) 이후 릴리스가 없습니다. OpenFeign 조직이 포크(`io.github.openfeign.querydsl`)를 유지하며, Java 패키지(`com.querydsl.*`)는 그대로라 import를 바꾸지 않아도 됩니다. 포크는 Boot가 버전을 관리하지 않으므로 버전을 직접 적고, `querydsl-jpa`의 `jakarta` classifier를 빼고 `querydsl-apt`의 classifier를 `jpa`로 바꿉니다. 자세한 비교는 [[java-appendix-libraries]] 5절에 있습니다. 또 CVE-2024-49203(정렬 조건에 사용자 입력을 그대로 넣으면 HQL 주입 가능, 프로젝트 측 이의 제기 상태)이 보고되어 있으므로 `orderBy`에 요청 문자열을 그대로 쓰지 않습니다.
 
 ## 핵심 문법
 
@@ -299,7 +300,7 @@ public class QuerydslConfig {
 - **서비스 계층**은 검색 조건 DTO를 넘깁니다 (Querydsl 의존성 누설 방지)
 - **Querydsl 전용 BooleanExpression 조합**은 조회 리포지토리 안에 둡니다
 - 단순 쿼리는 **Spring Data JPA 메서드 쿼리**로 충분합니다 (`findByEmailAndStatus`)
-- **fetch join + 페이징** 같이 쓰면 메모리 페이징 경고가 나므로 별도 쿼리로 분리합니다
+- **컬렉션 fetch join + 페이징**: Hibernate 7.3 이하는 메모리 페이징(경고)으로 처리하고, 7.4(Spring Boot 4.1)부터는 DB에서 페이징합니다. 어느 쪽이든 목록은 DTO 프로젝션으로 분리하는 편이 안전합니다
 - N+1은 fetch join 또는 `@EntityGraph`로 해결합니다
 
 ## 대안 라이브러리
@@ -314,14 +315,13 @@ public class QuerydslConfig {
 
 ## 학습 자료
 
-- [Querydsl 공식 reference](http://querydsl.com/static/querydsl/latest/reference/html/)
+- [Querydsl GitHub](https://github.com/querydsl/querydsl) · [OpenFeign 포크](https://github.com/OpenFeign/querydsl)
 - 김영한 _실전! Querydsl_ (인프런) — 한국어 사실상 표준
 - [Baeldung Querydsl 가이드](https://www.baeldung.com/intro-to-querydsl)
 
 ## 원본 출처
 
 - raw: `raw/java-study/java-study-ch07-데이터접근과SQL.md`
-- 공식: [Querydsl 프로젝트](http://querydsl.com/)
 - GitHub: [querydsl/querydsl](https://github.com/querydsl/querydsl)
 
 ## 관련 페이지
@@ -332,3 +332,4 @@ public class QuerydslConfig {
 - [[concept-db-connection-pool]] — Querydsl이 사용하는 DataSource 풀
 - [[concept-varchar-length-prefix]] — Entity 컬럼 길이 설계
 - [[src-kakaopay-ddd]] — DDD에서 Querydsl로 조회 전용 Repository 분리
+- [[java-appendix-libraries]] — 부록 C: Querydsl 유지 상태·OpenFeign 포크 전환 방법

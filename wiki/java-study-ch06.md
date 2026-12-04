@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch06]
 sources: [java-study/java-study-ch06-Spring과프로젝트실행.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Spring과 프로젝트 실행
@@ -104,6 +104,8 @@ public void placeOrder(CreateOrderRequest request) {
 - Bean 싱글톤과 디자인 패턴 싱글톤은 같은 단어를 쓰지만 관심사가 다릅니다.
 - MVC와 REST는 같은 개념이 아닙니다. MVC는 구조, REST는 HTTP 설계 관점입니다.
 - AOP를 이해하면 `@Transactional`, 보안 프록시, 로깅 설계가 함께 보이기 시작합니다.
+
+> 애너테이션 이름과 역할을 빠르게 찾아보려면 [[java-appendix-annotations|부록 A — 애너테이션 빠른 참조]]를 봅니다.
 
 ### 한 줄 정리
 Spring 핵심 개념의 핵심은 **어노테이션 이름**보다, **객체 생성과 요청 흐름과 공통 관심사를 어떻게 분리하는지 이해하는 것**입니다.
@@ -231,14 +233,14 @@ Spring Initializr(start.spring.io — 스프링 부트 프로젝트 뼈대를 �
 - Validation
 - H2 Database
 - Lombok
-- Spring Boot Starter Test
+- 테스트 스타터 (따로 고르지 않아도 start.spring.io가 자동으로 넣습니다)
 ##### 왜 이 조합이 적절한가
 
-- `Spring Web`: HTTP 요청과 컨트롤러 흐름을 이해하기 좋습니다.
+- `Spring Web`: HTTP 요청과 컨트롤러 흐름을 이해하기 좋습니다. Spring Boot 4부터 이 항목이 넣는 스타터 이름은 `spring-boot-starter-webmvc`입니다.
 - `Spring Data JPA`: 엔티티, 리포지토리, 트랜잭션 개념을 함께 익힐 수 있습니다. (JPA 자체는 ch07에서 자세히 다룹니다)
 - `Validation`: 요청 검증을 일찍 경험할 수 있습니다.
 - `H2 Database`: 별도 설치 없이 메모리에서 도는 경량 DB라 로컬에서 빠르게 실습하기 좋습니다.
-- `Spring Boot Starter Test`: 테스트 습관을 초반부터 잡을 수 있습니다.
+- 테스트 스타터: 테스트 습관을 초반부터 잡을 수 있습니다. Spring Boot 4부터는 하나짜리 `spring-boot-starter-test` 대신 `spring-boot-starter-webmvc-test`, `spring-boot-starter-data-jpa-test`처럼 고른 기술마다 `-test` 스타터가 따라 들어옵니다.
 
 ##### 실제로 프로젝트 만들기 (start.spring.io)
 
@@ -246,10 +248,12 @@ Spring Initializr(start.spring.io — 스프링 부트 프로젝트 뼈대를 �
 
 ```bash
 # start.spring.io에 요청해 zip으로 받아 푼다 (한 줄)
-curl https://start.spring.io/starter.zip -d type=maven-project -d language=java -d javaVersion=21 -d groupId=dev.wonslab -d artifactId=demo -d dependencies=web,data-jpa,validation,h2,lombok -o demo.zip
+curl https://start.spring.io/starter.zip -d type=maven-project -d language=java -d bootVersion=4.1.3 -d javaVersion=21 -d groupId=dev.wonslab -d artifactId=demo -d dependencies=web,data-jpa,validation,h2,lombok -o demo.zip
 unzip demo.zip -d demo
 cd demo
 ```
+
+`bootVersion`을 빼면 start.spring.io의 그 시점 기본값으로 만들어집니다(2026-12 기준 4.2.0). 이 교재는 Spring Boot 4.1 기준이라 4.1.3을 지정했습니다. start.spring.io가 지원 목록에서 4.1.3을 빼서 오류가 나면 웹 화면에 보이는 4.1.x 최신 패치로 바꿉니다.
 
 > **Windows**: PowerShell의 `curl`은 별칭이라 위 문법이 안 먹습니다. **`curl.exe`**로 명시하거나, 브라우저에서 [start.spring.io](https://start.spring.io) → 의존성 선택 → **Generate**로 zip을 받아 풉니다. (IDE 대안: IntelliJ *File › New › Project › Spring Boot*)
 
@@ -348,7 +352,7 @@ curl -i http://localhost:8080/
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v4.1.1)
+ :: Spring Boot ::                (v4.1.3)
 
 Tomcat started on port 8080 (http) with context path '/'
 Started DemoApplication in 3.x seconds (process running for 4.x)
@@ -567,6 +571,8 @@ mvn archetype:generate \
   </dependency>
 </dependencies>
 ```
+
+`myapp`처럼 Spring Boot 부모 POM이 없는 프로젝트는 위처럼 `<version>`을 직접 적어야 합니다. 6.1의 `demo`처럼 Spring Boot 프로젝트라면 `commons-lang3`은 Boot가 버전을 관리하므로 `<version>` 줄을 빼고 적습니다. 직접 적는다면 Maven Central에서 최신 버전을 확인합니다.
 
 반영됐는지는 다음 명령으로 확인합니다. (`myapp`처럼 Wrapper가 없으면 `mvn`, 6.1의 `demo`처럼 Wrapper가 있으면 `./mvnw`)
 

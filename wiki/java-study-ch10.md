@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch10]
 sources: [java-study/java-study-ch10-JVM과성능.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # JVM과 성능
@@ -706,7 +706,7 @@ GC 알고리즘은 중요하지만, 대부분의 문제는 GC 종류를 바꾸�
 
 #### 6. G1 GC를 볼 때의 기본 질문
 
-현대 HotSpot 환경에서는 기본 수집기인 G1 GC를 자주 만나게 됩니다. 입문 단계에서는 세부 알고리즘보다 아래 질문이 더 중요합니다.
+현대 HotSpot 환경에서는 기본 수집기인 G1 GC를 자주 만나게 됩니다. 단, JVM이 서버급 머신이 아니라고 판단하면(CPU 1개이거나 메모리가 1792MB 미만) 기본값이 Serial GC가 됩니다. 작은 컨테이너에서는 `-Xlog:gc`나 `java -XX:+PrintCommandLineFlags -version`으로 실제 수집기를 먼저 확인합니다. 입문 단계에서는 세부 알고리즘보다 아래 질문이 더 중요합니다.
 
 - pause(GC 정지 시간)가 사용자가 느낄 만큼 긴가
 - Young GC가 지나치게 자주 발생하는가

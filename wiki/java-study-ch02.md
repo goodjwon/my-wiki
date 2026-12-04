@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch02]
 sources: [java-study/java-study-ch02-Java문법과객체.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Java 문법과 객체
@@ -19,7 +19,7 @@ updated: 2026-09-28
 
 > **따라 하는 법**: 위에서 아래로 읽으며 코드를 직접 쳐본다. 각 절의 코드를 직접 쳐보고, 끝의 2.9 실전문제를 풀어본다. 막히면 [[concept-oop]].
 
-> **실습 프로젝트**: 이 장의 실습 예제 파일(2.4·2.5와 각 절의 ✏️ 직접 해보기)은 [[java-study-ch01]] 1.2에서 만든 `hello-java` 프로젝트의 `src/main/java/dev/wonslab/ch02/` 아래에 만듭니다(패키지 `dev.wonslab.ch02`). Gradle(`gradle init`) 프로젝트도 같은 경로 구조를 쓰며, 소스가 `app/` 하위에 생성된 경우에만 `app/src/main/java/...`로 읽으면 됩니다.
+> **실습 프로젝트**: 이 장의 실습 예제 파일(2.4·2.5와 각 절의 ✏️ 직접 해보기)은 [[java-study-ch01]] 1.2에서 만든 `hello-java` 프로젝트의 `src/main/java/dev/wonslab/ch02/` 아래에 만듭니다(패키지 `dev.wonslab.ch02`). Gradle(`gradle init`) 프로젝트는 같은 경로가 `app/` 하위 프로젝트 안에 있으므로 `app/src/main/java/...`로 읽으면 됩니다.
 
 ---
 
@@ -694,7 +694,7 @@ public class EnemyAttackDemo {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch02.EnemyAttackDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch02.EnemyAttackDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch02.EnemyAttackDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -1287,7 +1287,7 @@ public class CsvProcessorDemo {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch02.CsvProcessorDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch02.CsvProcessorDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch02.CsvProcessorDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -1617,6 +1617,8 @@ public class GameCharacterDemo {
 ```
 
 **설명:** `Character` 추상 클래스는 게임 캐릭터의 기본 동작을 정의하고, `Magic` 인터페이스는 마법사만의 능력을 정의. `Warrior`와 `Wizard` 클래스는 각각 이를 구현하여 캐릭터의 특성을 나타냄.
+
+> **이름 가림 주의** — 직접 만든 `Character` 클래스는 같은 패키지(`dev.wonslab.ch02`) 안에서 표준 클래스 `java.lang.Character`를 가립니다. 이 패키지의 다른 파일에서 `Character.isDigit(c)`처럼 표준 메서드를 부르면 컴파일 오류가 나므로, 그때는 `java.lang.Character.isDigit(c)`로 전체 이름을 쓰거나 클래스 이름을 `GameCharacter`처럼 바꿉니다.
 
 ---
 

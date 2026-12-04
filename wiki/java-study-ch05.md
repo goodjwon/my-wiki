@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch05]
 sources: [java-study/java-study-ch05-입출력과네트워크.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 입출력과 네트워크
@@ -198,7 +198,7 @@ TCP, UDP, 소켓 통신을 예제로 연결합니다. 요청-응답 구조와 �
 
 #### 2. 외부 자원 코드는 왜 체크 예외가 많은가
 
-Java 21의 `try-with-resources`는 자원 해제를 자동화하고, 닫는 과정에서 추가 예외가 발생하면 이를 `suppressed exception`으로 보존합니다. 그래서 파일, 네트워크, JDBC 예제에서는 `finally`보다 `try-with-resources`가 기본입니다.
+Java 7에서 도입된 `try-with-resources`는 자원 해제를 자동화하고, 닫는 과정에서 추가 예외가 발생하면 이를 `suppressed exception`으로 보존합니다. 그래서 파일, 네트워크, JDBC 예제에서는 `finally`보다 `try-with-resources`가 기본입니다.
 
 ```java
 try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
@@ -251,7 +251,7 @@ try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
 1. 원인 예외와 suppressed exception 존재 여부
 #### 5. 실무 프로젝트에서는 어떻게 읽히는가
 
-실무 Spring 프로젝트에서는 외부 자원 실패 자체를 세세한 체크 예외로 위로 올리기보다, 서비스 계층에서 도메인 의미가 있는 런타임 예외로 바꾸는 경우가 많습니다. 반면 이 장의 저수준 예제는 학습 목적상 `IOException`, `SQLException`, 사용자 정의 체크 예외를 그대로 드러내어 저수준 흐름을 보여줍니다.
+실무 Spring 프로젝트에서는 외부 자원 실패 자체를 세세한 체크 예외로 위로 올리기보다, 서비스 계층에서 도메인 의미가 있는 런타임 예외로 바꾸는 경우가 많습니다. 이 체크/언체크 구분은 Spring `@Transactional`이 기본으로 언체크 예외(`RuntimeException`·`Error`)에서만 롤백하고 체크 예외에서는 커밋하는 정책과 그대로 이어집니다([[concept-transactional-rollback-policy]]). 반면 이 장의 저수준 예제는 학습 목적상 `IOException`, `SQLException`, 사용자 정의 체크 예외를 그대로 드러내어 저수준 흐름을 보여줍니다.
 
 즉 이 장에서는 다음처럼 읽으면 됩니다.
 
@@ -332,7 +332,7 @@ try {
 - `finally`: 예외 발생 여부와 상관없이 수행할 정리 코드
 
 ### 2. 외부 자원은 try-with-resources를 기본으로 본다
-Java 21에서는 `AutoCloseable` 자원을 다룰 때 `try-with-resources`를 기본으로 잡는 편이 안전합니다.
+`AutoCloseable` 자원을 다룰 때는 `try-with-resources`(Java 7 도입, Java 9부터는 이미 선언한 `final` 변수도 괄호에 넣을 수 있음)를 기본으로 잡는 편이 안전합니다.
 ```java
 try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
     System.out.println(reader.readLine());
@@ -497,7 +497,7 @@ try (BufferedReader br = new BufferedReader(new FileReader("output.txt"))) {
 **NIO — 같은 파일에 내용 덧붙이기**:
 
 ```java
-Path filePath = Paths.get("output.txt");
+Path filePath = Path.of("output.txt");
 Files.writeString(filePath, "\n추가 내용: NIO 를 사용한 파일 내용 추가", StandardOpenOption.APPEND);
 ```
 
@@ -512,7 +512,7 @@ NIO 예제는 같은 작업을 더 간결하게 표현하지만, `APPEND` 사용
 가장 단순한 쓰기는 `Files.writeString` 한 줄로 끝납니다.
 
 ```java
-Path path = Paths.get("output.txt");
+Path path = Path.of("output.txt");
 Files.writeString(path, "Hello Java\n", StandardCharsets.UTF_8);
 ```
 
@@ -526,7 +526,7 @@ Files.writeString(path, "Hello Java\n", StandardCharsets.UTF_8);
 읽기는 쓰기와 짝을 이루는 `Files.readString`으로 시작합니다.
 
 ```java
-Path path = Paths.get("output.txt");
+Path path = Path.of("output.txt");
 String content = Files.readString(path, StandardCharsets.UTF_8);
 System.out.println(content);
 ```
@@ -538,7 +538,7 @@ System.out.println(content);
 파일이 커지면 전체를 한 번에 읽는 대신 `Files.lines`로 한 줄씩 스트리밍합니다.
 
 ```java
-try (Stream<String> lines = Files.lines(Paths.get("app.log"), StandardCharsets.UTF_8)) {
+try (Stream<String> lines = Files.lines(Path.of("app.log"), StandardCharsets.UTF_8)) {
     lines.filter(line -> line.contains("ERROR"))
          .forEach(System.out::println);
 }
@@ -552,7 +552,7 @@ try (Stream<String> lines = Files.lines(Paths.get("app.log"), StandardCharsets.U
 
 ```java
 Files.writeString(
-    Paths.get("output.txt"),
+    Path.of("output.txt"),
     "추가 내용\n",
     StandardCharsets.UTF_8,
     StandardOpenOption.CREATE,
@@ -567,8 +567,8 @@ Files.writeString(
 텍스트가 아닌 파일은 문자열 대신 바이트 배열로 읽고 씁니다.
 
 ```java
-byte[] data = Files.readAllBytes(Paths.get("image.png"));
-Files.write(Paths.get("copy.png"), data);
+byte[] data = Files.readAllBytes(Path.of("image.png"));
+Files.write(Path.of("copy.png"), data);
 ```
 
 이미지나 압축 파일처럼 텍스트가 아닌 데이터는 바이트 배열 기반으로 다룹니다.
@@ -592,7 +592,7 @@ Files.write(Paths.get("copy.png"), data);
 - 작은 학습 예제에서는 `Files.readString`이 더 단순하지만, 큰 파일 복사나 네트워크 처리, Direct Buffer 같은 주제로 넘어가면 `ByteBuffer`, `FileChannel` 개념이 다시 등장합니다.
 
 ```java
-try (FileChannel channel = FileChannel.open(Paths.get("data.bin"), StandardOpenOption.READ)) {
+try (FileChannel channel = FileChannel.open(Path.of("data.bin"), StandardOpenOption.READ)) {
     ByteBuffer buffer = ByteBuffer.allocate(1024);
 
     while (channel.read(buffer) > 0) {
@@ -612,7 +612,7 @@ try (FileChannel channel = FileChannel.open(Paths.get("data.bin"), StandardOpenO
 파일 처리는 읽기와 쓰기에서 끝나지 않습니다. 실제로는 파일을 찾고, 디렉터리를 만들고, 안전하게 삭제하는 작업도 자주 섞입니다.
 
 ```java
-try (Stream<Path> paths = Files.walk(Paths.get("logs"))) {
+try (Stream<Path> paths = Files.walk(Path.of("logs"))) {
     paths.filter(path -> path.getFileName().toString().endsWith(".log"))
          .forEach(System.out::println);
 }
@@ -627,7 +627,7 @@ try (Stream<Path> paths = Files.walk(Paths.get("logs"))) {
 ```java
 record CsvStats(long count, int ageSum, double scoreSum, long highScoreCount) {}
 
-Path path = Paths.get("sample_data.csv");
+Path path = Path.of("sample_data.csv");
 long count = 0;
 int ageSum = 0;
 double scoreSum = 0;
@@ -824,11 +824,12 @@ class Person implements Serializable {
 - `serialVersionUID`는 클래스 구조가 바뀌었을 때 역직렬화 호환성을 통제하는 데 도움을 줍니다.
 - `transient`는 비밀번호처럼 저장하면 안 되는 필드를 직렬화 대상에서 제외할 때 씁니다.
 - 즉, Java 직렬화는 객체 저장 원리를 배우기에는 좋지만, **장기 보관 포맷의 기본값**으로 쓰기보다는 학습용 또는 제한된 내부 용도로 보는 편이 안전합니다.
+- 특히 신뢰할 수 없는 바이트를 `ObjectInputStream`으로 역직렬화하면 원격 코드 실행으로 이어질 수 있습니다. 위험의 원리와 방어 패턴(역직렬화 필터 등)은 [[concept-java-serialization-risk]]에서 다룹니다.
 #### 7. XML, YAML, HTML, Markdown은 어떻게 볼까
 
 이 형식들도 파일 처리 예제에는 자주 나오지만, 핵심은 문자열을 손으로 파싱하는 데 있지 않습니다.
 
-- XML: DOM, SAX, JAXB, Jackson XML 같은 도구를 통해 구조적으로 다뤄야 합니다.
+- XML: DOM, SAX, JAXB, Jackson XML 같은 도구를 통해 구조적으로 다뤄야 합니다. DOM·SAX는 JDK에 들어 있지만, JAXB는 Java 11에서 JDK에서 제거됐으므로(JEP 320) 쓰려면 Jakarta XML Binding 의존성을 따로 추가해야 합니다.
 - YAML: 설정 파일로는 유용하지만, 임의 문자열 파싱보다 전용 라이브러리 사용이 안전합니다.
 - HTML: 파일 포맷이라기보다 문서 포맷에 가깝고, 읽을 때는 보통 Jsoup 같은 파서를 씁니다.
 - Markdown: 사람이 읽는 문서를 만들 때는 좋지만 데이터 저장 포맷 기본값은 아닙니다.
@@ -2139,7 +2140,7 @@ public class FileIOHandlerMain {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch05.files.FileIOHandlerMain"
-# Gradle 프로젝트: build.gradle에 application { mainClass = 'dev.wonslab.ch05.files.FileIOHandlerMain' } 지정 후 ./gradlew run
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch05.files.FileIOHandlerMain' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -2391,7 +2392,7 @@ public class LargeFileProcessing {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch05.csv.LargeFileProcessing"
-# Gradle 프로젝트: build.gradle에 application { mainClass = '...' } 지정 후 ./gradlew run
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = '...' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -2516,7 +2517,7 @@ public class BigFileProcessingDomain {
     }
 
     /**
-     * User 객체를 처리하는 함수형 인터페이스 (Java 8 이상의 경우 Consumer<User>로 대체 가능)
+     * User 객체를 처리하는 함수형 인터페이스 (표준 Consumer<User>로 대체 가능 — 실무에서는 표준 인터페이스를 우선 사용)
      */
     @FunctionalInterface
     public interface UserConsumer {
@@ -2670,7 +2671,7 @@ public class BigFileProcessingDomain {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch05.csv.BigFileProcessingDomain"
-# Gradle 프로젝트: build.gradle에 application { mainClass = '...' } 지정 후 ./gradlew run
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = '...' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -2852,7 +2853,7 @@ JSON 문제도 엑셀과 마찬가지로 1번부터 10번까지 모든 풀이가
 <dependency>
   <groupId>org.apache.poi</groupId>
   <artifactId>poi-ooxml</artifactId>
-  <version>5.2.5</version>
+  <version>6.0.0</version>
 </dependency>
 <dependency>
   <groupId>com.fasterxml.jackson.core</groupId>
@@ -2868,16 +2869,18 @@ JSON 문제도 엑셀과 마찬가지로 1번부터 10번까지 모든 풀이가
 
 ```groovy
 // build.gradle
-implementation 'org.apache.poi:poi-ooxml:5.2.5'
+implementation 'org.apache.poi:poi-ooxml:6.0.0'
 implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.1'
 implementation 'org.jfree:jfreechart:1.5.4'
 ```
+
+> **버전 단서** — Apache POI 6.0.0은 Java 17 이상이 필요합니다(이 교재 기준 Java 21이면 문제없음, Java 8 환경이면 5.x에 머뭅니다). 이 풀이는 Spring 없는 순수 Java 프로젝트라 Jackson 2(`com.fasterxml.jackson.*`)를 직접 추가해 씁니다. Spring Boot 4 프로젝트는 Jackson 3이 기본이며 그룹·패키지가 `tools.jackson.*`으로 바뀌므로(애너테이션 패키지는 그대로), 이 코드를 Boot 4 프로젝트로 옮길 때는 import를 바꿔야 합니다. 라이브러리별 선택 기준과 Jackson 3 전환표는 [[java-appendix-libraries]]에 정리돼 있습니다.
 
 데이터 파일(`data.csv`, `sales_data.xlsx`, `products.json` 등)은 프로젝트 루트(명령을 실행하는 디렉터리)에 둡니다. 실행 명령은 아래 한 가지 꼴이고, `-Dexec.mainClass` 값만 각 풀이의 public 클래스로 바꾸면 됩니다.
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch05.csv.CsvProcessor"
-# Gradle 프로젝트: build.gradle에 application { mainClass = '...' } 지정 후 ./gradlew run
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = '...' } 지정 후 ./gradlew run
 ```
 
 ---
@@ -3163,6 +3166,8 @@ mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch05.excel.ExcelSumProcessor
 ```
 
 실행 시 `ERROR StatusLogger Log4j2 could not find a logging implementation` 경고가 먼저 찍힐 수 있는데, POI가 내는 무해한 경고이므로 무시해도 됩니다.
+
+> **행 반복 기준 주의** — 아래 풀이 대부분은 `sheet.getPhysicalNumberOfRows()`를 반복 상한으로 씁니다. 이 값은 **비어 있지 않은 행의 개수**라서, 중간에 빈 행이 있으면 마지막 행 번호보다 작아져 뒤쪽 행을 놓치고 `getRow(i)`가 `null`을 돌려줍니다. 공용 샘플처럼 빈 행이 없는 파일에서는 결과가 같지만, 실제 파일을 다룰 때는 `for (int i = 1; i <= sheet.getLastRowNum(); i++)`로 돌고 `row == null`·`cell == null`을 먼저 확인합니다(5번·9번 풀이의 `copySheet`가 이 방식입니다).
 
 ---
 
@@ -3470,12 +3475,14 @@ class ExcelMerger {
     }
 
     private int copySheet(Sheet sourceSheet, Sheet targetSheet, int startRow) {
-        for (int i = 0; i < sourceSheet.getPhysicalNumberOfRows(); i++) {
+        for (int i = 0; i <= sourceSheet.getLastRowNum(); i++) {
             Row sourceRow = sourceSheet.getRow(i);
+            if (sourceRow == null) continue;              // 빈 행은 null — 건너뜀
             Row targetRow = targetSheet.createRow(startRow++);
 
-            for (int j = 0; j < sourceRow.getPhysicalNumberOfCells(); j++) {
+            for (int j = 0; j < sourceRow.getLastCellNum(); j++) {
                 Cell sourceCell = sourceRow.getCell(j);
+                if (sourceCell == null) continue;         // 빈 셀도 null — 건너뜀
                 Cell targetCell = targetRow.createCell(j);
 
                 switch (sourceCell.getCellType()) {
@@ -3796,12 +3803,14 @@ class MultiSheetProcessor {
     }
 
     private int copySheet(Sheet sourceSheet, Sheet targetSheet, int startRow) {
-        for (int i = 0; i < sourceSheet.getPhysicalNumberOfRows(); i++) {
+        for (int i = 0; i <= sourceSheet.getLastRowNum(); i++) {
             Row sourceRow = sourceSheet.getRow(i);
+            if (sourceRow == null) continue;              // 빈 행은 null — 건너뜀
             Row targetRow = targetSheet.createRow(startRow++);
 
-            for (int j = 0; j < sourceRow.getPhysicalNumberOfCells(); j++) {
+            for (int j = 0; j < sourceRow.getLastCellNum(); j++) {
                 Cell sourceCell = sourceRow.getCell(j);
+                if (sourceCell == null) continue;         // 빈 셀도 null — 건너뜀
                 Cell targetCell = targetRow.createCell(j);
 
                 switch (sourceCell.getCellType()) {

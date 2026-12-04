@@ -8,7 +8,7 @@ external:
   - https://docs.spring.io/spring-framework/reference/core/aop/proxying.html
   - https://docs.spring.io/spring-framework/reference/web/webmvc.html
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Spring 핵심 개념
@@ -363,3 +363,5 @@ curl -s http://localhost:8080/actuator/metrics/jvm.memory.used
 - [[src-java-study-2024-2025]] — Java 스터디 Ch5~Ch8
 - [[src-kakaopay-ddd]] — DDD 레이어와 Spring Bean 책임 분리
 - [[concept-claude-md]] — STOP 트리거 후보 (`@Autowired` 필드 주입 금지 등)
+- [[java-appendix-annotations]] — 부록 A: Spring·JPA·트랜잭션 애너테이션 빠른 참조
+- [[java-appendix-jpa-problems]] — 부록 B: JPA·트랜잭션 문제를 증상으로 찾는 해결 모음

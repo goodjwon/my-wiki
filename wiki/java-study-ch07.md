@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch07]
 sources: [java-study/java-study-ch07-데이터접근과SQL.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 데이터 접근과 SQL
@@ -902,6 +902,8 @@ WHERE category_id = 1 AND price > 100;
 - `rows`: 읽을 것으로 예상하는 행 수입니다.
 - `Extra`: `Using filesort`, `Using temporary` 같은 추가 비용을 확인합니다.
 
+> 위 열 이름(`type`·`key`·`rows`·`Extra`)은 **MySQL `EXPLAIN` 기준**입니다. 아래 실습에서 쓰는 H2 콘솔은 이런 표 대신 실행 계획을 SQL 문장으로 보여 주고, 어떤 인덱스나 전체 스캔을 쓰는지는 그 안의 주석으로 표시합니다. DB마다 출력 형식이 다르므로, H2에서는 인덱스를 만들기 전후에 그 주석이 어떻게 바뀌는지를 비교합니다.
+
 ```sql
 EXPLAIN SELECT
     c.category_name,
@@ -980,6 +982,8 @@ GROUP BY p.product_id, p.product_name;
 ##### MyBatis
 
 - 복잡한 조회 SQL을 명시적으로 다루기 좋지만, 인덱스 설계와 실행 계획 검토는 여전히 필요합니다.
+
+N+1·fetch join과 페이징 같은 JPA 문제의 증상·원인·해결은 [[java-appendix-jpa-problems|부록 B — JPA 문제 해결]]에 모아 두었습니다.
 #### 체크리스트
 
 - 이 쿼리에 정말 필요한 컬럼만 조회하는가
@@ -1086,6 +1090,8 @@ Spring Boot 3.x 이상의 Jakarta 환경에서는 Querydsl 의존성도 그 기�
 ```
 
 이 설정은 "Querydsl을 도입하려는 프로젝트" 기준 예시입니다. 바로 다음 7.4-1에서 `demo` 프로젝트의 `pom.xml`에 실제로 추가하며 확인합니다.
+
+> **Querydsl 유지 상태 (2026-12 확인)**: 원 프로젝트(`com.querydsl`)는 Maven Central의 마지막 릴리스가 **5.1.0(2024-01)** 이고 그 뒤로 새 릴리스가 없습니다. OpenFeign 조직이 포크(`io.github.openfeign.querydsl`)를 만들어 유지하고 있으며, 포크는 Java 패키지(`com.querydsl.*`)를 그대로 두고 그룹 ID만 바꿨으므로 소스의 import는 바꾸지 않아도 됩니다. 이 교재는 Spring Boot가 버전을 관리하는 원 프로젝트 좌표 5.1.0으로 실습하고, 포크로 옮기는 방법은 [[java-appendix-libraries|부록 C — 라이브러리 선택 가이드]] 5절에 정리했습니다([OpenFeign 포크 저장소](https://github.com/OpenFeign/querydsl)). 또 CVE-2024-49203은 `orderBy`처럼 정렬 조건에 사용자 입력을 그대로 넣으면 HQL 주입이 가능하다는 보고입니다. 프로젝트 측이 이의를 제기한(disputed) 항목이지만, 정렬 조건은 요청 문자열을 그대로 쓰지 말고 허용한 필드 목록에서 골라 만듭니다.
 
 도입 초기에 가장 많이 막히는 부분도 설정 자체보다 아래입니다.
 
@@ -1290,6 +1296,8 @@ public class Member {
 }
 ```
 
+> `@Enumerated(EnumType.STRING)`을 쓰는 이유(기본값 `ORDINAL`이 enum 순서 변경에 깨지는 문제)는 [[concept-jpa-enum-mapping]]에 정리했습니다.
+
 **파일**: src/main/java/dev/wonslab/demo/ch07/Book.java
 
 ```java
@@ -1452,6 +1460,8 @@ QBook.java  QLoan.java  QMember.java  QOrder.java  QTeam.java
 IntelliJ에서 Q타입에 빨간 줄이 뜨면 Maven 새로고침 후 `target/generated-sources/annotations`가 소스 루트로 잡혔는지 확인합니다. Q타입이 아예 안 생기면 7.10 끝의 "자주 나는 에러 → 원인 확인" 표를 참고합니다.
 
 > **체인 예시 실행법**: 7.5~7.10에 나오는 `queryFactory.selectFrom(...)` 체인 예시들은 그 자체로 실행하는 파일이 아니라 **발췌 스니펫**입니다. 위 실습 환경의 조회 리포지토리 메서드 안에 넣어 실행합니다 — 완성형 틀은 7.9의 `MemberQueryRepositoryImpl`입니다.
+
+> 위 엔티티에 쓴 `@Entity`·`@Id`·`@ManyToOne` 등 JPA 애너테이션의 역할은 [[java-appendix-annotations|부록 A — 애너테이션 빠른 참조]] 3절(JPA 매핑)·4절(조회)에서 한눈에 볼 수 있습니다.
 
 ---
 
@@ -2175,7 +2185,7 @@ application/
 - [Spring Data JPA Reference](https://docs.spring.io/spring-data/jpa/reference/)
 - [Spring Data JPA - Custom Repository Implementations](https://docs.spring.io/spring-data/jpa/reference/repositories/custom-implementations.html)
 - [Spring Data JPA - Projections](https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html)
-- [Querydsl Reference Guide](https://querydsl.com/static/querydsl/latest/reference/html/)
+- [Querydsl GitHub](https://github.com/querydsl/querydsl)
 
 ### ✏️ Spring Data JPA와 Querydsl 통합 전략 직접 해보기
 
@@ -2411,6 +2421,8 @@ public class MemberController {
 }
 ```
 
+> **`Page`를 그대로 응답할 때**: Spring Data 3.3부터 페이지 직렬화 모드를 고를 수 있습니다. 모드가 `DIRECT`이면 `PageImpl`을 그대로 JSON으로 만들고, 그 JSON 구조는 버전이 바뀌어도 유지된다는 보장이 없어 경고 로그가 남습니다. 실무 API라면 `spring.data.web.pageable.serialization-mode=via-dto`(또는 `@EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)`)로 `PagedModel` 형태를 쓰거나, 응답용 DTO로 감싸서 반환합니다. 이 절은 조회 구조 설명이 목적이라 `Page`를 그대로 둡니다.
+
 ```java
 @Service
 @RequiredArgsConstructor
@@ -2513,7 +2525,7 @@ class MemberQueryRepositoryTest {
 - [Spring Data JPA Reference](https://docs.spring.io/spring-data/jpa/reference/)
 - [Spring Data JPA - Custom Repository Implementations](https://docs.spring.io/spring-data/jpa/reference/repositories/custom-implementations.html)
 - [Spring Data JPA - Projections](https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html)
-- [Querydsl Reference Guide](https://querydsl.com/static/querydsl/latest/reference/html/)
+- [Querydsl GitHub](https://github.com/querydsl/querydsl)
 
 ### ✏️ Querydsl 조회 리포지토리 설계 직접 해보기
 
@@ -2700,7 +2712,7 @@ return PageableExecutionUtils.getPage(content, pageable, () ->
 
 `fetch join`은 N+1 문제를 줄이는 데 강력하지만, 페이지 조회에 무조건 좋은 선택은 아닙니다.
 
-특히 Hibernate 공식 문서는 **fetch join은 제한된 결과나 페이지 조회에서 보통 피하는 편이 좋다**고 설명합니다. 컬렉션 fetch join과 페이징을 섞으면 중복, 메모리 후처리, 예상과 다른 row 수 같은 문제가 쉽게 생깁니다.
+특히 Hibernate 공식 문서는 **fetch join은 제한된 결과나 페이지 조회에서 보통 피하는 편이 좋다**고 설명합니다. Hibernate 7.3 이하에서는 컬렉션 fetch join에 페이징을 걸면 DB가 아니라 메모리에서 페이징했습니다. 결과 전체를 읽은 뒤 잘라 내므로 중복, 메모리 사용 증가, 예상과 다른 row 수 같은 문제가 쉽게 생겼습니다. Spring Boot 4.1이 쓰는 Hibernate 7.4부터는 이 조합도 DB에서 페이징하도록 바뀌었습니다(`limitInMemory` 힌트를 주면 예전 방식으로 돌아갑니다). 그래도 목록마다 컬렉션 엔티티를 통째로 읽는 비용은 그대로라서 아래 구분은 유지합니다.
 
 책 기준에서는 아래처럼 구분하는 편이 자연스럽습니다.
 
@@ -2753,6 +2765,8 @@ N+1은 Querydsl 자체의 문제가 아니라 **조회 전략 문제**입니다.
 - DTO 대신 엔티티를 그대로 응답에 노출하는 것
 - `Page`가 꼭 필요하지 않은데도 습관적으로 count를 계산하는 것
 - 성능 문제를 Querydsl 문법 부족으로 오해하는 것
+
+N+1, 컬렉션 fetch join과 페이징 같은 JPA 문제를 증상부터 찾아보려면 [[java-appendix-jpa-problems|부록 B — JPA 문제 해결]]을 봅니다.
 #### 자주 나는 에러 → 원인 확인 (7.4-1~7.10 실습 공통)
 
 | 증상 | 원인 → 확인 |
@@ -2768,8 +2782,8 @@ N+1은 Querydsl 자체의 문제가 아니라 **조회 전략 문제**입니다.
 - [Spring Data Commons - PageableExecutionUtils](https://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/support/PageableExecutionUtils.html)
 - [Spring Data JPA - Projections](https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html)
 - [Hibernate ORM User Guide](https://docs.hibernate.org/orm/current/userguide/html_single/)
-- [Querydsl Reference Guide](https://querydsl.com/static/querydsl/latest/reference/html/)
-- [Querydsl Releases](https://querydsl.com/releases.html)
+- [Querydsl GitHub](https://github.com/querydsl/querydsl)
+- [Querydsl Releases](https://github.com/querydsl/querydsl/releases) · [OpenFeign 포크](https://github.com/OpenFeign/querydsl)
 
 ### ✏️ Querydsl 페이징과 성능 직접 해보기
 
@@ -3091,3 +3105,10 @@ JOIN salaries s ON e.employee_id = s.employee_id;
 
 - [[guide-java-practice-spring-library]] — 🧪 실습 과제 2 — 도서 대여 REST API (Spring Boot + JPA + H2)
 - [[guide-java-practice-layered-quotation]] — 🧪 실습 과제 3 — 견적·계약 업무 (4계층 + Command/Query + MyBatis)
+
+## 관련 페이지
+
+- [[java-appendix-annotations]] — 부록 A: JPA 매핑·조회 애너테이션 빠른 참조
+- [[java-appendix-jpa-problems]] — 부록 B: N+1·fetch join·페이징 등 JPA 문제 해결
+- [[java-appendix-libraries]] — 부록 C: Querydsl(OpenFeign 포크)·DB 마이그레이션 등 라이브러리 선택
+- [[concept-jpa-enum-mapping]] — `@Enumerated` STRING 매핑 이유

@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, practice, spring, jpa, h2, rest-api, validation, swagger, test]
 sources: [java-study/practice/]
 created: 2026-09-28
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # Spring 실습 과제 — 도서 대여 REST API
@@ -1582,6 +1582,8 @@ curl -s -w '\n%{http_code}\n' -X POST http://localhost:8090/api/loans/999/return
 | 테스트 컴파일 시 `package org.springframework.boot.test.autoconfigure.orm.jpa does not exist` | Boot 3.x 자료의 import 경로를 그대로 씀 — Boot 4에서 테스트 애너테이션이 기능별 모듈로 이동 | 모범 답안의 import(`org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest` 등)로 교체. 각 import 옆 주석이 Boot 3.x 경로 |
 | DB에 `status`가 0, 1로 저장됨 | `@Enumerated(EnumType.STRING)` 누락 | 애너테이션 추가 ([[concept-jpa-enum-mapping]]) |
 
+`LazyInitializationException`·N+1처럼 JPA에서 자주 만나는 문제는 [[java-appendix-jpa-problems|부록 B — JPA 문제 해결]]에서 증상으로 찾아볼 수 있습니다.
+
 ---
 
 ## 채점 기준·셀프 체크
@@ -1629,6 +1631,7 @@ curl -s -w '\n%{http_code}\n' -X POST http://localhost:8090/api/loans/999/return
 - [[entity-spring-boot]] — Spring Boot 자동 구성·스타터
 - [[concept-transactional-rollback-policy]] — 런타임 예외만 자동 롤백되는 이유
 - [[concept-jpa-enum-mapping]] — `@Enumerated(STRING)`을 써야 하는 이유
+- [[java-appendix-annotations]] — 부록 A: 이 과제에 쓴 Spring·JPA·검증·테스트 애너테이션 빠른 참조
 - [[guide-java-practice-library-ui]] — 다음 과제: 이 API를 쓰는 화면(React + Vite)
 - [[guide-java-practice-library-merge]] — 다음 과제: API와 화면 병합·한 jar 배포
 

@@ -4,6 +4,11 @@ title: Wons Wiki 로그
 
 # Wiki Log
 
+## [2026-12-04] create+fix | Java 교재 유효성 감사·빠른 참조 부록 A·B·C
+- 기준: Java 21 · Spring Boot 4.1(Framework 7.0, Hibernate 7.4, JUnit Jupiter 6, Jackson 3). 1~11장 감사(Boot 4.1.3 실측 빌드 포함) — 오류·낡은 내용 약 45건 수정(Gradle app/ 경로, starter-aop→aspectj, JUnit 6, Querydsl 원 프로젝트 정체·OpenFeign 포크·CVE 안내, Hibernate 7.4 fetch join 페이징, 깨진 링크 등).
+- 신규: [[java-appendix-annotations]](약 90종), [[java-appendix-jpa-problems]](16개 문제), [[java-appendix-libraries]](26개). 교재·개념·실습 페이지에서 역링크.
+- 다음 단계(예정): 흐름 정리 — 문제·풀이를 실습으로, 11장 부록 재편, 메뉴를 단계별 챕터+실습으로, JSP 보관.
+
 ## [2026-11-19] ingest+update | 앱 5종 지식화 — 새 앱 2(동네기후·언제볼래), 갱신 3(모닝 브리핑·운동기록·On Pocket News)
 - raw 신설: raw/dongne-climate/, raw/gather/, raw/morningbrief/, raw/on-pocket-news/ (README·TIMELINE, 일부 TECH_NOTES — 각 비공개 앱 저장소 git log·문서 기준, 조회 2026-11-19). raw/workout-history/TIMELINE.md에 09-03 이후 절 추가.
 - 새 source: [[src-dongne-climate]], [[src-gather]]. 갱신: [[src-morningbrief]](10-24 이후 변경), [[src-workout-history-launch]](출시 이후 변경), [[src-on-pocket-news]](10-11 이후 변경).

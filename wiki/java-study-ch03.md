@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch03]
 sources: [java-study/java-study-ch03-컬렉션과함수형.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 컬렉션과 함수형
@@ -19,7 +19,7 @@ updated: 2026-09-28
 
 > **따라 하는 법**: 위에서 아래로 읽으며 코드를 직접 쳐본다. 컬렉션 예제를 직접 돌려보고, 3.8 알고리즘 실전문제로 마무리한다.
 
-> **실습 프로젝트**: 이 장의 실습 예제 파일은 [[java-study-ch01]] 1.2에서 만든 `hello-java` 프로젝트의 `src/main/java/dev/wonslab/ch03/` 아래에 만듭니다(패키지 `dev.wonslab.ch03`). Gradle(`gradle init`) 프로젝트도 같은 경로 구조를 쓰며, 소스가 `app/` 하위에 생성된 경우에만 `app/src/main/java/...`로 읽으면 됩니다.
+> **실습 프로젝트**: 이 장의 실습 예제 파일은 [[java-study-ch01]] 1.2에서 만든 `hello-java` 프로젝트의 `src/main/java/dev/wonslab/ch03/` 아래에 만듭니다(패키지 `dev.wonslab.ch03`). Gradle(`gradle init`) 프로젝트는 같은 경로가 `app/` 하위 프로젝트 안에 있으므로 `app/src/main/java/...`로 읽으면 됩니다.
 
 ---
 
@@ -58,7 +58,7 @@ public class IntroPipelineDemo {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.IntroPipelineDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.IntroPipelineDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.IntroPipelineDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -197,7 +197,7 @@ for (Map.Entry<Integer, String> entry : userMap.entrySet()) {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.CollectionBasicsDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.CollectionBasicsDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.CollectionBasicsDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -213,6 +213,8 @@ Kim
 2 : Lee
 3 : Park
 ```
+
+`HashSet`·`HashMap`은 순서를 보장하지 않습니다. 위의 `[1, 2, 3]`과 키 순서 출력은 작은 정수의 해시값이 그 정수 자체여서 우연히 오름차순으로 보이는 것이며, 순서가 필요하면 `LinkedHashSet`(입력 순서)이나 `TreeSet`(정렬 순서)을 씁니다.
 
 #### 3. 구현체는 언제 고를까
 
@@ -560,7 +562,7 @@ Message 2
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.DataStructureUsageDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.DataStructureUsageDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.DataStructureUsageDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -804,7 +806,7 @@ System.out.println(settings.get("theme"));
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.CollectionScenarioDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.CollectionScenarioDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.CollectionScenarioDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -944,7 +946,7 @@ Hello, Lambda!
 - `Supplier<T>`: 값을 공급
 - `Function<T, R>`: 값을 변환
 - `Predicate<T>`: 조건 판별
-초반에는 이름을 외우기보다, 입력과 출력이 어떤 형태인지 먼저 보는 편이 좋습니다.
+초반에는 이름을 외우기보다, 입력과 출력이 어떤 형태인지 먼저 보는 편이 좋습니다. 더 깊이: `java.util.function`의 기본형 6개와 기본형 특화, 직접 만들지 말고 표준을 쓰라는 원칙은 [[concept-functional-interfaces]]에서 다룹니다.
 
 예를 들어 `Function<String, Integer>`는 문자열을 받아 정수로 바꾸는 함수형 인터페이스입니다.
 
@@ -964,7 +966,7 @@ System.out.println(lengthFunction.apply("Hello"));
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.LambdaBasicsDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.LambdaBasicsDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.LambdaBasicsDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -1127,7 +1129,7 @@ public class LinearSearchDemo {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.LinearSearchDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.LinearSearchDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.LinearSearchDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -1531,7 +1533,7 @@ public class PracticeSolutionsDemo {
         System.out.println(calculateFinalPrice(new double[][]{{10000, 2}, {5000, 1}}, 25));
 
         int[][] scores = {{1, 90}, {2, 75}, {3, 88}};
-        Arrays.sort(scores, (a, b) -> b[1] - a[1]);          // 문제 6. 리더보드 정렬
+        Arrays.sort(scores, (a, b) -> Integer.compare(b[1], a[1]));          // 문제 6. 리더보드 정렬
         System.out.println(Arrays.deepToString(scores));
 
         System.out.println(findMostPurchased(new int[]{101, 102, 101, 103, 102, 101}));
@@ -1631,12 +1633,14 @@ public static double calculateFinalPrice(double[][] cart, double discountRate) {
 #### 문제 6. 리더보드 업데이트
 
 ```java
-Arrays.sort(scores, (a, b) -> b[1] - a[1]);
+Arrays.sort(scores, (a, b) -> Integer.compare(b[1], a[1]));
 ```
 
 ##### 해설
 
 이 문제의 핵심은 정렬 기준을 두 번째 값으로 두는 것입니다. 이후 상위 `N`개만 출력하면 되므로, 정렬 후 앞부분만 순회하면 충분합니다.
+
+비교자를 `b[1] - a[1]`처럼 뺄셈으로 쓰면 값이 크거나 부호가 섞일 때 `int` 오버플로로 순서가 뒤집힐 수 있습니다. 그래서 `Integer.compare(b[1], a[1])`처럼 비교 메서드를 씁니다(`Comparator.comparingInt((int[] r) -> r[1]).reversed()`도 같은 뜻입니다).
 
 #### 문제 7. 구매 빈도 분석
 
@@ -1687,7 +1691,7 @@ public static List<String> findAvailableSkills(String[][] skills) {
 
 ```java
 public static void sortRecommendations(int[][] recommendations) {
-    Arrays.sort(recommendations, (a, b) -> b[1] - a[1]);
+    Arrays.sort(recommendations, (a, b) -> Integer.compare(b[1], a[1]));
 }
 ```
 
@@ -1699,7 +1703,7 @@ public static void sortRecommendations(int[][] recommendations) {
 
 ```bash
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch03.PracticeSolutionsDemo"
-# Gradle 프로젝트: ./gradlew compileJava && java -cp build/classes/java/main dev.wonslab.ch03.PracticeSolutionsDemo
+# Gradle 프로젝트: app/build.gradle의 application { mainClass = 'dev.wonslab.ch03.PracticeSolutionsDemo' } 지정 후 ./gradlew run
 ```
 
 ```text
@@ -1927,6 +1931,9 @@ List<Integer> numbers = Arrays.asList(1, 2, 3, 4);
 
 - `null` 체크와 비교했을 때 무엇이 더 분명해졌는가
 - 예외를 던지는 시점을 코드에서 바로 읽을 수 있는가
+
+> 반환값에 `Optional`을 쓰는 것과 별개로, 필드·매개변수가 null일 수 있는지를 타입에 표시해 컴파일 단계에서 잡는 방법은 [[concept-jspecify-null-safety]]에서 다룹니다.
+
 #### 6. 실전 감각 문제
 
 ##### 문제 19. `peek`를 어디까지 허용할 것인가
@@ -1982,7 +1989,7 @@ for (String name : names) {
 - [Lambda Expressions](https://dev.java/learn/lambdas/) — dev.java 공식 람다 학습 문서
 - [Stream Package Summary](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html) — 스트림 패키지 개요 (지연 평가·파이프라인 규칙)
 - [Stream Interface](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html) — 중간·최종 연산 전체 목록
-- [Optional Interface](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html) — Optional API와 권장 사용 패턴
+- [Optional 클래스](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html) — Optional API와 권장 사용 패턴
 
 #### 정리
 

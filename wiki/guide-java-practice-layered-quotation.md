@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, practice, spring, mybatis, h2, layered-architecture, cqrs, archunit, test]
 sources: [java-study/practice/]
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Spring 실습 과제 — 견적 업무 API (4계층 + Command/Query + MyBatis)
@@ -163,7 +163,7 @@ dependencies {
 	runtimeOnly("com.h2database:h2")
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-	testImplementation("com.tngtech.archunit:archunit-junit5:1.4.1") // 추가: 계층 의존 방향 테스트
+	testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1") // 추가: 계층 의존 방향 테스트
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

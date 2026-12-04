@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch01]
 sources: [java-study/java-study-ch01-환경과실행.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 환경과 실행
@@ -65,13 +65,13 @@ updated: 2026-09-28
 - JDK 21 또는 학습 기준 버전을 설치합니다.
 - `JAVA_HOME`과 PATH를 함께 점검합니다.
 - Windows라면 환경 변수 설정을 반드시 확인합니다.
-[OpenJDK Downloads](https://www.openlogic.com/openjdk-downloads?field_java_parent_version_target_id=807&field_operating_system_target_id=436&field_architecture_target_id=391&field_java_package_target_id=396)
+[Eclipse Temurin (Adoptium)](https://adoptium.net/)
 
 ### 4. IDE
 
 #### IntelliJ IDEA
 - JetBrains Toolbox App으로 설치하면 버전 관리가 편합니다.
-- 초중급 Java 개발자 기준으로는 IntelliJ IDEA Community만으로도 학습을 진행할 수 있습니다.
+- IntelliJ IDEA는 Community·Ultimate 두 판으로 나뉘던 배포가 하나의 통합판으로 합쳐졌습니다. 구독 없이도 Java 학습에 필요한 기본 기능은 무료로 쓸 수 있습니다.
 [JetBrains](https://www.jetbrains.com/ko-kr/)
 
 #### VS Code
@@ -92,7 +92,8 @@ updated: 2026-09-28
 ### 7. MySQL
 - 로컬 DB 실습이 필요하면 MySQL을 설치합니다.
 - 초반에는 설치 없이 쓰는 경량 자바 DB인 H2로 시작해도 되지만, DB 차이를 경험하려면 MySQL 설치가 도움이 됩니다.
-[MySQL Installer](https://dev.mysql.com/downloads/installer/)
+- 장기 지원판인 MySQL 8.4 LTS를 기준으로 하고, 설치가 번거로우면 Docker로 띄워도 됩니다(`docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=비밀번호 -p 3306:3306 mysql:8.4`). 예전 Windows용 MySQL Installer는 8.0 이후 버전에서 제공되지 않으므로 아래 Community Server 다운로드 페이지를 씁니다.
+[MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
 
 ### 8. 짝코딩과 협업 준비
 - GitHub 저장소 초대 여부를 확인합니다.
@@ -166,7 +167,7 @@ Java는 객체지향 프로그래밍 언어이며, JVM 위에서 실행된다는
 
 작성된 프로그램을 실행하기 위한 환경입니다.
 
-학습과 개발을 위해서는 JRE가 아니라 JDK를 설치해야 합니다.
+Java 11부터 Oracle·OpenJDK는 JRE를 따로 배포하지 않습니다. 실행에 필요한 런타임은 JDK 안에 들어 있으므로, 학습과 개발에는 JDK를 설치하면 됩니다(일부 배포판이 런타임 전용 패키지를 따로 제공하지만 개발에는 쓸 수 없습니다).
 
 #### 3. JDK 설치
 
@@ -245,7 +246,7 @@ Hello world!
 
 #### 자주 하는 실수
 
-- JRE만 설치하고 JDK를 설치하지 않는 것
+- 런타임 전용 패키지(JRE)만 설치하고 JDK를 설치하지 않는 것
 - `JAVA_HOME` 또는 PATH 확인을 생략하는 것
 - 클래스 이름과 파일 이름을 다르게 두는 것
 - IDE에서만 실행하고 실제 명령행 실행은 확인하지 않는 것
@@ -301,41 +302,51 @@ Java 입문의 핵심은 **언어 특징을 아는 것보다, JDK 설치와 첫 
 **Maven** — 아키타입(archetype, 프로젝트 뼈대를 찍어내는 Maven의 템플릿) 중 quickstart로 생성 (한 줄):
 
 ```bash
-mvn archetype:generate -DgroupId=dev.wonslab -DartifactId=hello-java -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+mvn archetype:generate -DgroupId=dev.wonslab -DartifactId=hello-java -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false
 cd hello-java
 ```
 
-**생성 직후, Maven의 빌드 설정 파일인 pom.xml의 컴파일 타깃을 21로 수정합니다.** quickstart 1.4 아키타입이 만든 pom.xml은 `maven.compiler.source/target`이 **1.7로 고정**돼 있어, Java 21에서는 아래 4번의 `mvn compile`부터 `Source option 7 is no longer supported` 오류로 실패합니다. 이 프로젝트는 2~5장·9장에서 그대로 이어 쓰고 5.9-1·9.2에서 record(Java 16+) 문법을 쓰므로 이 수정이 필수입니다. **편집기/IDE로** `pom.xml`의 `<properties>` 안 두 값을 21로 바꿉니다:
+**생성 직후, Maven의 빌드 설정 파일인 pom.xml의 컴파일 버전이 21인지 확인합니다.** 아키타입이 정한 기본 컴파일 버전이 21보다 낮으면 이 교재의 뒤쪽 예제가 컴파일되지 않습니다. 이 프로젝트는 2~5장·9장에서 그대로 이어 쓰고 5.9-1·9.2에서 record(Java 16+) 문법을 쓰므로 21 지정이 필수입니다. **편집기/IDE로** `pom.xml`의 `<properties>` 안 컴파일 버전 값을 21로 맞춥니다(JDK 9+ 권장 방식인 `maven.compiler.release` 한 줄):
 
 ```xml
 <properties>
   <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  <maven.compiler.source>21</maven.compiler.source>   <!-- 1.7 → 21 -->
-  <maven.compiler.target>21</maven.compiler.target>   <!-- 1.7 → 21 -->
+  <maven.compiler.release>21</maven.compiler.release>
 </properties>
 ```
 
-> 두 줄 대신 `<maven.compiler.release>21</maven.compiler.release>` 한 줄로 대체해도 됩니다 (JDK 9+ 권장 방식).
+> 예전 quickstart 1.4로 만든 pom.xml은 `maven.compiler.source/target`이 1.7로 고정돼 있어 `Source option 7 is no longer supported` 오류가 납니다. 이 경우 두 줄을 지우고 위 `release` 한 줄로 바꿉니다.
 
 **Gradle** — `gradle init` 로 생성 (프롬프트가 뜨면 기본값 Enter):
 
 ```bash
 mkdir hello-java
 cd hello-java
-gradle init --type java-application --dsl groovy --test-framework junit-jupiter --package dev.wonslab --project-name hello-java
+gradle init --type java-application --dsl groovy --test-framework junit-jupiter --package dev.wonslab --project-name hello-java --java-version 21
 ```
+
+> `--java-version 21`을 주지 않으면 대화형 프롬프트에서 Java 버전을 묻습니다. 그때 21을 입력합니다.
 
 #### 3. 표준 프로젝트 구조
 
-두 도구 모두 아래 표준 레이아웃을 만듭니다 (빌드 파일만 다름):
+두 도구 모두 `src/main/java`·`src/test/java` 표준 레이아웃을 만듭니다. 다만 `gradle init`은 소스를 루트가 아니라 **`app/` 하위 프로젝트** 안에 둡니다.
 
 ```text
-hello-java/
-├── pom.xml            ← Maven 설정      (Gradle은 build.gradle)
-├── src/
-│   ├── main/java/dev/wonslab/App.java   ← 실제 코드
-│   └── test/java/dev/wonslab/AppTest.java ← 테스트
-└── (gradlew)          ← 래퍼 스크립트 (버전 고정용) — gradle init만 생성
+hello-java/                      ← Maven
+├── pom.xml                      ← Maven 설정
+└── src/
+    ├── main/java/dev/wonslab/App.java     ← 실제 코드
+    └── test/java/dev/wonslab/AppTest.java ← 테스트
+
+hello-java/                      ← Gradle (gradle init)
+├── settings.gradle              ← 하위 프로젝트 목록 (app 포함)
+├── gradle/libs.versions.toml    ← 의존성 버전 목록 (version catalog)
+├── gradlew                      ← 래퍼 스크립트 (버전 고정용)
+└── app/
+    ├── build.gradle             ← Gradle 빌드 설정
+    └── src/
+        ├── main/java/dev/wonslab/App.java
+        └── test/java/dev/wonslab/AppTest.java
 ```
 
 > Maven quickstart 아키타입은 래퍼(`mvnw`)를 **만들지 않습니다** — Maven 쪽은 시스템 `mvn` 명령을 그대로 씁니다. (6장 Spring Initializr 프로젝트에는 `mvnw`가 포함됩니다.)
@@ -350,15 +361,15 @@ hello-java/
 ```bash
 mvn compile                                   # 컴파일 → target/classes (2번의 타깃 21 수정을 안 했다면 여기서 실패)
 mvn test                                      # 테스트 실행
-mvn package                                   # 실행 가능 jar → target/*.jar
+mvn package                                   # jar → target/*.jar (Main-Class 지정이 없어 java -jar로는 실행 안 됨)
 java -cp target/classes dev.wonslab.App       # 직접 실행
 ```
 
 **Gradle**:
 
 ```bash
-./gradlew build          # 컴파일 + 테스트 + jar 한 번에
-./gradlew run            # 실행 (application 플러그인)
+./gradlew build          # 컴파일 + 테스트 + jar 한 번에 (산출물은 app/build/ 아래)
+./gradlew run            # 실행 (application 플러그인의 mainClass)
 ```
 
 > 처음엔 `run`/`java -cp`로 콘솔에 "Hello" 한 줄이 찍히는 것만 확인하면 됩니다. 중요한 건 **"소스 → 빌드 → 실행" 사이클을 도구로 한 바퀴 실행해 보는 것**입니다.
@@ -373,15 +384,23 @@ java -cp target/classes dev.wonslab.App       # 직접 실행
 <dependency>
   <groupId>com.google.guava</groupId>
   <artifactId>guava</artifactId>
-  <version>33.0.0-jre</version>
+  <version>33.8.0-jre</version>
 </dependency>
 ```
 
-**Gradle** — `build.gradle` 의 `dependencies` 안:
+**Gradle** — `gradle init`으로 만든 프로젝트에는 Guava가 이미 들어 있습니다. `gradle/libs.versions.toml`에 버전이, `app/build.gradle`의 `dependencies`에 아래 한 줄이 있습니다:
 
 ```groovy
-implementation 'com.google.guava:guava:33.0.0-jre'
+implementation libs.guava
 ```
+
+버전 목록 없이 직접 적는다면 `app/build.gradle`의 `dependencies` 안에 좌표를 씁니다:
+
+```groovy
+implementation 'com.google.guava:guava:33.8.0-jre'
+```
+
+> Guava 같은 범용 라이브러리를 언제 쓰고 언제 표준 API로 충분한지는 [[java-appendix-libraries]]에서 정리합니다.
 
 #### 6. git 버전관리 시작
 
@@ -424,7 +443,7 @@ Maven **또는** Gradle 중 하나로 `hello-java` 프로젝트를 만들고, `A
 
 !!! example "실습 순서"
 
-    1. **파일 열기** — 위 2번으로 생성한 `hello-java` 프로젝트의 `src/main/java/dev/wonslab/App.java` (Gradle에서 소스가 `app/` 하위에 생겼다면 `app/src/main/java/dev/wonslab/App.java`)
+    1. **파일 열기** — 위 2번으로 생성한 `hello-java` 프로젝트의 `src/main/java/dev/wonslab/App.java` (Gradle은 `app/src/main/java/dev/wonslab/App.java`)
     2. **수정** — `main`이 원하는 문장을 콘솔에 출력하도록 고칩니다.
     3. **재실행** — 위 4번 명령 재사용 — `mvn compile` + `java -cp target/classes dev.wonslab.App` 또는 `./gradlew run`
     4. **마무리** — 위 6번대로 `.gitignore`를 만들고 첫 커밋을 남깁니다.
@@ -514,7 +533,7 @@ public class HelloWorld {
 #include <stdio.h>
 
 int main() {
-    printf("Hello, C!\\n");
+    printf("Hello, C!\n");
     return 0;
 }
 

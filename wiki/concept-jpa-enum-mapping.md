@@ -4,7 +4,7 @@ type: concept
 tags: [java, jpa, hibernate, enum, effective-java, database]
 sources: [effective_java/이펙티브 자바 실전 강의 교재 6 장.md]
 created: 2026-07-04
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # JPA Enum 매핑 — `@Enumerated(STRING)`과 ordinal 함정
@@ -201,3 +201,5 @@ Hibernate 6 공식 문서 기준으로 `@Enumerated(STRING)`은 대부분의 DB�
 - [[concept-api-backward-compatibility]] — "기본값과 가정의 함정" 패턴 원조 비교표 보유 페이지
 - [[guide-java-practice-spring-library]] — 🧪 실습 과제 2 — 도서 대여 REST API (Spring Boot + JPA + H2)
 - [[concept-empty-result-vs-failure]] — 조용한 실패보다 즉시 실패가 안전하다는 같은 원리의 배치·동기화 판
+- [[java-appendix-annotations]] — 부록 A: `@Enumerated` 등 JPA 매핑 애너테이션 빠른 참조
+- [[java-appendix-jpa-problems]] — 부록 B: B-12(Enum ordinal 저장) 등 JPA 문제 해결

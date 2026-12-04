@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, study, practice, spring, react, vite, cors, playwright, e2e, deploy]
 sources: [java-study/practice/]
 created: 2026-09-29
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 과제 2-3. API와 화면 병합
@@ -457,6 +457,8 @@ VITE_API_BASE_URL=http://localhost:8090
 [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```
+
+N+1의 다른 해결 방법(fetch join, `default_batch_fetch_size`·`@BatchSize`)과 언제 무엇을 고르는지는 [[java-appendix-jpa-problems|부록 B — JPA 문제 해결]]의 B-1(N+1 쿼리)·B-14(배치 크기)에 정리했습니다.
 
 ---
 

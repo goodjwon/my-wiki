@@ -27,6 +27,7 @@ updated: 2026-09-28
 - 1단계 Java Core: [[java-study-ch00]] 안내 · [[java-study-ch01]] 환경과 실행 · [[java-study-ch02]] 문법과 객체 · [[java-study-ch03]] 컬렉션과 함수형 · [[java-study-ch04]] 설계와 패턴 · [[java-study-ch05]] 입출력과 네트워크
 - 2단계 Spring·웹: [[java-study-ch06]] Spring과 프로젝트 실행 · [[java-study-ch07]] 데이터 접근과 SQL · [[java-study-ch08]] 서버와 인증
 - 3단계 고급·품질: [[java-study-ch09]] 테스트와 품질 · [[java-study-ch10]] JVM과 성능 · [[java-study-ch11]] 부록
+- 빠른 참조 부록: [[java-appendix-annotations]] A. Spring·JPA 애너테이션 모음 · [[java-appendix-jpa-problems]] B. JPA 문제 모음과 해결(증상→원인→해결) · [[java-appendix-libraries]] C. 자주 쓰는 라이브러리(Boot 4 기준)
 
 ### 학습 코스와 실습 과제
 

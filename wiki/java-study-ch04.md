@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch04]
 sources: [java-study/java-study-ch04-객체지향설계와패턴.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 객체지향 설계와 패턴
@@ -107,7 +107,7 @@ public class StrategyDemo {
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch04.strategy.StrategyDemo"
 ```
 
-Gradle 프로젝트라면 `./gradlew compileJava` 후 `java -cp build/classes/java/main dev.wonslab.ch04.strategy.StrategyDemo`로 실행합니다.
+Gradle 프로젝트라면 `app/build.gradle`의 `application { mainClass = 'dev.wonslab.ch04.strategy.StrategyDemo' }`를 지정한 뒤 `./gradlew run`으로 실행합니다.
 
 ```text
 예상 결과
@@ -251,7 +251,7 @@ public class TemplateMethodDemo {
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch04.template.TemplateMethodDemo"
 ```
 
-Gradle 프로젝트라면 `./gradlew compileJava` 후 `java -cp build/classes/java/main dev.wonslab.ch04.template.TemplateMethodDemo`로 실행합니다.
+Gradle 프로젝트라면 `app/build.gradle`의 `application { mainClass = 'dev.wonslab.ch04.template.TemplateMethodDemo' }`를 지정한 뒤 `./gradlew run`으로 실행합니다.
 
 ```text
 예상 결과
@@ -406,7 +406,7 @@ public class FactoryMethodDemo {
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch04.factory.FactoryMethodDemo"
 ```
 
-Gradle 프로젝트라면 `./gradlew compileJava` 후 `java -cp build/classes/java/main dev.wonslab.ch04.factory.FactoryMethodDemo`로 실행합니다.
+Gradle 프로젝트라면 `app/build.gradle`의 `application { mainClass = 'dev.wonslab.ch04.factory.FactoryMethodDemo' }`를 지정한 뒤 `./gradlew run`으로 실행합니다.
 
 ```text
 예상 결과
@@ -568,7 +568,7 @@ SpringAppConfig Bean 초기화 완료
 - 싱글톤 패턴과 Spring 싱글톤 Bean은 비슷하지만 관리 주체가 다릅니다.
 
 ### 실무 연결 포인트
-`@Service`, `@Component`, `@Repository`로 등록한 대부분의 Bean은 기본적으로 싱글톤입니다. 그래서 실무에서는 "싱글톤 패턴을 직접 짜는 법"보다 "싱글톤 Bean에서 상태를 어떻게 다뤄야 하는가"가 더 중요합니다.
+`@Service`, `@Component`, `@Repository`로 등록한 대부분의 Bean은 기본적으로 싱글톤입니다. 그래서 실무에서는 "싱글톤 패턴을 직접 짜는 법"보다 "싱글톤 Bean에서 상태를 어떻게 다뤄야 하는가"가 더 중요합니다. Bean 등록·주입 애너테이션(`@Component`·`@Configuration`·`@Qualifier` 등)의 정리는 [[java-appendix-annotations]] 1절에 있습니다.
 
 ### 한 줄 정리
 싱글톤 패턴은 **하나의 인스턴스를 공유하는 구조**이고, Spring은 이 개념을 컨테이너 차원에서 기본 제공한다고 이해하면 됩니다.
@@ -858,12 +858,12 @@ public class EventService {
 
 ### After
 
-Spring 기반 실습입니다 — [[java-study-ch06]] 6.1에서 만드는 `demo` 프로젝트를 사용합니다. 먼저 pom.xml의 `<dependencies>`에 AOP 스타터를 추가합니다:
+Spring 기반 실습입니다 — [[java-study-ch06]] 6.1에서 만드는 `demo` 프로젝트를 사용합니다. 먼저 pom.xml의 `<dependencies>`에 AOP 스타터를 추가합니다(Spring Boot 4부터 이름이 `spring-boot-starter-aspectj`이며, 예전 `spring-boot-starter-aop`는 쓰지 않습니다. 버전은 생략하면 Boot가 관리합니다):
 
 ```xml
 <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-aop</artifactId>
+    <artifactId>spring-boot-starter-aspectj</artifactId>
 </dependency>
 ```
 
@@ -964,12 +964,12 @@ EventService.processEvent(..) 실행 시간: 약 1000ms
 - 핵심 로직이 더 단순해집니다.
 
 ### 주의할 점
-- 내부 자기 호출에는 프록시가 적용되지 않는 경우가 있습니다.
+- 같은 클래스 안에서 자기 메서드를 부르는 자기 호출(`this.method()`)은 프록시를 거치지 않으므로, Spring의 기본 프록시 방식에서는 어드바이스·`@Transactional`이 **항상** 적용되지 않습니다. (해결책: [[java-appendix-jpa-problems]] B-9)
 - 모든 공통 기능을 AOP로 몰아넣으면 흐름 추적이 어려워질 수 있습니다.
 - 패턴 자체보다 무엇을 분리할지 판단하는 것이 더 중요합니다.
 
 ### 실무 연결 포인트
-`@Transactional`, `@Async`, 메서드 보안, Hibernate 지연 로딩 프록시는 모두 프록시 개념을 기반으로 이해할 수 있습니다.
+`@Transactional`, `@Async`, 메서드 보안, Hibernate 지연 로딩 프록시는 모두 프록시 개념을 기반으로 이해할 수 있습니다. 프록시로 동작하는 애너테이션들의 속성과 함정은 [[java-appendix-annotations]] 5절(트랜잭션·AOP·비동기·캐시)에 모아 두었습니다.
 
 ### 한 줄 정리
 프록시 패턴은 **실제 객체 앞에서 공통 기능을 대신 처리하게 하여 핵심 로직을 더 깨끗하게 유지하는 방식**입니다.
@@ -1103,7 +1103,7 @@ public class AdapterDemo {
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch04.adapter.AdapterDemo"
 ```
 
-Gradle 프로젝트라면 `./gradlew compileJava` 후 `java -cp build/classes/java/main dev.wonslab.ch04.adapter.AdapterDemo`로 실행합니다.
+Gradle 프로젝트라면 `app/build.gradle`의 `application { mainClass = 'dev.wonslab.ch04.adapter.AdapterDemo' }`를 지정한 뒤 `./gradlew run`으로 실행합니다.
 
 ```text
 예상 결과
@@ -1242,7 +1242,7 @@ public class FacadeDemo {
 mvn compile exec:java -Dexec.mainClass="dev.wonslab.ch04.facade.FacadeDemo"
 ```
 
-Gradle 프로젝트라면 `./gradlew compileJava` 후 `java -cp build/classes/java/main dev.wonslab.ch04.facade.FacadeDemo`로 실행합니다.
+Gradle 프로젝트라면 `app/build.gradle`의 `application { mainClass = 'dev.wonslab.ch04.facade.FacadeDemo' }`를 지정한 뒤 `./gradlew run`으로 실행합니다.
 
 ```text
 예상 결과
@@ -1434,7 +1434,7 @@ public class NotificationService {
 | `duplicate class` / 클래스 중복 컴파일 에러 | Before 참고 코드까지 파일로 만들지 않았는지, 패턴마다 패키지(`dev.wonslab.ch04.<패턴>`)를 분리했는지 확인합니다. |
 | `package dev.wonslab.ch04... does not exist` | 파일 위치가 리드인 경로와 일치하는지 (`src/main/java` 아래 패키지 디렉터리 구조) 확인합니다. |
 | Spring 실습(4.3~4.5)에서 `NoSuchBeanDefinitionException` | 파일을 `demo` 프로젝트의 `dev.wonslab.demo` 하위 패키지에 두었는지 확인합니다 — 밖에 두면 컴포넌트 스캔에서 빠집니다. |
-| 4.5에서 실행 시간 로그가 안 찍힘 | `spring-boot-starter-aop` 의존성을 추가했는지, `@Around` 포인트컷 패키지가 실제 패키지와 일치하는지 확인합니다. |
+| 4.5에서 실행 시간 로그가 안 찍힘 | `spring-boot-starter-aspectj` 의존성을 추가했는지(Boot 4에서 `spring-boot-starter-aop`는 쓰지 않음), 같은 클래스 안 자기 호출이 아닌지, `@Around` 포인트컷 패키지가 실제 패키지와 일치하는지 확인합니다. |
 
 ## 관련 실습 과제
 

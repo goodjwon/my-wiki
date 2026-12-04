@@ -4,7 +4,7 @@ type: source
 tags: [java, study, ch11]
 sources: [java-study/java-study-ch11-부록.md]
 created: 2026-04-18
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 부록
@@ -3801,6 +3801,8 @@ class Main {
 - JRE: JVM + 라이브러리
 - JDK: JRE + 개발 도구
 
+이 포함 관계는 개념상의 구분입니다. Java 11부터 Oracle·OpenJDK는 JRE를 따로 배포하지 않으므로, 실제로는 JDK를 설치합니다([[java-study-ch01]] 참고).
+
 ---
 **5. 클래스는 언제 로드되나요?**
 **정답:** 처음 사용될 때 (new, static 접근 시)
@@ -3823,7 +3825,7 @@ public class Test {
 ```
 **정답:**
 
-- `a`: Method Area
+- `a`: 클래스 변수 — JVM 명세의 개념상으로는 Method Area에 속한다고 설명합니다. 다만 현재 HotSpot JVM은 static 필드 값을 힙에 있는 그 클래스의 `Class` 객체(클래스 미러) 안에 저장하므로, 실제 위치는 힙입니다.
 - `b`: Heap (객체 안)
 - `c`: Stack
 - `s` 변수: Stack, "Hi" 객체: Heap
@@ -4169,7 +4171,7 @@ for (int i = 0; i < 100000; i++) {
 #### 메모리 관리 5대 원칙
 
 1. 필요한 만큼만 할당합니다.
-2. 안 쓰는 참조는 제거합니다 (`= null`).
+2. 다 쓴 객체를 오래 사는 곳(static 컬렉션·캐시)에 남겨 두지 않습니다. 지역 변수에 `= null`을 넣는 것은 대개 필요 없고, 참조 구조를 이해하는 것이 먼저입니다([[java-study-ch10]] 참고).
 3. 리소스는 반드시 닫습니다 (try-with-resources).
 4. 문자열 연결은 StringBuilder를 사용합니다.
 5. 컬렉션은 초기 크기를 지정합니다.
@@ -4193,5 +4195,5 @@ for (int i = 0; i < 100000; i++) {
 #### 다음 단계
 
 - JVM 튜닝 옵션
-- 프로파일링 도구 (JVisualVM)
+- 프로파일링 도구 (JDK Flight Recorder + JDK Mission Control — JVisualVM은 JDK 9부터 JDK에 포함되지 않습니다)
 - 성능 최적화 기법
