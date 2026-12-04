@@ -4,7 +4,7 @@ type: source
 tags: [book, tdd, kent-beck, lecture]
 sources: [tdd/테스트 주도 개발 실전 강의 교재 15장.md]
 created: 2026-06-20
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # TDD 실전 강의 15장 — 서로 다른 통화끼리 더하기
@@ -24,27 +24,9 @@ updated: 2026-10-24
 
 ### 0.2 큰 그림 — 도메인 협력
 
-```
-호출자
-   |
-   v
-Money.dollar(5).plus(Money.franc(10))   ← plus 가 Sum 반환
-   |
-   v
-new Sum(dollar5, franc10)                 ← 표현 (Expression)
-   |
-   v
-bank.reduce(sum, "USD")                   ← 환산 진입점
-   |
-   v
-sum.reduce(bank, "USD")                   ← 다형성 dispatch
-   |
-   ├─ augend.reduce(bank, "USD") → Money(5, USD)         (같은 통화 → 자기 자신)
-   └─ addend.reduce(bank, "USD") → Money(5, USD)         (10 CHF / 2 = 5 USD)
-   |
-   v
-return new Money(10, USD)
-```
+![$5 + 10 CHF를 USD로 환산하는 호출 흐름](assets/diagrams/lecture-tdd-ch15-reduce-flow.svg){ loading=lazy }
+
+`Money.dollar(5).plus(Money.franc(10))`에서 `plus`가 `Sum` 표현을 돌려줍니다. `bank.reduce(sum, "USD")`가 환산 진입점이 되어 `sum.reduce(bank, "USD")`로 넘기면, augend는 같은 통화라 자기 자신을, addend는 10 CHF / 2 = 5 USD를 돌려주고, 둘을 더한 `Money(10, USD)`를 반환합니다.
 
 > **비유 — "도시락 가게의 전체 흐름"**
 >

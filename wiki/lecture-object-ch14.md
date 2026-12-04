@@ -4,7 +4,7 @@ type: source
 tags: [book, object, cho-young-ho, lecture]
 sources: [object/오브젝트 실전 강의 교재 14장.md]
 created: 2026-06-21
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 오브젝트 실전 강의 14장 — 일관성 있는 협력
@@ -117,15 +117,9 @@ public class TimeOfDayDiscountPolicy implements RatePolicy {
 
 ### 3.3 협력 패턴 설계하기
 
-```
-Phone → RatePolicy.calculateFee()
-          ↓
-       각 Call 에 대해 조건 평가
-          ↓
-       조건 만족 시 비용 계산
-          ↓
-       총합 반환
-```
+![요금 정책이 각 Call의 조건을 평가하고 비용을 합산하는 협력 흐름](assets/diagrams/lecture-object-ch14-fee-collaboration.svg){ loading=lazy }
+
+Phone이 RatePolicy.calculateFee()를 호출하면, 정책은 각 Call마다 조건을 평가하고 조건을 만족할 때 비용을 계산한 뒤 총합을 반환합니다.
 
 → 모든 정책이 같은 협력 흐름.
 

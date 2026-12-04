@@ -7,7 +7,7 @@ sources:
 external:
   - https://www.youtube.com/watch?v=a-KFzdW_Ybw
 created: 2026-06-06
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # Keep-Alive 타임아웃 race condition (LB ↔ 서버 502)
@@ -31,17 +31,9 @@ updated: 2026-09-28
 
 ## 원인 메커니즘
 
-```
-시각 0: LB와 서버가 Keep-Alive 커넥션 맺음
-       LB idle timeout = 60s
-       서버 keep-alive timeout = 2s (Gunicorn 기본)
+![Keep-Alive 타임아웃 경합 — 서버 FIN과 LB 새 요청이 엇갈려 502가 난다](assets/diagrams/concept-keepalive-timeout-race-race.svg){ loading=lazy }
 
-시각 2s 직전: 서버가 "2초 idle 됐네" → FIN 보내려 함
-시각 2s 직전: LB가 "60초 아직 안 됐네, 살아있음" → 새 요청 전송
-
-→ 서버 FIN과 LB 요청이 동시 전송 → race condition
-→ LB는 응답 못 받음 → 502 Bad Gateway
-```
+LB의 idle timeout은 60초, 서버의 keep-alive timeout은 2초(Gunicorn 기본)입니다. 2초 직전에 서버는 커넥션이 idle이라 보고 FIN을 보내려 하고, LB는 아직 살아있다고 보고 새 요청을 보냅니다. 두 전송이 엇갈리는 race condition 때문에 LB는 응답을 받지 못하고 502 Bad Gateway를 냅니다.
 
 낮 시간에는 매초 요청이 들어와 idle 타임아웃에 도달하지 않으므로 발생하지 않습니다.
 

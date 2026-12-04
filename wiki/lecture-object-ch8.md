@@ -4,7 +4,7 @@ type: source
 tags: [book, object, cho-young-ho, lecture]
 sources: [object/오브젝트 실전 강의 교재 8장.md]
 created: 2026-06-21
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 오브젝트 실전 강의 8장 — 의존성 관리하기
@@ -25,16 +25,9 @@ updated: 2026-10-24
 
 ### 0.2 큰 그림 — 의존성이 변경의 통로
 
-```
-[ A → B ]
-A 가 B 의존
-   ↓
-B 변경 시 A 도 영향 받을 수 있음
-   ↓
-의존성 = 변경 전파의 길
-   ↓
-좋은 설계 = 의존성을 최소화 + 명시 + 추상에 의존
-```
+![의존성을 따라 변경이 전파되는 흐름과 좋은 설계의 결론](assets/diagrams/lecture-object-ch8-dependency-change.svg){ loading=lazy }
+
+A가 B에 의존하면 B가 바뀔 때 A도 영향을 받을 수 있습니다. 그래서 의존성은 변경이 전파되는 길이고, 좋은 설계는 의존성을 최소화하고 명시하며 추상에 의존합니다.
 
 > **비유 — "도로망"**
 >

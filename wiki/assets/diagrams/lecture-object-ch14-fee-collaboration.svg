@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">요금 정책의 협력 흐름</title>
+  <desc id="d">Phone이 RatePolicy.calculateFee()를 호출하면, 각 Call마다 조건을 평가하고 조건을 만족하면 비용을 계산한 뒤, 모두 더한 총합을 반환한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="380" rx="14" fill="#ffffff"/>
+  <rect class="scope" x="40" y="116" width="560" height="168" rx="12"/>
+  <text class="scopet" x="588" y="140" text-anchor="end">각 Call 마다</text>
+  <rect class="box" x="150" y="24" width="340" height="52" rx="10"/>
+  <circle cx="174" cy="50.0" r="11" fill="#6366f1"/><text class="num" x="174" y="54.0" text-anchor="middle">1</text>
+  <text class="lbl" x="196" y="47.0">RatePolicy.calculateFee()</text>
+  <text class="sub" x="196" y="65.0">Phone 이 호출</text>
+  <path class="line" d="M320 76 V130" marker-end="url(#arr)"/>
+  <rect class="box" x="150" y="132" width="340" height="52" rx="10"/>
+  <circle cx="174" cy="158.0" r="11" fill="#6366f1"/><text class="num" x="174" y="162.0" text-anchor="middle">2</text>
+  <text class="lbl" x="196" y="155.0">조건 평가</text>
+  <text class="sub" x="196" y="173.0">각 Call 에 대해</text>
+  <path class="line" d="M320 184 V212" marker-end="url(#arr)"/>
+  <rect class="box" x="150" y="214" width="340" height="52" rx="10"/>
+  <circle cx="174" cy="240.0" r="11" fill="#6366f1"/><text class="num" x="174" y="244.0" text-anchor="middle">3</text>
+  <text class="lbl" x="196" y="237.0">비용 계산</text>
+  <text class="sub" x="196" y="255.0">조건 만족 시</text>
+  <path class="line" d="M320 266 V314" marker-end="url(#arr)"/>
+  <rect class="end" x="150" y="316" width="340" height="40" rx="10"/>
+  <circle cx="174" cy="336.0" r="11" fill="#64748b"/><text class="num" x="174" y="340.0" text-anchor="middle">4</text>
+  <text class="lbl" x="196" y="341.5">총합 반환</text>
+</svg>

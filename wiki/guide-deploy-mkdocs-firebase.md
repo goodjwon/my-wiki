@@ -8,7 +8,7 @@ external:
   - https://firebase.google.com/docs/hosting
   - https://squidfunk.github.io/mkdocs-material/
 created: 2026-05-31
-updated: 2026-10-24
+updated: 2026-12-04
 description: "Obsidian으로 쓰는 위키(wiki/ 디렉터리)를 Zensical로 빌드해 Firebase Hosting에 공개하는 Mac 기준 절차입니다. wiki.wonslab.dev의 실제 설정과 스크립트를 처음부터 순서대로 따라 할 수 있게 정리했습니다."
 ---
 
@@ -980,15 +980,7 @@ INFO    -  Documentation built in 7.42 seconds
 
 셋업이 끝나면 평소에는 아래 흐름만 반복합니다.
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px'}, 'flowchart': {'nodeSpacing': 40, 'rankSpacing': 50, 'padding': 12}}}%%
-flowchart TD
-  A["Obsidian에서<br/>wiki/ 편집"] --> B["./scripts/build-site.sh<br/>빌드·문제 확인"]
-  B --> C{"사이트에<br/>반영할까?"}
-  C -->|예| D["./scripts/deploy.sh<br/>Firebase 배포"]
-  C -->|아니오| E["git commit & push<br/>(원본만 저장)"]
-  D --> E
-```
+![유지보수 흐름 — 편집, 빌드 확인, 배포 여부 판단, git 저장](assets/diagrams/guide-deploy-mkdocs-firebase-maintenance-flow.svg){ loading=lazy }
 
 흐름을 글로 풀면 다음과 같습니다.
 

@@ -59,17 +59,9 @@ Tomcat은 대략 아래 일을 합니다.
 
 참고로 JWT(로그인 증표를 토큰 문자열로 주고받는 인증 방식 — 8.3에서 자세히 다룹니다) 인증을 갖춘 실무 프로젝트에서는 이 흐름을 아래처럼 더 구체적으로 볼 수 있습니다.
 
-```text
-HTTP 요청
-  ↓
-내장 Tomcat
-  ↓
-Spring Security Filter Chain
-  ↓
-JwtAuthenticationFilter
-  ↓
-Controller / Service
-```
+![JWT 인증 프로젝트의 요청 경로 — 내장 Tomcat에서 Controller/Service까지](assets/diagrams/java-study-ch08-jwt-request-path.svg){ loading=lazy }
+
+HTTP 요청은 내장 Tomcat을 거쳐 Spring Security Filter Chain으로 들어가고, 그 안의 `JwtAuthenticationFilter`를 지난 뒤에야 Controller와 Service에 도달합니다.
 
 이 연결을 먼저 이해해야 뒤 절(8.1~8.3)에 나올 `AuthenticationManager`, `SecurityContextHolder`, Bearer 토큰 흐름이 덜 추상적으로 읽힙니다.
 
@@ -269,21 +261,9 @@ Spring Security는 서블릿 기반 애플리케이션에서 **필터 체인**�
 
 큰 흐름은 아래처럼 이해하면 됩니다.
 
-```text
-클라이언트 요청
-    ↓
-Tomcat 같은 서블릿 컨테이너
-    ↓
-Spring Security Filter Chain
-    ↓
-인증 처리
-    ↓
-SecurityContext 저장
-    ↓
-인가 판단
-    ↓
-컨트롤러 진입
-```
+![Spring Security 요청 처리 큰 흐름 — 필터 체인에서 컨트롤러 진입까지](assets/diagrams/java-study-ch08-security-flow.svg){ loading=lazy }
+
+요청은 서블릿 컨테이너를 거쳐 Security Filter Chain에 들어가고, 인증 처리 → `SecurityContext` 저장 → 인가 판단을 모두 마친 뒤 컨트롤러에 진입합니다.
 
 여기서 중요한 점은 Security가 컨트롤러 안쪽 기능이 아니라, **요청 입구에서 동작하는 구조**라는 것입니다.
 
@@ -311,15 +291,9 @@ Spring Security에서 `Authentication`은 두 번 등장합니다.
 
 즉, 구조는 대략 이렇습니다.
 
-```text
-Filter
-  ↓
-AuthenticationManager
-  ↓
-AuthenticationProvider
-  ↓
-인증 성공 또는 실패
-```
+![인증을 실제로 수행하는 구조 — Filter, AuthenticationManager, AuthenticationProvider](assets/diagrams/java-study-ch08-auth-manager.svg){ loading=lazy }
+
+필터는 인증을 `AuthenticationManager`에 맡기고, `AuthenticationManager`는 실제 인증을 `AuthenticationProvider`에 위임합니다. 그 결과가 인증 성공 또는 실패입니다.
 
 이 구조가 중요한 이유는 인증 방식을 바꿔도 큰 틀은 유지되기 때문입니다.
 
@@ -549,14 +523,7 @@ return Jwts.builder()
 
 로그인 시 토큰이 발급되고, 이후 요청마다 필터가 토큰을 검증하는 흐름을 그림으로 보면 다음과 같습니다.
 
-```mermaid
-graph LR
-    User -->|로그인 요청| Controller
-    Controller -->|인증 성공| TokenProvider
-    User -->|Bearer 토큰 포함 API 요청| Filter
-    Filter -->|토큰 검증| TokenProvider
-    Filter -->|인증 정보 저장| SecurityContext
-```
+![Spring Security JWT 구현 흐름 — 로그인 시 토큰 발급, 요청마다 필터에서 검증](assets/diagrams/java-study-ch08-jwt-token-flow.svg){ loading=lazy }
 
 핵심은 세 가지입니다.
 

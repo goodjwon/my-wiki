@@ -5,7 +5,7 @@ tags: [state-machine, timer, wall-clock, clock-injection, background-restore, ev
 sources:
   - workout-history/TECH_NOTES.md
 created: 2026-09-03
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 벽시계 앵커 타이머 상태기계 — 하나의 엔진, 여러 계획
@@ -30,16 +30,7 @@ updated: 2026-09-28
 | 루틴 | 세그먼트 배열 | 시간형 work는 자동 진행 |
 | 달리기 | `openEnded` 하나 | 거리는 보정 입력 허용 |
 
-```mermaid
-stateDiagram-v2
-    [*] --> idle
-    idle --> running: start(plan, anchor=now)
-    running --> running: tick / 남은시간 = 세그먼트길이 - (now - anchor)
-    running --> running: 만료 → next(index+1, anchor=이전 만료 시각)
-    running --> paused: pause
-    paused --> running: resume(anchor 재설정)
-    running --> [*]: finish / cancel
-```
+![타이머 엔진 상태 전이 — idle·running·paused와 running 안의 자기 전이 둘](assets/diagrams/concept-wall-clock-state-machine-states.svg){ loading=lazy }
 
 위 도식은 엔진이 가진 상태가 `idle`·`running`·`paused` 셋뿐이고, 화면마다 다른 것은 계획 배열뿐임을 보여줍니다. `running` 안의 자기 전이 둘이 핵심입니다. 첫째는 매 틱마다 남은 시간을 앵커에서 계산하는 전이이고, 둘째는 세그먼트가 만료되면 인덱스를 올리고 앵커를 "이전 만료 시각"으로 옮기는 전이입니다. 앵커를 `now`가 아니라 만료 시각으로 잡아야 앱이 잠들었던 시간만큼 다음 세그먼트가 밀리지 않습니다.
 

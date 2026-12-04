@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">CronJob 동시 실행 사고 타임라인</title>
+  <desc id="d">스케줄은 매시 정각(0 * * * *)이고 배치 평균 실행 시간은 40분이다. 09:00에 1차 배치가 시작되는데, 월말이라 데이터가 많아 평소보다 느려서 09:30에도 진행 중이다. 10:00에 2차 스케줄이 도래하면 기본값(Allow)에서는 1차와 2차가 동시에 실행된다. 같은 정산 데이터를 두 번 INSERT해 정산 금액이 2배가 된다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="316" rx="14" fill="#ffffff"/>
+
+  <text class="sub" x="24" y="30">스케줄: 매시 정각 (0 * * * *) · 배치 평균 실행 시간 40분</text>
+
+  <path d="M280 48 V200" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+  <rect class="box" x="80" y="56" width="360" height="40" rx="8"/>
+  <path d="M440 56 H500 M440 96 H500 M500 56 V96" stroke="#a5b4fc" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <text class="lbl" x="94" y="74" style="font-size:14px">1차 배치</text>
+  <text class="sub" x="94" y="90">월말 데이터 많음 → 평소보다 느림</text>
+
+  <rect class="box" x="380" y="110" width="220" height="40" rx="8"/>
+  <text class="lbl" x="394" y="128" style="font-size:14px">2차 배치</text>
+  <text class="sub" x="394" y="144">10:00 스케줄 도래</text>
+
+  <rect x="376" y="50" width="128" height="106" rx="8" fill="none" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text class="sub" x="440" y="174" text-anchor="middle" style="fill:#c2410c;font-weight:600">동시 실행 (기본값 Allow)</text>
+
+  <path class="line" d="M70 200 H612" marker-end="url(#arr)"/>
+  <path d="M80 194 V206 M230 194 V206 M380 194 V206 M530 194 V206" stroke="#64748b" stroke-width="1.6"/>
+  <text class="sub" x="80" y="222" text-anchor="middle">09:00</text>
+  <text class="sub" x="230" y="222" text-anchor="middle">09:30</text>
+  <text class="sub" x="380" y="222" text-anchor="middle">10:00</text>
+  <text class="sub" x="530" y="222" text-anchor="middle">10:30</text>
+  <text class="sub" x="280" y="238" text-anchor="middle" style="fill:#64748b">평균 종료 (40분)</text>
+
+  <rect class="box3" x="110" y="254" width="420" height="44" rx="10"/>
+  <text class="lbl" x="320" y="281" text-anchor="middle">같은 정산 데이터 두 번 INSERT → 금액 2배</text>
+</svg>

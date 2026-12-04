@@ -4,7 +4,7 @@ type: synthesis
 tags: [java, book, lecture, study, lab, beginner]
 sources: [object/, effective_java/, refactoring/, clean-code/, tdd/]
 created: 2026-06-21
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 5권 도서 공통 가이드 — 읽는 순서·실습 환경
@@ -50,17 +50,9 @@ updated: 2026-09-28
 
 각 장은 책이 달라도 같은 루틴으로 진행합니다.
 
-```
-[읽기] 문제 상황 파악
-  ↓
-[빨강] 테스트 또는 실행 예로 현재 문제 확인
-  ↓
-[초록] 가장 작은 수정
-  ↓
-[정련] 이름·책임·중복·의존성 정리
-  ↓
-[기록] 체크리스트와 퀴즈로 인사이트 고정
-```
+![공통 실습 루틴 — 읽기, 빨강, 초록, 정련, 기록](assets/diagrams/guide-java-book-study-lab-routine.svg){ loading=lazy }
+
+문제 상황을 읽고(읽기), 테스트나 실행 예로 현재 문제를 확인한 뒤(빨강), 가장 작은 수정으로 통과시킵니다(초록). 이어서 이름·책임·중복·의존성을 정리하고(정련), 체크리스트와 퀴즈로 인사이트를 고정합니다(기록).
 
 ## 기본 도구
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 456" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">워치–폰 메시지 흐름</title>
+  <desc id="d">워치에서 탭하면 워치가 UUIDv7 ID를 만들고 즉시 메시지로 보낸다. 성공하면 폰이 멱등 수신하고, 실패하면 미전송 큐에 넣었다가 연결이 복구될 때 폰으로 보낸다. 폰은 폰 DB에 저장하고, 2초 디바운스 뒤 스냅샷을 워치로 푸시한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="456" rx="14" fill="#ffffff"/>
+
+  <rect class="scope" x="30" y="44" width="260" height="324" rx="12"/>
+  <text class="scopet" x="282" y="60" text-anchor="end">워치</text>
+  <rect class="scope" x="350" y="44" width="260" height="398" rx="12"/>
+  <text class="scopet" x="602" y="60" text-anchor="end">폰</text>
+
+  <rect class="box" x="50" y="72" width="220" height="44" rx="10"/>
+  <circle cx="74" cy="94" r="11" fill="#6366f1"/><text class="num" x="74" y="98" text-anchor="middle">1</text>
+  <text class="lbl" x="96" y="99">탭</text>
+  <path class="line" d="M160 116 V140" marker-end="url(#arr)"/>
+
+  <rect class="box" x="50" y="142" width="220" height="48" rx="10"/>
+  <circle cx="74" cy="166" r="11" fill="#6366f1"/><text class="num" x="74" y="170" text-anchor="middle">2</text>
+  <text class="lbl" x="96" y="163">UUIDv7 생성</text>
+  <text class="sub" x="96" y="180">기록 ID는 워치에서 만든다</text>
+  <path class="line" d="M160 190 V206" marker-end="url(#arr)"/>
+
+  <polygon class="end" points="160,208 245,236 160,264 75,236"/>
+  <text class="lbl" x="160" y="241" text-anchor="middle" style="font-size:14px">즉시 메시지</text>
+
+  <path class="line" d="M245 236 H368" marker-end="url(#arr)"/>
+  <text class="sub" x="320" y="228" text-anchor="middle">성공</text>
+  <path class="line" d="M160 264 V298" marker-end="url(#arr)"/>
+  <text class="sub" x="170" y="286">실패</text>
+
+  <rect class="box3" x="50" y="300" width="220" height="48" rx="10"/>
+  <text class="lbl" x="160" y="321" text-anchor="middle">미전송 큐</text>
+  <text class="sub" x="160" y="338" text-anchor="middle">폰에 닿을 때까지 보관</text>
+  <path class="line" d="M270 324 H310 V252 H368" marker-end="url(#arr)"/>
+  <text class="sub" x="316" y="296">연결</text>
+  <text class="sub" x="316" y="311">복구</text>
+
+  <rect class="box2" x="370" y="212" width="220" height="48" rx="10"/>
+  <circle cx="394" cy="236" r="11" fill="#6366f1"/><text class="num" x="394" y="240" text-anchor="middle">3</text>
+  <text class="lbl" x="416" y="233">멱등 수신</text>
+  <text class="sub" x="416" y="250">두 번 도착해도 알아봄</text>
+  <path class="line" d="M480 260 V292" marker-end="url(#arr)"/>
+
+  <rect class="box" x="370" y="294" width="220" height="44" rx="10"/>
+  <circle cx="394" cy="316" r="11" fill="#6366f1"/><text class="num" x="394" y="320" text-anchor="middle">4</text>
+  <text class="lbl" x="416" y="321">폰 DB에 저장</text>
+  <path class="line" d="M480 338 V376" marker-end="url(#arr)"/>
+  <text class="sub" x="490" y="362">2초 디바운스</text>
+
+  <rect class="box" x="370" y="378" width="220" height="48" rx="10"/>
+  <circle cx="394" cy="402" r="11" fill="#6366f1"/><text class="num" x="394" y="406" text-anchor="middle">5</text>
+  <text class="lbl" x="416" y="399">스냅샷 푸시</text>
+  <text class="sub" x="416" y="416">워치 캐시를 진실에 맞춤</text>
+
+  <path class="line" d="M590 402 H624 V24 H160 V70" marker-end="url(#arr)"/>
+  <text class="sub" x="392" y="18" text-anchor="middle">스냅샷을 워치로</text>
+</svg>

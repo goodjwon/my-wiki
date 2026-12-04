@@ -245,23 +245,9 @@ public class OrderService {
 
 ### 요청 처리 흐름
 
-```
-[클라이언트]
-    ↓ HTTP Request
-[DispatcherServlet]  ← 모든 요청의 단일 진입점 (Front Controller 패턴)
-    ↓ "어느 핸들러가 처리?"
-[HandlerMapping]  ← @RequestMapping 등을 보고 매칭
-    ↓ HandlerExecutionChain (Handler + Interceptors)
-[HandlerAdapter]  ← 다양한 핸들러 타입을 통일된 방식으로 실행
-    ↓
-[Controller (핸들러 메서드)]
-    ↓ ModelAndView 또는 @ResponseBody
-[ViewResolver]  ← view 이름 → 실제 View 객체로 해석
-    ↓
-[View (Thymeleaf, JSON 등)] → 렌더링
-    ↓ HTTP Response
-[클라이언트]
-```
+![Spring MVC 요청 처리 흐름 — DispatcherServlet부터 View 렌더링까지](assets/diagrams/concept-spring-core-mvc-flow.svg){ loading=lazy }
+
+클라이언트의 HTTP 요청은 단일 진입점인 `DispatcherServlet`으로 들어갑니다. `HandlerMapping`이 처리할 핸들러를 찾고 `HandlerAdapter`가 컨트롤러 메서드를 실행하면, `ViewResolver`가 결과를 실제 View로 해석해 렌더링한 뒤 HTTP 응답으로 돌려보냅니다.
 
 ### 핵심 컴포넌트
 
@@ -284,15 +270,9 @@ public class OrderService {
 
 ### 일반적인 레이어 흐름
 
-```
-@RestController       (HTTP/JSON 경계)
-    ↓
-@Service              (비즈니스 로직, @Transactional 경계)
-    ↓
-@Repository           (DB 접근, DataAccessException 변환)
-    ↓
-DataSource / JPA      (실제 SQL)
-```
+![Spring 일반적인 레이어 흐름 — @RestController에서 DataSource/JPA까지](assets/diagrams/concept-spring-core-layer-flow.svg){ loading=lazy }
+
+요청은 HTTP/JSON 경계인 `@RestController`에서 트랜잭션 경계인 `@Service`로, 다시 DB 접근을 맡는 `@Repository`로 내려가고, 마지막에 DataSource 또는 JPA가 실제 SQL을 실행합니다.
 
 → DTO는 Controller ↔ Service 경계에서 변환합니다. Entity를 Controller에 직접 노출하지 않는 것이 [[concept-api-backward-compatibility|API 안정성]]에도 좋습니다.
 

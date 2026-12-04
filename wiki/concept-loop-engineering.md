@@ -4,7 +4,7 @@ type: concept
 tags: [loop-engineering, harness, ai-agent, react-pattern, claude-code]
 sources: [ai-engineering/loop-engineering/loop-engineering-notes.md, ai-engineering/loop-engineering/primary-sources.md]
 created: 2026-06-13
-updated: 2026-10-18
+updated: 2026-12-04
 ---
 
 # Loop 엔지니어링 (Loop Engineering)
@@ -29,12 +29,7 @@ Loop 엔지니어링은 **에이전트에게 프롬프트를 입력하는 '당�
 
 대부분의 현대 에이전트 루프는 **Princeton + Google의 ReAct(Reason + Act)** 패턴에 뿌리를 둡니다.
 
-```
-[행동(Act)] → [환경 피드백(Observe)] → [추론(Reason)] → [다음 행동]
-                              ↑              │
-                              └──────────────┘
-                          종료 조건까지 반복
-```
+![ReAct 에이전트 루프 — 행동·환경 피드백·추론을 종료 조건까지 반복](assets/diagrams/concept-loop-engineering-react-loop.svg){ loading=lazy }
 
 종료 조건이 충족될 때까지 사이클이 돕니다. 종료 조건은 ① 검증 통과(goal) ② 반복 상한(resource) ③ 토큰 예산(budget) 세 가지를 함께 둬야 합니다. 셋 중 하나라도 빠지면 루프는 조용히 실패합니다(Sonar: *"a loop doesn't fail loudly, it fails quietly."*).
 

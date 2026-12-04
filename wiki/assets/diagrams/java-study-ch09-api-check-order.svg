@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 342" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">현재 저장소 기준 API 검증 순서</title>
+  <desc id="d">공개 조회 API인 GET /api/books/{id}로 기본 연결을 확인하고, POST /api/auth/login으로 토큰을 발급받은 뒤, 보호된 사용자 API GET /api/client/loans와 보호된 관리자 API PUT /api/admin/members/{id}/promote를 차례로 검증한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="342" rx="14" fill="#ffffff"/>
+  <rect class="box" x="137" y="24" width="366" height="48" rx="10"/>
+  <circle cx="161" cy="48" r="11" fill="#6366f1"/><text class="num" x="161" y="52" text-anchor="middle">1</text>
+  <text class="lbl" x="183" y="45">GET /api/books/{id}</text>
+  <text class="sub" x="183" y="62">공개 조회 API로 기본 연결 확인</text>
+  <path class="line" d="M320 72 V104" marker-end="url(#arr)"/>
+  <rect class="box" x="137" y="106" width="366" height="48" rx="10"/>
+  <circle cx="161" cy="130" r="11" fill="#6366f1"/><text class="num" x="161" y="134" text-anchor="middle">2</text>
+  <text class="lbl" x="183" y="127">POST /api/auth/login</text>
+  <text class="sub" x="183" y="144">토큰 발급 확인</text>
+  <path class="line" d="M320 154 V186" marker-end="url(#arr)"/>
+  <rect class="box" x="137" y="188" width="366" height="48" rx="10"/>
+  <circle cx="161" cy="212" r="11" fill="#6366f1"/><text class="num" x="161" y="216" text-anchor="middle">3</text>
+  <text class="lbl" x="183" y="209">GET /api/client/loans</text>
+  <text class="sub" x="183" y="226">보호된 사용자 API 검증</text>
+  <path class="line" d="M320 236 V268" marker-end="url(#arr)"/>
+  <rect class="box" x="137" y="270" width="366" height="48" rx="10"/>
+  <circle cx="161" cy="294" r="11" fill="#6366f1"/><text class="num" x="161" y="298" text-anchor="middle">4</text>
+  <text class="lbl" x="183" y="291">PUT /api/admin/members/{id}/promote</text>
+  <text class="sub" x="183" y="308">보호된 관리자 API 검증 — hasRole(&quot;ADMIN&quot;)</text>
+</svg>

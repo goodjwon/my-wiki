@@ -4,7 +4,7 @@ type: source
 tags: [book, object, cho-young-ho, lecture]
 sources: [object/오브젝트 실전 강의 교재 부록C.md]
 created: 2026-06-21
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 오브젝트 실전 강의 부록 C — 동적인 협력, 정적인 코드
@@ -26,17 +26,9 @@ updated: 2026-10-24
 
 ### 0.2 큰 그림 — 4 모델의 관계
 
-```
-[ 도메인 (실세계) ]
-   ↓
-[ 분석 모델 ]  도메인 전문가의 개념 + 비즈니스 규칙
-   ↓
-[ 설계 모델 ]  개발자의 해석 → 클래스·인터페이스·협력
-   ↓
-[ 구현 모델 ]  실제 코드
-   ↓
-[ 동적 협력 ]  런타임 객체 메시지 흐름
-```
+![도메인에서 분석·설계·구현 모델을 거쳐 동적 협력까지 이어지는 흐름](assets/diagrams/lecture-object-appendixC-four-models.svg){ loading=lazy }
+
+분석 모델은 도메인(실세계)을 도메인 전문가의 개념과 비즈니스 규칙으로 옮기고, 설계 모델은 이를 개발자의 해석으로 클래스·인터페이스·협력에 담습니다. 구현 모델은 그 설계를 실제 코드로 옮기고, 동적 협력은 런타임에 객체가 주고받는 메시지 흐름입니다.
 
 > **비유 — "건축"**
 >
@@ -127,23 +119,9 @@ Monster: name·hp·attack·defense·image·sound
 
 #### 올바른 시작 — 행동 중심
 
-```
-1. 협력 시나리오:
-   - "플레이어가 몬스터 공격 → 몬스터가 데미지 받음"
-   - "몬스터가 hp 0 → 몬스터 죽음 → 아이템 드롭"
-   - "몬스터가 플레이어 공격 → 플레이어가 데미지 받음"
+![행동 중심 몬스터 설계 — 협력 시나리오, 책임 식별, 필요 데이터 순서](assets/diagrams/lecture-object-appendixC-behavior-first.svg){ loading=lazy }
 
-2. 책임 식별:
-   - Monster.takeDamage(amount)
-   - Monster.attack(target)
-   - Monster.isDead()
-   - Monster.drop()   // 죽으면 아이템
-
-3. 필요 데이터 (행동에 필요한 것만):
-   - hp (takeDamage·isDead 에 필요)
-   - attackPower (attack 에 필요)
-   - dropTable (drop 에 필요)
-```
+협력 시나리오를 먼저 적고, 시나리오에서 Monster의 책임(메서드)을 뽑은 뒤, 그 행동에 필요한 데이터만 필드로 둡니다.
 
 → 데이터 (필드) 가 행동의 결과로 도출.
 

@@ -196,21 +196,9 @@ JDBC는 Java 애플리케이션이 데이터베이스와 통신할 수 있게 �
 
 JDBC의 기본 흐름은 아래처럼 이해하면 됩니다.
 
-```text
-드라이버 준비
-    ↓
-Connection 획득
-    ↓
-PreparedStatement 생성
-    ↓
-파라미터 바인딩
-    ↓
-SQL 실행
-    ↓
-ResultSet 읽기 또는 영향 row 수 확인
-    ↓
-자원 해제
-```
+![JDBC 기본 실행 흐름 — 드라이버 준비부터 자원 해제까지](assets/diagrams/ch07-jdbc-flow.svg){ loading=lazy }
+
+드라이버를 준비하고 `Connection`을 얻은 뒤 `PreparedStatement`를 만들어 파라미터를 바인딩하고 SQL을 실행합니다. 조회면 `ResultSet`을 읽고, 수정이면 영향받은 row 수를 확인한 다음 자원을 해제합니다.
 
 여기서 핵심은 조회와 수정이 같은 것처럼 보여도, 결과를 다루는 방식이 다르다는 점입니다.
 

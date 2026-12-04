@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 416" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">TCP 서버·클라이언트 연결 흐름</title>
+  <desc id="d">서버가 ServerSocket을 만들어 포트를 열고 accept()로 연결을 기다린다. 클라이언트가 Socket으로 연결을 시도해 연결이 성립하면 입출력 스트림으로 데이터를 주고받는다. accept()와 read()는 블로킹 호출일 수 있다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="416" rx="14" fill="#ffffff"/>
+  <rect class="box" x="182" y="24" width="276" height="48" rx="10"/>
+  <circle cx="206" cy="48" r="11" fill="#6366f1"/><text class="num" x="206" y="52" text-anchor="middle">1</text>
+  <text class="lbl" x="228" y="45">ServerSocket 생성</text>
+  <text class="sub" x="228" y="62">서버가 포트를 연다</text>
+  <path class="line" d="M320 72 V104" marker-end="url(#arr)"/>
+  <rect class="box" x="182" y="106" width="276" height="48" rx="10"/>
+  <circle cx="206" cy="130" r="11" fill="#6366f1"/><text class="num" x="206" y="134" text-anchor="middle">2</text>
+  <text class="lbl" x="228" y="127">accept()로 연결 대기</text>
+  <text class="sub" x="228" y="144">블로킹 호출 — 상대가 올 때까지 대기</text>
+  <path class="line" d="M320 154 V186" marker-end="url(#arr)"/>
+  <rect class="box" x="182" y="188" width="276" height="48" rx="10"/>
+  <circle cx="206" cy="212" r="11" fill="#6366f1"/><text class="num" x="206" y="216" text-anchor="middle">3</text>
+  <text class="lbl" x="228" y="209">클라이언트가 Socket 연결 시도</text>
+  <text class="sub" x="228" y="226">서버 주소와 포트로 접속</text>
+  <path class="line" d="M320 236 V268" marker-end="url(#arr)"/>
+  <rect class="box" x="182" y="270" width="276" height="40" rx="10"/>
+  <circle cx="206" cy="290" r="11" fill="#6366f1"/><text class="num" x="206" y="294" text-anchor="middle">4</text>
+  <text class="lbl" x="228" y="295">연결 성립</text>
+  <path class="line" d="M320 310 V342" marker-end="url(#arr)"/>
+  <rect class="box" x="182" y="344" width="276" height="48" rx="10"/>
+  <circle cx="206" cy="368" r="11" fill="#6366f1"/><text class="num" x="206" y="372" text-anchor="middle">5</text>
+  <text class="lbl" x="228" y="365">입출력 스트림으로 데이터 송수신</text>
+  <text class="sub" x="228" y="382">read()도 블로킹될 수 있음</text>
+</svg>

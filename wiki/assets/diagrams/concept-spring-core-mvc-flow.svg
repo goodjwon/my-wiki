@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 674" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">Spring MVC 요청 처리 흐름</title>
+  <desc id="d">클라이언트의 HTTP 요청은 단일 진입점인 DispatcherServlet으로 들어가고, HandlerMapping이 처리할 핸들러를 찾아 HandlerExecutionChain을 돌려준다. HandlerAdapter가 컨트롤러 핸들러 메서드를 실행하고, 결과인 ModelAndView 또는 @ResponseBody는 ViewResolver가 실제 View로 해석해 렌더링한 뒤 HTTP 응답으로 클라이언트에 돌아간다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="674" rx="14" fill="#ffffff"/>
+  <rect class="end" x="152" y="24" width="336" height="40" rx="10"/>
+  <text class="lbl" x="320" y="49" text-anchor="middle">클라이언트</text>
+  <path class="line" d="M320 64 V100" marker-end="url(#arr)"/>
+  <text class="sub" x="330" y="87">HTTP Request</text>
+  <rect class="box" x="152" y="102" width="336" height="48" rx="10"/>
+  <circle cx="176" cy="126" r="11" fill="#6366f1"/><text class="num" x="176" y="130" text-anchor="middle">1</text>
+  <text class="lbl" x="198" y="123">DispatcherServlet</text>
+  <text class="sub" x="198" y="140">모든 요청의 단일 진입점 (Front Controller 패턴)</text>
+  <path class="line" d="M320 150 V186" marker-end="url(#arr)"/>
+  <text class="sub" x="330" y="173">어느 핸들러가 처리?</text>
+  <rect class="box" x="152" y="188" width="336" height="48" rx="10"/>
+  <circle cx="176" cy="212" r="11" fill="#6366f1"/><text class="num" x="176" y="216" text-anchor="middle">2</text>
+  <text class="lbl" x="198" y="209">HandlerMapping</text>
+  <text class="sub" x="198" y="226">@RequestMapping 등을 보고 매칭</text>
+  <path class="line" d="M320 236 V272" marker-end="url(#arr)"/>
+  <text class="sub" x="330" y="252">HandlerExecutionChain</text>
+  <text class="sub" x="330" y="266">(Handler + Interceptors)</text>
+  <rect class="box" x="152" y="274" width="336" height="48" rx="10"/>
+  <circle cx="176" cy="298" r="11" fill="#6366f1"/><text class="num" x="176" y="302" text-anchor="middle">3</text>
+  <text class="lbl" x="198" y="295">HandlerAdapter</text>
+  <text class="sub" x="198" y="312">다양한 핸들러 타입을 통일된 방식으로 실행</text>
+  <path class="line" d="M320 322 V358" marker-end="url(#arr)"/>
+  <rect class="box" x="152" y="360" width="336" height="40" rx="10"/>
+  <circle cx="176" cy="380" r="11" fill="#6366f1"/><text class="num" x="176" y="384" text-anchor="middle">4</text>
+  <text class="lbl" x="198" y="385">Controller (핸들러 메서드)</text>
+  <path class="line" d="M320 400 V436" marker-end="url(#arr)"/>
+  <text class="sub" x="330" y="423">ModelAndView 또는 @ResponseBody</text>
+  <rect class="box" x="152" y="438" width="336" height="48" rx="10"/>
+  <circle cx="176" cy="462" r="11" fill="#6366f1"/><text class="num" x="176" y="466" text-anchor="middle">5</text>
+  <text class="lbl" x="198" y="459">ViewResolver</text>
+  <text class="sub" x="198" y="476">view 이름 → 실제 View 객체로 해석</text>
+  <path class="line" d="M320 486 V522" marker-end="url(#arr)"/>
+  <rect class="box" x="152" y="524" width="336" height="48" rx="10"/>
+  <circle cx="176" cy="548" r="11" fill="#6366f1"/><text class="num" x="176" y="552" text-anchor="middle">6</text>
+  <text class="lbl" x="198" y="545">View (Thymeleaf, JSON 등)</text>
+  <text class="sub" x="198" y="562">렌더링</text>
+  <path class="line" d="M320 572 V608" marker-end="url(#arr)"/>
+  <text class="sub" x="330" y="595">HTTP Response</text>
+  <rect class="end" x="152" y="610" width="336" height="40" rx="10"/>
+  <text class="lbl" x="320" y="635" text-anchor="middle">클라이언트</text>
+</svg>

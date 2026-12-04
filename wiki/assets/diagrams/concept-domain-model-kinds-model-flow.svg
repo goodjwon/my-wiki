@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 104" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">세 모델의 관계 흐름</title>
+  <desc id="d">실세계 도메인에서 분석 모델(개념·규칙 합의)이 나오고, 분석 모델에서 설계 모델(책임·협력 결정)이, 설계 모델에서 구현 모델(코드)이 나온다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="800" height="104" rx="14" fill="#ffffff"/>
+
+  <rect class="end" x="20" y="24" width="160" height="56" rx="10"/>
+  <text class="lbl" x="100" y="57" text-anchor="middle">실세계 도메인</text>
+  <path class="line" d="M180 52 H218" marker-end="url(#arr)"/>
+
+  <rect class="box" x="220" y="24" width="160" height="56" rx="10"/>
+  <circle cx="242" cy="52" r="11" fill="#6366f1"/><text class="num" x="242" y="56" text-anchor="middle">1</text>
+  <text class="lbl" x="262" y="48">분석 모델</text>
+  <text class="sub" x="262" y="66">개념·규칙 합의</text>
+  <path class="line" d="M380 52 H418" marker-end="url(#arr)"/>
+
+  <rect class="box" x="420" y="24" width="160" height="56" rx="10"/>
+  <circle cx="442" cy="52" r="11" fill="#6366f1"/><text class="num" x="442" y="56" text-anchor="middle">2</text>
+  <text class="lbl" x="462" y="48">설계 모델</text>
+  <text class="sub" x="462" y="66">책임·협력 결정</text>
+  <path class="line" d="M580 52 H618" marker-end="url(#arr)"/>
+
+  <rect class="box" x="620" y="24" width="160" height="56" rx="10"/>
+  <circle cx="642" cy="52" r="11" fill="#6366f1"/><text class="num" x="642" y="56" text-anchor="middle">3</text>
+  <text class="lbl" x="662" y="48">구현 모델</text>
+  <text class="sub" x="662" y="66">코드</text>
+</svg>

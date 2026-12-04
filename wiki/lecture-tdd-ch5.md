@@ -4,7 +4,7 @@ type: source
 tags: [book, tdd, kent-beck, lecture]
 sources: [tdd/테스트 주도 개발 실전 강의 교재 5장.md]
 created: 2026-06-20
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # TDD 실전 강의 5장 — 솔직히 말하자면
@@ -24,11 +24,9 @@ updated: 2026-10-24
 
 ### 0.2 큰 그림 — "패턴은 두 번째에 보인다"
 
-```
-[ 처음 ]                              [ 두 번째 ]                   [ 세 번째 ]
- 한 가지 사례만 있음 → 추상화 미루기     비슷한 사례 등장 → 닮음 발견    같은 닮음 또 등장 → 추출
- (Dollar)                            (Dollar + Franc — 5장)        (6장 슈퍼클래스로)
-```
+![사례가 처음, 두 번째, 세 번째 나타날 때 추상화를 다루는 순서](assets/diagrams/lecture-tdd-ch5-third-time.svg){ loading=lazy }
+
+처음 Dollar 한 가지 사례만 있을 때는 추상화를 미루고, 5장에서 Franc라는 비슷한 사례가 나오면 닮음을 발견합니다. 같은 닮음이 또 나타나면 6장에서 슈퍼클래스로 추출합니다.
 
 > **비유 — "원피스 vs 정장 라인"**
 >

@@ -1,10 +1,10 @@
 ---
 title: 위키 작성 표준 (다이어그램·분량·마킹)
 type: synthesis
-tags: [wiki, standards, authoring, diagram, mermaid, html]
+tags: [wiki, standards, authoring, diagram, mermaid, html, svg]
 sources: []
 created: 2026-06-07
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 위키 작성 표준
@@ -12,6 +12,21 @@ updated: 2026-09-28
 이 위키를 어느 PC·어느 세션에서 이어가도 **일관된 결과**가 나오게 하는 표준입니다. CLAUDE.md의 짧은 규칙을 풀어서 설명합니다.
 
 ## 1. 다이어그램 작성 기준
+
+### 1-0. 실행 흐름·처리 순서는 SVG (2026-12-04 결정)
+
+단계·순서·분기·요청 경로·생명주기·루프처럼 **흐름**을 보여 주는 그림은 텍스트 화살표(```` ```text ```` 안의 ↓ →)나 Mermaid 대신 **SVG 파일**로 그립니다. 디렉터리 트리·출력 예시·짧은 화살표 문장은 텍스트 그대로 둡니다.
+
+| 항목 | 기준 |
+|---|---|
+| 위치 | `wiki/assets/diagrams/<페이지명>-<짧은-이름>.svg` |
+| 본문 | `![그림 설명](assets/diagrams/<파일>.svg){ loading=lazy }` + 바로 아래 글 풀이(1-3) |
+| 스타일 | 템플릿 [`ch07-jdbc-flow.svg`](assets/diagrams/ch07-jdbc-flow.svg)를 따른다 — 흰 배경 내장(다크 모드), 단계 #eef2ff/#a5b4fc, 번호 원 #6366f1, 분기 녹색 #ecfdf5·주황 #fff7ed, 범위 점선 #818cf8, 화살표 #64748b |
+| 접근성 | `role="img"`, `<title>`·`<desc>`에 그림 내용을 문장으로 |
+| 내용 | 본문에 있는 단계·사실만 그린다. 그림만을 위해 새 주장을 만들지 않는다 |
+| 확인 | 브라우저로 렌더링해 글자 넘침·겹침이 없는지 본다 |
+
+Mermaid(1-1)·HTML flexbox(1-2)는 흐름이 아닌 구조도·지도에 계속 쓸 수 있습니다.
 
 ### 1-1. Mermaid를 쓸 수 있는 경우
 

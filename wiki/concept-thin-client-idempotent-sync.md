@@ -5,7 +5,7 @@ tags: [thin-client, idempotency, uuidv7, offline-queue, debounce, incremental-im
 sources:
   - workout-history/TECH_NOTES.md
 created: 2026-09-03
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 얇은 클라이언트 + 멱등 동기화 — 진실은 한 곳, 재전송은 안전하게
@@ -23,17 +23,7 @@ updated: 2026-09-28
 
 ## 메시지 흐름
 
-```mermaid
-flowchart LR
-    W[워치: 탭] --> ID[UUIDv7 생성]
-    ID --> S{즉시 메시지}
-    S -- 성공 --> P[폰: 멱등 수신]
-    S -- 실패 --> Q[미전송 큐]
-    Q -- 연결 복구 --> P
-    P --> DB[(폰 DB)]
-    DB -- 2초 디바운스 --> Snap[스냅샷 푸시]
-    Snap --> W
-```
+![워치–폰 메시지 흐름 — UUIDv7 생성, 즉시 전송·미전송 큐, 멱등 수신, 스냅샷 푸시](assets/diagrams/concept-thin-client-idempotent-sync-message-flow.svg){ loading=lazy }
 
 위 흐름의 요점은 세 가지입니다. 첫째, 기록의 ID는 **워치에서** 만듭니다. 그래야 같은 기록이 두 번 도착해도 폰이 알아봅니다. 둘째, 즉시 전송이 실패하면 큐에 넣고 연결이 복구될 때 다시 보냅니다. 셋째, 폰은 저장이 끝나면 스냅샷을 워치로 밀어 워치 캐시를 진실에 맞춥니다.
 

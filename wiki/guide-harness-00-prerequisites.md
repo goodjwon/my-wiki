@@ -6,7 +6,7 @@ sources:
   - ai-engineering/harness-engineering/하네스엔지니어링_슬라이드해설_강의교안.md
   - ai-engineering/harness-engineering/harness_engineering.md
 created: 2026-05-31
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 하네스 실습 사전 안내 (Module 00 — Prerequisites)
@@ -27,19 +27,9 @@ updated: 2026-10-24
 
 전체 여정을 한눈에 보여 주는 3단계 지도입니다. 그림에 나오는 CLAUDE.md·hooks·AGENTS.md는 module2~4에서 하나씩 만들게 될 하네스 구성 파일이고, STOP 트리거는 "에이전트가 이런 행동을 하려 하면 즉시 멈춰라"라는 규칙 목록입니다 — 지금은 이름만 눈에 익히면 되고, 정의는 아래 [용어 사전](#핵심-용어-사전)에 있습니다.
 
-```
-[Step A] 이 페이지 사전 조건 확인 + 실습용 미니 프로젝트 만들기
-              ↓
-[Step B] Module 01~05 학습 — 모두 임시 프로젝트(harness-playground/)에서 진행
-         · 깨져도 부담 없는 환경에서 하네스 개념·도구를 손에 익힘
-         · CLAUDE.md, hooks, AGENTS.md, 주간 리뷰 루틴까지 한 번 다 돌려 봄
-              ↓
-[Step C] 5모듈 종료 후 — 본인 기존 프로젝트로 이식
-         · 임시 프로젝트에서 검증된 .claude/, CLAUDE.md, AGENTS.md를
-           본인 프로젝트에 복사 + 본인 스택/도메인에 맞춰 커스터마이즈
-         · 본인 프로젝트의 첫 베이스라인을 다시 측정 (Module 01 절차 한 번 더)
-         · 본인 프로젝트만의 STOP 트리거를 발견하면서 진짜 하네스가 됨
-```
+![권장 학습 흐름 — Step A·B는 임시 프로젝트, Step C는 본인 프로젝트](assets/diagrams/guide-harness-00-prerequisites-learning-path.svg){ loading=lazy }
+
+Step A에서 사전 조건을 확인하고 실습용 미니 프로젝트를 만듭니다. Step B에서 Module 01~05를 모두 임시 프로젝트(`harness-playground/`)에서 한 번씩 돌려 보고, Step C에서 그 결과물(`.claude/`, CLAUDE.md, AGENTS.md)을 본인 프로젝트로 옮겨 스택에 맞추고 베이스라인을 다시 측정합니다.
 
 핵심: **실습은 임시 프로젝트로, 실전은 본인 프로젝트로.** 처음부터 본인 프로젝트에서 하면 실수·롤백이 부담스럽습니다.
 
@@ -536,13 +526,9 @@ module3에서 이 규칙을 guard.sh 자동 차단으로 격상하고, module5�
 - "`gcloud deploy` 직접 실행하지 마" → guard.sh가 차단
 
 **5개 모듈은 누적형**:
-```
-Module 1 (실패 패턴 찾기)
-   → Module 2 (CLAUDE.md 규칙으로 적기)
-       → Module 3 (Hooks로 강제)
-           → Module 4 (여러 에이전트로 역할 분담)
-               → Module 5 (매주 진화시키기)
-```
+![5개 모듈의 누적 순서 — 실패 패턴 찾기부터 매주 진화시키기까지](assets/diagrams/guide-harness-00-prerequisites-module-chain.svg){ loading=lazy }
+
+Module 1에서 찾은 실패 패턴을 Module 2에서 CLAUDE.md 규칙으로 적고, Module 3에서 Hooks로 강제합니다. Module 4는 여러 에이전트로 역할을 나누고, Module 5는 이 전부를 매주 진화시킵니다.
 
 자세한 이론: [[concept-harness-engineering]]
 

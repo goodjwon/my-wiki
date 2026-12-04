@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 156" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">패턴은 두 번째에 보인다 — 추상화 시점</title>
+  <desc id="d">처음 Dollar 한 가지 사례만 있을 때는 추상화를 미루고, 5장에서 Franc라는 비슷한 사례가 등장하면 닮음을 발견하며, 같은 닮음이 또 나타나면 6장에서 슈퍼클래스로 추출한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="156" rx="14" fill="#ffffff"/>
+  <rect class="box" x="20" y="28" width="180" height="100" rx="10"/>
+  <circle cx="44" cy="78.0" r="11" fill="#6366f1"/><text class="num" x="44" y="82.0" text-anchor="middle">1</text>
+  <text class="lbl" x="66" y="58.0">처음</text>
+  <text class="sub" x="66" y="76.0">한 가지 사례만 있음</text>
+  <text class="sub" x="66" y="93.0">→ 추상화 미루기</text>
+  <text class="sub" x="66" y="110.0">(Dollar)</text>
+  <path class="line" d="M200 78 H228" marker-end="url(#arr)"/>
+  <rect class="box" x="230" y="28" width="180" height="100" rx="10"/>
+  <circle cx="254" cy="78.0" r="11" fill="#6366f1"/><text class="num" x="254" y="82.0" text-anchor="middle">2</text>
+  <text class="lbl" x="276" y="58.0">두 번째</text>
+  <text class="sub" x="276" y="76.0">비슷한 사례 등장</text>
+  <text class="sub" x="276" y="93.0">→ 닮음 발견</text>
+  <text class="sub" x="276" y="110.0">(Dollar + Franc — 5장)</text>
+  <path class="line" d="M410 78 H438" marker-end="url(#arr)"/>
+  <rect class="box2" x="440" y="28" width="180" height="100" rx="10"/>
+  <circle cx="464" cy="78.0" r="11" fill="#6366f1"/><text class="num" x="464" y="82.0" text-anchor="middle">3</text>
+  <text class="lbl" x="486" y="58.0">세 번째</text>
+  <text class="sub" x="486" y="76.0">같은 닮음 또 등장</text>
+  <text class="sub" x="486" y="93.0">→ 추출</text>
+  <text class="sub" x="486" y="110.0">(6장 슈퍼클래스로)</text>
+</svg>

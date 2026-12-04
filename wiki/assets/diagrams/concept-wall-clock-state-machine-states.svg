@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">벽시계 타이머 엔진의 상태 전이</title>
+  <desc id="d">시작점에서 idle로 들어간다. idle에서 start(plan, anchor=now)로 running이 된다. running 안에는 자기 전이가 둘 있다. 매 tick마다 남은시간을 세그먼트길이 빼기 (now 빼기 anchor)로 계산하고, 세그먼트가 만료되면 index를 1 올리고 anchor를 이전 만료 시각으로 옮긴다. running은 pause로 paused가 되고, paused는 resume으로 anchor를 다시 잡고 running으로 돌아간다. running에서 finish 또는 cancel이면 끝난다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="410" rx="14" fill="#ffffff"/>
+
+  <circle cx="250" cy="28" r="8" fill="#64748b"/>
+  <path class="line" d="M250 36 V56" marker-end="url(#arr)"/>
+
+  <rect class="end" x="190" y="58" width="120" height="44" rx="10"/>
+  <text class="lbl" x="250" y="85" text-anchor="middle">idle</text>
+  <path class="line" d="M250 102 V158" marker-end="url(#arr)"/>
+  <text class="sub" x="262" y="135">start(plan, anchor=now)</text>
+
+  <rect class="box" x="60" y="160" width="380" height="170" rx="12"/>
+  <text class="lbl" x="80" y="184">running</text>
+  <text class="sub" x="150" y="184">자기 전이 둘 — 상태는 그대로</text>
+
+  <rect class="box2" x="80" y="198" width="340" height="52" rx="10"/>
+  <text class="lbl" x="96" y="219" style="font-size:14px">tick</text>
+  <text class="sub" x="96" y="238">남은시간 = 세그먼트길이 − (now − anchor)</text>
+
+  <rect class="box3" x="80" y="262" width="340" height="52" rx="10"/>
+  <text class="lbl" x="96" y="283" style="font-size:14px">만료 → next</text>
+  <text class="sub" x="96" y="302">index+1, anchor = 이전 만료 시각</text>
+
+  <rect class="end" x="500" y="222" width="110" height="48" rx="10"/>
+  <text class="lbl" x="555" y="251" text-anchor="middle">paused</text>
+  <path class="line" d="M440 232 H498" marker-end="url(#arr)"/>
+  <text class="sub" x="470" y="224" text-anchor="middle">pause</text>
+  <path class="line" d="M500 260 H442" marker-end="url(#arr)"/>
+  <text class="sub" x="555" y="290" text-anchor="middle">resume</text>
+  <text class="sub" x="555" y="305" text-anchor="middle">(anchor 재설정)</text>
+
+  <path class="line" d="M250 330 V370" marker-end="url(#arr)"/>
+  <text class="sub" x="262" y="356">finish / cancel</text>
+  <circle cx="250" cy="382" r="10" fill="none" stroke="#64748b" stroke-width="1.6"/>
+  <circle cx="250" cy="382" r="6" fill="#64748b"/>
+</svg>

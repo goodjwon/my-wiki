@@ -631,12 +631,9 @@ curl -i -X DELETE http://localhost:8080/api/books/1
 
 필자의 실무 저장소(이하 "현재 저장소") 기준으로는 아래 순서가 특히 자연스럽습니다.
 
-```text
-GET /api/books/{id}
-  → POST /api/auth/login
-  → GET /api/client/loans
-  → PUT /api/admin/members/{id}/promote
-```
+![현재 저장소 기준 API 검증 순서 — 공개 조회, 로그인, 사용자 API, 관리자 API](assets/diagrams/java-study-ch09-api-check-order.svg){ loading=lazy }
+
+공개 조회 API로 기본 연결을 확인하고, 로그인으로 토큰을 받은 뒤, 그 토큰으로 사용자 API와 관리자 API를 차례로 호출합니다.
 
 관리자 토큰과 일반 사용자 토큰을 나눠 보면 `hasRole("ADMIN")` 규칙 검증까지 한 번에 이어집니다.
 

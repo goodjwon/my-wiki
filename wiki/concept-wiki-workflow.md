@@ -4,7 +4,7 @@ type: concept
 tags: [워크플로, 위키운영, 질의응답, LLM-Wiki]
 sources: [ai-engineering/llm-wiki-pattern/llm-wiki-pattern.md]
 created: 2026-09-28
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # LLM 위키 워크플로 — Ingest·Query·Lint
@@ -84,18 +84,9 @@ bash scripts/build-site.sh
 
 ### 표준 플로우
 
-```
-사용자 질문
-   ↓
-LLM이 index.md 읽음 → 관련 페이지 식별
-   ↓
-관련 페이지 로드 + 답변 합성 (출처 인용)
-   ↓
-답변이 보존 가치 있나?
-   ├─ Yes → synthesis/comparison 페이지로 저장
-   │         → index.md, log.md 업데이트
-   └─ No → 답변만 반환
-```
+![위키 질의 표준 플로우 — 질문에서 답변 합성, 보존 여부 판단까지](assets/diagrams/concept-wiki-workflow-query-flow.svg){ loading=lazy }
+
+LLM은 사용자 질문을 받으면 `index.md`로 관련 페이지를 찾고, 그 페이지들을 읽어 출처를 인용한 답변을 합성합니다. 답변이 보존할 가치가 있으면 synthesis·comparison 페이지로 저장하고 `index.md`와 `log.md`를 업데이트하며, 그렇지 않으면 답변만 돌려줍니다.
 
 ### 답변을 다시 위키로
 

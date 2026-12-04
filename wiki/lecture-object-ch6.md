@@ -4,7 +4,7 @@ type: source
 tags: [book, object, cho-young-ho, lecture]
 sources: [object/오브젝트 실전 강의 교재 6장.md]
 created: 2026-06-21
-updated: 2026-10-24
+updated: 2026-12-04
 ---
 
 # 오브젝트 실전 강의 6장 — 메시지와 인터페이스
@@ -59,13 +59,7 @@ updated: 2026-10-24
 
 ### 1.2 메시지와 메시지 전송
 
-```
-sender.send(message)
-   ↓
-[ message ]
-   ↓
-receiver.handleMessage()
-```
+![송신자가 보낸 메시지가 수신자에게 전달되는 흐름](assets/diagrams/lecture-object-ch6-message-send.svg){ loading=lazy }
 
 - **메시지**: 의도 표현 (예: `screening.reserve(customer, 2)`).
 - **메시지 전송**: 호출 행위.

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 474" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">JVM 실행 흐름</title>
+  <desc id="d">.java 파일을 javac로 컴파일해 .class 바이트코드를 만들고, 클래스 로더가 메모리에 올린 뒤 바이트코드를 검증하고, 실행 엔진(인터프리터와 핫스팟을 네이티브로 바꾸는 JIT 컴파일러)이 실행해 OS와 CPU 위에서 동작한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="474" rx="14" fill="#ffffff"/>
+  <rect class="box" x="118" y="24" width="404" height="40" rx="10"/>
+  <circle cx="142" cy="44" r="11" fill="#6366f1"/><text class="num" x="142" y="48" text-anchor="middle">1</text>
+  <text class="lbl" x="164" y="49">.java 소스</text>
+  <path class="line" d="M320 64 V96" marker-end="url(#arr)"/>
+  <text class="sub" x="330" y="85">javac</text>
+  <rect class="box" x="118" y="98" width="404" height="40" rx="10"/>
+  <circle cx="142" cy="118" r="11" fill="#6366f1"/><text class="num" x="142" y="122" text-anchor="middle">2</text>
+  <text class="lbl" x="164" y="123">.class 바이트코드</text>
+  <path class="line" d="M320 138 V170" marker-end="url(#arr)"/>
+  <rect class="box" x="118" y="172" width="404" height="48" rx="10"/>
+  <circle cx="142" cy="196" r="11" fill="#6366f1"/><text class="num" x="142" y="200" text-anchor="middle">3</text>
+  <text class="lbl" x="164" y="193">클래스 로더</text>
+  <text class="sub" x="164" y="210">메모리에 로드</text>
+  <path class="line" d="M320 220 V252" marker-end="url(#arr)"/>
+  <rect class="box" x="118" y="254" width="404" height="40" rx="10"/>
+  <circle cx="142" cy="274" r="11" fill="#6366f1"/><text class="num" x="142" y="278" text-anchor="middle">4</text>
+  <text class="lbl" x="164" y="279">바이트코드 검증</text>
+  <path class="line" d="M320 294 V326" marker-end="url(#arr)"/>
+  <rect class="box" x="118" y="328" width="404" height="48" rx="10"/>
+  <circle cx="142" cy="352" r="11" fill="#6366f1"/><text class="num" x="142" y="356" text-anchor="middle">5</text>
+  <text class="lbl" x="164" y="349">실행 엔진</text>
+  <text class="sub" x="164" y="366">인터프리터(느림) · JIT 컴파일러(핫스팟 감지 → 네이티브 변환)</text>
+  <path class="line" d="M320 376 V408" marker-end="url(#arr)"/>
+  <rect class="end" x="118" y="410" width="404" height="40" rx="10"/>
+  <circle cx="142" cy="430" r="11" fill="#64748b"/><text class="num" x="142" y="434" text-anchor="middle">6</text>
+  <text class="lbl" x="164" y="435">OS / CPU</text>
+</svg>

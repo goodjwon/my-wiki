@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">20장에서 22장까지 테스트 결과 수집의 진행</title>
+  <desc id="d">이전 장에서는 TestCase.run()이 테스트를 실행만 했고, 21장에서는 TestResult가 실행 횟수와 실패 횟수를 모으며, 다음 장에서는 실패도 result에 기록한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="264" rx="14" fill="#ffffff"/>
+  <rect class="end" x="140" y="24" width="360" height="52" rx="10"/>
+  <text class="lbl" x="158" y="47.0">이전 장</text>
+  <text class="sub" x="158" y="65.0">TestCase.run() 이 테스트를 실행만 함</text>
+  <path class="line" d="M320.0 76 V104" marker-end="url(#arr)"/>
+  <rect class="box" x="140" y="106" width="360" height="52" rx="10"/>
+  <text class="lbl" x="158" y="129.0">21장 (이번 장)</text>
+  <text class="sub" x="158" y="147.0">TestResult 가 실행 횟수와 실패 횟수를 모음</text>
+  <path class="line" d="M320.0 158 V186" marker-end="url(#arr)"/>
+  <rect class="end" x="140" y="188" width="360" height="52" rx="10"/>
+  <text class="lbl" x="158" y="211.0">다음 장</text>
+  <text class="sub" x="158" y="229.0">실패도 result 에 기록</text>
+</svg>

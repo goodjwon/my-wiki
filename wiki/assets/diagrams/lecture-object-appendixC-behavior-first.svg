@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">행동 중심으로 몬스터 설계하기</title>
+  <desc id="d">먼저 협력 시나리오를 적고, 거기서 takeDamage·attack·isDead·drop 같은 책임을 식별한 뒤, 마지막에 그 행동에 필요한 데이터만 hp·attackPower·dropTable 필드로 도출한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="384" rx="14" fill="#ffffff"/>
+  <rect class="box" x="60" y="24" width="520" height="100" rx="10"/>
+  <circle cx="84" cy="74.0" r="11" fill="#6366f1"/><text class="num" x="84" y="78.0" text-anchor="middle">1</text>
+  <text class="lbl" x="106" y="54.0">협력 시나리오</text>
+  <text class="sub" x="106" y="72.0">플레이어가 몬스터 공격 → 몬스터가 데미지 받음</text>
+  <text class="sub" x="106" y="89.0">몬스터가 hp 0 → 몬스터 죽음 → 아이템 드롭</text>
+  <text class="sub" x="106" y="106.0">몬스터가 플레이어 공격 → 플레이어가 데미지 받음</text>
+  <path class="line" d="M320 124 V150" marker-end="url(#arr)"/>
+  <rect class="box" x="60" y="152" width="520" height="84" rx="10"/>
+  <circle cx="84" cy="194.0" r="11" fill="#6366f1"/><text class="num" x="84" y="198.0" text-anchor="middle">2</text>
+  <text class="lbl" x="106" y="182.5">책임 식별</text>
+  <text class="sub" x="106" y="200.5">Monster.takeDamage(amount) · Monster.attack(target)</text>
+  <text class="sub" x="106" y="217.5">Monster.isDead() · Monster.drop()  // 죽으면 아이템</text>
+  <path class="line" d="M320 236 V262" marker-end="url(#arr)"/>
+  <rect class="box2" x="60" y="264" width="520" height="100" rx="10"/>
+  <circle cx="84" cy="314.0" r="11" fill="#6366f1"/><text class="num" x="84" y="318.0" text-anchor="middle">3</text>
+  <text class="lbl" x="106" y="294.0">필요 데이터 (행동에 필요한 것만)</text>
+  <text class="sub" x="106" y="312.0">hp ← takeDamage·isDead 에 필요</text>
+  <text class="sub" x="106" y="329.0">attackPower ← attack 에 필요</text>
+  <text class="sub" x="106" y="346.0">dropTable ← drop 에 필요</text>
+</svg>

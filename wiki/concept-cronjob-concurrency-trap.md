@@ -8,7 +8,7 @@ external:
   - https://www.youtube.com/watch?v=JhBiSdXpvk4
   - https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
 created: 2026-06-06
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 크론잡 중복 실행과 Forbid 함정
@@ -21,17 +21,9 @@ updated: 2026-09-28
 
 ## 사고 시나리오
 
-```
-스케줄: 매시 정각 (0 * * * *)
-배치 평균 실행 시간: 40분
+![CronJob 동시 실행 사고 타임라인 — 느려진 1차 배치와 10:00 2차 배치가 겹친다](assets/diagrams/concept-cronjob-concurrency-trap-overlap.svg){ loading=lazy }
 
-09:00 — 1차 배치 시작
-09:30 — 1차 진행 중 (월말 데이터 양 많음 → 평소보다 느림)
-10:00 — 2차 스케줄 도래
-       → 기본값 (Allow): 1차와 2차가 동시 실행
-       → 같은 정산 데이터를 두 번 INSERT
-       → 정산 금액 2배 사고 💥
-```
+스케줄은 매시 정각이고 배치는 평균 40분 걸립니다. 09:00에 시작한 1차 배치가 월말 데이터 때문에 평소보다 느려져 10:00까지 끝나지 않으면, 기본값(`Allow`)에서는 10:00에 도래한 2차 배치가 1차와 동시에 실행됩니다. 두 배치가 같은 정산 데이터를 두 번 INSERT해 정산 금액이 2배가 됩니다.
 
 코드엔 버그가 없습니다. **인프라 기본값이 사고의 원인입니다.**
 

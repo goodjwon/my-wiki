@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 322" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">인증을 실제로 수행하는 구조</title>
+  <desc id="d">필터가 AuthenticationManager에 인증을 맡기고, 흔한 구현인 ProviderManager는 실제 인증 방식을 여러 AuthenticationProvider에 나눠 처리하게 한다. 결과는 인증 성공 또는 실패로 갈라진다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="322" rx="14" fill="#ffffff"/>
+  <rect class="box" x="171" y="24" width="298" height="40" rx="10"/>
+  <circle cx="195" cy="44" r="11" fill="#6366f1"/><text class="num" x="195" y="48" text-anchor="middle">1</text>
+  <text class="lbl" x="217" y="49">Filter</text>
+  <path class="line" d="M320 64 V96" marker-end="url(#arr)"/>
+  <rect class="box" x="171" y="98" width="298" height="48" rx="10"/>
+  <circle cx="195" cy="122" r="11" fill="#6366f1"/><text class="num" x="195" y="126" text-anchor="middle">2</text>
+  <text class="lbl" x="217" y="119">AuthenticationManager</text>
+  <text class="sub" x="217" y="136">가장 흔한 구현은 ProviderManager</text>
+  <path class="line" d="M320 146 V178" marker-end="url(#arr)"/>
+  <rect class="box" x="171" y="180" width="298" height="48" rx="10"/>
+  <circle cx="195" cy="204" r="11" fill="#6366f1"/><text class="num" x="195" y="208" text-anchor="middle">3</text>
+  <text class="lbl" x="217" y="201">AuthenticationProvider</text>
+  <text class="sub" x="217" y="218">실제 인증 방식을 여러 Provider가 나눠 처리</text>
+  <path class="line" d="M260 228 V246 H130 V252" marker-end="url(#arr)"/>
+  <path class="line" d="M380 228 V246 H510 V252" marker-end="url(#arr)"/>
+  <rect class="box2" x="30" y="254" width="200" height="44" rx="10"/>
+  <text class="lbl" x="130" y="281" text-anchor="middle">인증 성공</text>
+  <rect class="box3" x="410" y="254" width="200" height="44" rx="10"/>
+  <text class="lbl" x="510" y="281" text-anchor="middle">인증 실패</text>
+</svg>

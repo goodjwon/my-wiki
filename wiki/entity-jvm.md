@@ -7,7 +7,7 @@ external:
   - https://docs.oracle.com/en/java/javase/21/vm/java-virtual-machine-technology-overview.html
   - https://docs.oracle.com/en/java/javase/21/gctuning/
 created: 2026-04-18
-updated: 2026-07-05
+updated: 2026-12-04
 ---
 
 # JVM (Java Virtual Machine)
@@ -28,19 +28,9 @@ JVM은 **명세(JVM Specification)** 이며, 실제 구현체는 여러 가지:
 
 ## 실행 흐름
 
-```
-.java  --[javac]-->  .class (바이트코드)
-                          ↓
-                   [클래스 로더] — 메모리 로드
-                          ↓
-                   [바이트코드 검증]
-                          ↓
-                   [실행 엔진]
-                     · 인터프리터 (느림)
-                     · JIT 컴파일러 (핫스팟 감지 → 네이티브 변환)
-                          ↓
-                       OS / CPU
-```
+![JVM 실행 흐름 — .java에서 OS/CPU까지](assets/diagrams/entity-jvm-run-flow.svg){ loading=lazy }
+
+`javac`가 `.java`를 `.class` 바이트코드로 컴파일하면, 클래스 로더가 메모리에 올리고 바이트코드를 검증한 뒤 실행 엔진이 실행합니다. 실행 엔진은 처음엔 인터프리터로 돌리다가 자주 실행되는 핫스팟을 JIT 컴파일러가 네이티브 코드로 바꿉니다.
 
 ## 메모리 영역
 

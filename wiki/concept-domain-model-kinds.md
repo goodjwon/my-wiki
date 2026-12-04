@@ -4,7 +4,7 @@ type: concept
 tags: [object, modeling, ddd, analysis-model, design-model, implementation-model, ubiquitous-language]
 sources: [object/오브젝트 실전 강의 교재 부록C.md]
 created: 2026-07-04
-updated: 2026-09-28
+updated: 2026-12-04
 ---
 
 # 도메인 모델의 세 얼굴 — 분석 모델·설계 모델·구현 모델
@@ -33,12 +33,7 @@ updated: 2026-09-28
 
 세 모델의 관계를 흐름으로 그리면 다음과 같습니다.
 
-```mermaid
-flowchart LR
-    D["실세계 도메인"] --> A["분석 모델<br/>(개념·규칙 합의)"]
-    A --> S["설계 모델<br/>(책임·협력 결정)"]
-    S --> I["구현 모델<br/>(코드)"]
-```
+![세 모델의 관계 — 실세계 도메인에서 분석·설계·구현 모델로](assets/diagrams/concept-domain-model-kinds-model-flow.svg){ loading=lazy }
 
 위 흐름에서 각 화살표는 "그대로 옮김"이 아니라 "해석해서 다시 그림"을 뜻합니다. 분석 모델은 실세계에서 소프트웨어와 관련 있는 개념만 추린 결과이고, 설계 모델은 분석 모델의 개념에 변경까지 고려한 책임 구조를 입힌 결과이며, 구현 모델은 설계 모델에 영속성·동시성·프레임워크 같은 기술 제약을 더한 결과입니다. 단계마다 새 정보가 더해지므로 앞 모델을 복사한다고 뒤 모델이 나오지 않습니다.
 
