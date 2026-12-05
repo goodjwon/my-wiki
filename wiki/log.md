@@ -4,6 +4,11 @@ title: Wons Wiki 로그
 
 # Wiki Log
 
+## [2026-12-05] ingest | 에이전틱 커머스 프로토콜 — AI 쇼핑 표준 지도와 현황
+- raw/agentic-commerce/ 신설: 공식 자료 조사 노트(기준일 2026-12-05, [1차]/[보조] 표시) + README.
+- [[concept-agentic-commerce-protocols]]: 3요소(판매자 대화·결제 위임·에이전트 신원), 4계층 지도(ACP·UCP / AP2·x402·MPP / Visa TAP·Mastercard Agent Pay / MCP·A2A·RFC 9421), 결제 위임 흐름 SVG, 쟁점, 2026-12 현황(Amazon Alexa for Shopping 4억+·13개국·외부 에이전트 차단, Google UCP 미·캐 체크아웃, ChatGPT Instant Checkout 축소[보도], Copilot Checkout, Perplexity), 한국(KCP·KakaoPay·Hecto).
+- Advisor 원문 재확인: Amazon 3Q IR 4억+, AP2→FIDO Alliance 기증, x402 Foundation 회원 KakaoPay·Hecto.
+
 ## [2026-12-04] create | 부록 G Docker · 부록 H Jenkins CI/CD
 - [[java-appendix-docker]]: 과제 2(도서 대여 API)를 멀티 스테이지 Dockerfile·compose.yaml(app+MySQL 8.4, 헬스체크)로 컨테이너화, Ubuntu 설치, 레지스트리 배포·롤백, 확인 명령 치트시트, 문제 12행. 로컬 Docker로 빌드·기동·헬스·롤백·OOMKilled 실측.
 - [[java-appendix-jenkins-cicd]]: Jenkins LTS 설치(2026 키), 플러그인·크리덴셜, GitHub·GitLab webhook 연동, Jenkinsfile(빌드·테스트→이미지 push→main 승인→SSH 배포→헬스 확인→롤백), 서버 체크리스트, Actions·GitLab CI 비교. 공식 문서 기준, Jenkins 실행 검증은 미실시.

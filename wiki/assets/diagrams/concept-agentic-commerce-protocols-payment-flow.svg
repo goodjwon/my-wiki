@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 600" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">에이전트 결제 위임 흐름</title>
+  <desc id="d">사용자가 대화 중 상품을 고르거나 조건을 승인하면, 에이전트가 판매자 체크아웃 API로 세션을 만들고 수량·배송·할인을 갱신한다. 결제 단계에서 위임 증명이 발급되는데 ACP는 판매자와 장바구니 총액으로 범위가 제한된 Shared Payment Token, AP2는 서명된 Checkout Mandate와 Payment Mandate를 쓴다. 결제 네트워크와 PSP가 토큰이나 Mandate로 결제를 승인하고, merchant of record인 판매자가 주문을 확정하며 이후 이벤트는 웹훅으로 전달된다. 에이전트와 판매자 사이 구간에서는 HTTP Message Signatures로 에이전트 신원을 확인한다.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .line{stroke:#64748b;stroke-width:1.6;fill:none}
+      .scope{fill:none;stroke:#818cf8;stroke-width:1.4;stroke-dasharray:5 4}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="600" rx="14" fill="#ffffff"/>
+
+  <!-- 신원 확인 범위 -->
+  <rect class="scope" x="14" y="92" width="652" height="148" rx="12"/>
+  <text class="scopet" x="654" y="114" text-anchor="end">에이전트 신원 확인 구간</text>
+  <text class="sub" x="654" y="131" text-anchor="end">HTTP Message Signatures</text>
+  <text class="sub" x="654" y="147" text-anchor="end">(TAP · Web Bot Auth · UCP)</text>
+  <text class="sub" x="654" y="163" text-anchor="end">탐색 중 / 구매 중 태그</text>
+
+  <!-- 1 사용자 의도 -->
+  <rect class="box" x="40" y="24" width="420" height="48" rx="10"/>
+  <circle cx="64" cy="48" r="11" fill="#6366f1"/><text class="num" x="64" y="52" text-anchor="middle">1</text>
+  <text class="lbl" x="86" y="45">사용자 의도</text>
+  <text class="sub" x="86" y="62">대화 중 상품 선택 · 조건(가격 한도·시점) 승인</text>
+  <path class="line" d="M250 72 V106" marker-end="url(#arr)"/>
+
+  <!-- 2 에이전트 -->
+  <rect class="box" x="40" y="108" width="420" height="48" rx="10"/>
+  <circle cx="64" cy="132" r="11" fill="#6366f1"/><text class="num" x="64" y="136" text-anchor="middle">2</text>
+  <text class="lbl" x="86" y="129">에이전트가 판매자 조회</text>
+  <text class="sub" x="86" y="146">상품 피드 · /.well-known/ucp 매니페스트 · 능력 협상</text>
+  <path class="line" d="M250 156 V178" marker-end="url(#arr)"/>
+
+  <!-- 3 판매자 체크아웃 -->
+  <rect class="box" x="40" y="180" width="420" height="48" rx="10"/>
+  <circle cx="64" cy="204" r="11" fill="#6366f1"/><text class="num" x="64" y="208" text-anchor="middle">3</text>
+  <text class="lbl" x="86" y="201">판매자 체크아웃 세션</text>
+  <text class="sub" x="86" y="218">세션 생성 · 수량 · 배송지 · 배송 옵션 · 할인 갱신</text>
+
+  <!-- 분기: 위임 증명 -->
+  <path class="line" d="M150 228 V256 H132 V262" marker-end="url(#arr)"/>
+  <path class="line" d="M350 228 V256 H368 V262" marker-end="url(#arr)"/>
+  <rect class="box2" x="20" y="264" width="225" height="68" rx="10"/>
+  <circle cx="42" cy="286" r="11" fill="#6366f1"/><text class="num" x="42" y="290" text-anchor="middle">4</text>
+  <text class="lbl" x="60" y="291">ACP · SPT</text>
+  <text class="sub" x="36" y="310">PSP(Stripe)가 토큰 발급</text>
+  <text class="sub" x="36" y="325">판매자 · 장바구니 총액 범위</text>
+  <rect class="box3" x="255" y="264" width="225" height="68" rx="10"/>
+  <circle cx="277" cy="286" r="11" fill="#6366f1"/><text class="num" x="277" y="290" text-anchor="middle">4</text>
+  <text class="lbl" x="295" y="291">AP2 · Mandate</text>
+  <text class="sub" x="271" y="310">Checkout · Payment Mandate</text>
+  <text class="sub" x="271" y="325">사용자 서명, 부인 방지 기록</text>
+
+  <!-- 합류 → 5 -->
+  <path class="line" d="M132 332 V352 H200 V362" marker-end="url(#arr)"/>
+  <path class="line" d="M368 332 V352 H300 V362" marker-end="url(#arr)"/>
+  <rect class="box" x="40" y="364" width="420" height="48" rx="10"/>
+  <circle cx="64" cy="388" r="11" fill="#6366f1"/><text class="num" x="64" y="392" text-anchor="middle">5</text>
+  <text class="lbl" x="86" y="385">결제 네트워크 · PSP 승인</text>
+  <text class="sub" x="86" y="402">토큰·Mandate로 승인 (카드사 agentic token 포함)</text>
+  <path class="line" d="M250 412 V438" marker-end="url(#arr)"/>
+
+  <!-- 6 판매자 -->
+  <rect class="end" x="40" y="440" width="420" height="48" rx="10"/>
+  <circle cx="64" cy="464" r="11" fill="#64748b"/><text class="num" x="64" y="468" text-anchor="middle">6</text>
+  <text class="lbl" x="86" y="461">판매자 = merchant of record</text>
+  <text class="sub" x="86" y="478">주문 확정 · 배송·환불 이벤트는 웹훅</text>
+
+  <!-- 사람 없는 결제 메모 -->
+  <text class="scopet" x="40" y="526">AP2 사람 없는 결제(Human Not Present) — 2025-09 발표 당시 명칭 기준</text>
+  <text class="sub" x="40" y="545">1에서 상세 조건이 담긴 Intent에 미리 서명 → 조건이 충족되면</text>
+  <text class="sub" x="40" y="562">에이전트가 Cart Mandate를 만들고 결제 (사전 승인된 지시로 실행)</text>
+</svg>

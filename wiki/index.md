@@ -138,6 +138,7 @@ updated: 2026-09-28
 
 ### 개념
 
+- [[concept-agentic-commerce-protocols]] — AI 쇼핑(에이전틱 커머스) 표준 지도: ACP·UCP·AP2·x402·카드사 규격 계층, 결제 위임 흐름, 2026-12 플랫폼 현황(Amazon 등)
 - [[concept-harness-engineering]] — 부탁 대신 구조로 AI 에이전트를 제어합니다
 - [[concept-claude-md]] — CLAUDE.md 에이전트 헌법과 STOP 트리거
 - [[concept-claude-hooks]] — Claude Code Hooks로 규칙을 시스템이 강제

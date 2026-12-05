@@ -4,7 +4,7 @@ type: concept
 tags: [harness, ai-agent, claude-code, infrastructure]
 sources: [ai-engineering/harness-engineering/harness_engineering.md, ai-engineering/harness-engineering/하네스엔지니어링_슬라이드해설_강의교안.md, ai-engineering/harness-engineering/harness-kit/]
 created: 2026-05-30
-updated: 2026-10-24
+updated: 2026-12-05
 ---
 
 # 하네스 엔지니어링 (Harness Engineering)
@@ -75,6 +75,7 @@ OpenAI 5개월 내부 실험: 100만 줄의 코드를 생성했지만 인간이 
 
 ## 관련 페이지
 
+- [[concept-agentic-commerce-protocols]] — 에이전트에게 결제를 맡길 때의 위임 증명·신원 표준(AP2·ACP·UCP)
 - [[src-harness-engineering]] — 5모듈 커리큘럼 + 실습 키트 전체
 - [[concept-loop-engineering]] — 다음 패러다임 (2026-06 등장, 메커니즘 자체 설계)
 - [[concept-claude-md]] — 선언 층 구현

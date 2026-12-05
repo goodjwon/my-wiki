@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="t d" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="t">에이전틱 커머스 프로토콜 계층 지도 (2026-12 기준)</title>
+  <desc id="d">위에서부터 네 계층이다. 쇼핑·체크아웃 계층에 ACP와 UCP, 결제 위임 계층에 AP2, x402, MPP, 신원·토큰 계층에 Visa TAP와 Intelligent Commerce Connect, Mastercard Agent Pay가 있고, 맨 아래 기반 계층에 전송용 MCP·A2A와 서명 표준 RFC 9421·Web Bot Auth가 있다. UCP는 AP2 Mandates를 확장으로 내장하고, ACP와 UCP 엔드포인트는 MCP로도 공개할 수 있다.</desc>
+  <defs>
+    <style>
+      .box{fill:#eef2ff;stroke:#a5b4fc;stroke-width:1.5}
+      .box2{fill:#ecfdf5;stroke:#6ee7b7;stroke-width:1.5}
+      .box3{fill:#fff7ed;stroke:#fdba74;stroke-width:1.5}
+      .end{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .lbl{font-size:15px;fill:#1e293b;font-weight:600}
+      .sub{font-size:12px;fill:#475569}
+      .num{font-size:12px;fill:#ffffff;font-weight:700}
+      .layer{font-size:14px;fill:#1e293b;font-weight:700}
+      .scopet{font-size:12px;fill:#4f46e5;font-weight:600}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="440" rx="14" fill="#ffffff"/>
+
+  <!-- 계층 1 -->
+  <circle cx="34" cy="50" r="11" fill="#6366f1"/><text class="num" x="34" y="54" text-anchor="middle">1</text>
+  <text class="layer" x="52" y="55">쇼핑·체크아웃</text>
+  <text class="sub" x="24" y="80">판매자와의 대화</text>
+  <rect class="box" x="180" y="24" width="250" height="76" rx="10"/>
+  <text class="lbl" x="196" y="48">ACP</text>
+  <text class="sub" x="196" y="68">OpenAI · Stripe · Meta</text>
+  <text class="sub" x="196" y="86">체크아웃 + 위임 결제 토큰</text>
+  <rect class="box" x="450" y="24" width="250" height="76" rx="10"/>
+  <text class="lbl" x="466" y="48">UCP</text>
+  <text class="sub" x="466" y="68">Google · Shopify 등 Tech Council 10곳</text>
+  <text class="sub" x="466" y="86">탐색 ~ 체크아웃 ~ 주문 이후</text>
+
+  <!-- 계층 2 -->
+  <circle cx="34" cy="144" r="11" fill="#6366f1"/><text class="num" x="34" y="148" text-anchor="middle">2</text>
+  <text class="layer" x="52" y="149">결제 위임</text>
+  <text class="sub" x="24" y="174">위임 증명</text>
+  <rect class="box3" x="180" y="118" width="164" height="76" rx="10"/>
+  <text class="lbl" x="194" y="142">AP2</text>
+  <text class="sub" x="194" y="162">Google → FIDO</text>
+  <text class="sub" x="194" y="180">서명된 Mandate</text>
+  <rect class="box3" x="358" y="118" width="164" height="76" rx="10"/>
+  <text class="lbl" x="372" y="142">x402</text>
+  <text class="sub" x="372" y="162">Coinbase → LF</text>
+  <text class="sub" x="372" y="180">HTTP 402 결제</text>
+  <rect class="box3" x="536" y="118" width="164" height="76" rx="10"/>
+  <text class="lbl" x="550" y="142">MPP</text>
+  <text class="sub" x="550" y="162">Stripe + Tempo</text>
+  <text class="sub" x="550" y="180">기계 간 자율 결제</text>
+
+  <!-- 계층 3 -->
+  <circle cx="34" cy="238" r="11" fill="#6366f1"/><text class="num" x="34" y="242" text-anchor="middle">3</text>
+  <text class="layer" x="52" y="243">신원·토큰</text>
+  <text class="sub" x="24" y="268">에이전트 신원</text>
+  <rect class="box3" x="180" y="212" width="250" height="76" rx="10"/>
+  <text class="lbl" x="196" y="236">Visa TAP · ICC</text>
+  <text class="sub" x="196" y="256">TAP: Cloudflare 공동, HTTP 서명</text>
+  <text class="sub" x="196" y="274">ICC: TAP·MPP·ACP·UCP 수용</text>
+  <rect class="box3" x="450" y="212" width="250" height="76" rx="10"/>
+  <text class="lbl" x="466" y="236">Mastercard Agent Pay</text>
+  <text class="sub" x="466" y="256">Agentic token (한도·업종·기간)</text>
+  <text class="sub" x="466" y="274">Verifiable Intent (Google 공동)</text>
+
+  <!-- 계층 4 -->
+  <circle cx="34" cy="332" r="11" fill="#64748b"/><text class="num" x="34" y="336" text-anchor="middle">4</text>
+  <text class="layer" x="52" y="337">기반</text>
+  <text class="sub" x="24" y="362">전송 · 서명</text>
+  <rect class="box2" x="180" y="306" width="250" height="76" rx="10"/>
+  <text class="lbl" x="196" y="330">MCP · A2A</text>
+  <text class="sub" x="196" y="350">에이전트 전송 계층</text>
+  <text class="sub" x="196" y="368">ACP·UCP·AP2가 전송·확장으로 사용</text>
+  <rect class="box2" x="450" y="306" width="250" height="76" rx="10"/>
+  <text class="lbl" x="466" y="330">RFC 9421 · Web Bot Auth</text>
+  <text class="sub" x="466" y="350">HTTP Message Signatures</text>
+  <text class="sub" x="466" y="368">TAP·Agent Pay·UCP가 공통 채택</text>
+
+  <text class="scopet" x="360" y="414" text-anchor="middle">UCP는 AP2 Mandates를 확장으로 내장 · ACP와 UCP의 공식 호환 발표는 없음</text>
+</svg>

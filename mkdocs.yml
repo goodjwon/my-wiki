@@ -320,6 +320,7 @@ nav:
       - Loop 엔지니어링: concept-loop-engineering.md
       - Advisor–Worker 패턴: concept-advisor-worker.md
       - 그래프 엔지니어링: concept-graph-engineering.md
+      - 에이전틱 커머스 프로토콜: concept-agentic-commerce-protocols.md
       - 역할 분할 vs 그래프: comparison-advisor-worker-vs-graph.md
     - 소스:
       - 하네스 엔지니어링 키트: src-harness-engineering.md

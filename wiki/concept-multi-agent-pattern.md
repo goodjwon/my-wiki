@@ -4,7 +4,7 @@ type: concept
 tags: [claude-code, harness, multi-agent, agents-md, context-engineering]
 sources: [ai-engineering/harness-engineering/harness-kit/module4/, ai-engineering/harness-engineering/하네스엔지니어링_슬라이드해설_강의교안.md]
 created: 2026-05-30
-updated: 2026-10-24
+updated: 2026-12-05
 ---
 
 # 멀티 에이전트 — Planner / Coder / Critic
@@ -149,6 +149,7 @@ OpenAI 사례에서는 **Claude + Codex가 3라운드 토론** 후 CONDITIONAL R
 
 ## 관련 페이지
 
+- [[concept-agentic-commerce-protocols]] — 에이전트에게 결제를 맡길 때의 위임 증명·신원 표준(AP2·ACP·UCP)
 - [[concept-harness-engineering]] — 상위 개념
 - [[concept-loop-engineering]] — Critic의 REJECT가 "루프 안의 거부 신호" 구현임을 다룸
 - [[concept-claude-md]] — AGENTS.md / CLAUDE.md 비교
