@@ -1,6 +1,6 @@
 ---
 title: Wons Wiki — 개인 지식 위키
-updated: 2026-09-28
+updated: 2026-12-12
 
 ---
 
@@ -132,6 +132,8 @@ updated: 2026-09-28
 - [[src-on-pocket-news]] — On Pocket News 개발기 (룰 기반 정책 추천, 개인정보 개편, 2026-11 갱신: 배치 전환·정확도 측정)
 - [[src-morningbrief]] — 모닝 브리핑 개발기 (배치 + Firestore, 상한 있는 요약 루프, 10-24 이후 온포켓 연동·0건 장애)
 - [[src-gather]] — 언제볼래 개발기 (도메인은 서버 한 곳, 서버 교체, 심사 2.1 대응)
+- [[src-itsm-portal]] — IT 업무지원 포털 개발기 (사내 시스템, 익명화: 4일 구현, 실제 조직으로 권한 검증, 버그 2건)
+- [[concept-view-rule-parity]] — 상세 권한과 목록 쿼리를 같은 규칙으로 (조회 범위 이중 구현의 함정)
 - [[src-dongne-climate]] — 동네기후 개발기 (배치가 평년·편차를 계산해 정적 JSON으로, 앱은 파일만 읽음)
 
 ## 하네스·AI 에이전트

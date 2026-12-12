@@ -4,6 +4,11 @@ title: Wons Wiki 로그
 
 # Wiki Log
 
+## [2026-12-12] ingest | IT 업무지원 포털(사내 ITSM) 개발기 — 익명화
+- **원본**: `raw/itsm-portal/` README·TIMELINE·TECH_NOTES 신설 (비공개 저장소 itsm-gitlab, 2026-12-12 조회). 사내 시스템이라 회사·조직·업무 시스템·인원 이름을 익명화(사용자 결정).
+- **생성**: [[src-itsm-portal]] (4일 구현, 가상 사용자 → 실제 조직 검증, 권한 버그 2건), [[concept-view-rule-parity]] (상세 권한 ↔ 목록 쿼리 이중 구현).
+- index.md 앱 개발·출시 칸에 추가. 블로그 글 2026-12-12-itsm-portal-role-testing과 상호 링크.
+
 ## [2026-12-05] ingest | 에이전틱 커머스 프로토콜 — AI 쇼핑 표준 지도와 현황
 - raw/agentic-commerce/ 신설: 공식 자료 조사 노트(기준일 2026-12-05, [1차]/[보조] 표시) + README.
 - [[concept-agentic-commerce-protocols]]: 3요소(판매자 대화·결제 위임·에이전트 신원), 4계층 지도(ACP·UCP / AP2·x402·MPP / Visa TAP·Mastercard Agent Pay / MCP·A2A·RFC 9421), 결제 위임 흐름 SVG, 쟁점, 2026-12 현황(Amazon Alexa for Shopping 4억+·13개국·외부 에이전트 차단, Google UCP 미·캐 체크아웃, ChatGPT Instant Checkout 축소[보도], Copilot Checkout, Perplexity), 한국(KCP·KakaoPay·Hecto).
