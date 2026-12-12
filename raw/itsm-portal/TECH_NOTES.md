@@ -43,7 +43,7 @@ P010 임시저장 → P020 부서장 승인 대기 / P021 IT 부서장 승인 �
 
 | 층 | 도구 | 규모(2026-12-12) |
 |---|---|---|
-| 자동 | MockMvc(`mvn test`) | 112건 |
+| 자동 | MockMvc + 단위(`mvn test`) | 121건 |
 | 화면 — 가상 사용자 | ego-browser(Ego Lite) 스크립트 `e2e/*.mjs`, fixture 사용자 | roletest 61 · glscm 35 · devassign 28 · lifecycle 25 |
 | 화면 — 실제 조직 | 같은 방식, fixture 없는 서버 | people 22 · people-cases 20 |
 

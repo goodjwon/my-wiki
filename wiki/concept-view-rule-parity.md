@@ -53,4 +53,4 @@ return u.has(VENDOR_DEV) && itStage
 
 ## 이 개념을 다룬 글
 
-- [사내 IT 업무지원 포털을 4일 만에 만들고, 실제 조직으로 검증한 이야기](https://blog.wonslab.dev/2026-12-12-itsm-portal-role-testing/)
+- ["그 요청 어디까지 됐어요?"를 없애는 사내 ITSM — 요청 한 장으로 완료까지](https://blog.wonslab.dev/2026-12-12-itsm-portal-role-testing/)
